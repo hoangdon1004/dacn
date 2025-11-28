@@ -1,0 +1,155 @@
+:root {
+    --bg-color: #f0f2f5;       /* Xám nhạt nền */
+    --primary-blue: #1877f2;   /* Xanh Facebook */
+    --success-green: #42b72a;  /* Xanh lá tạo tài khoản */
+    --text-main: #1c1e21;      /* Đen hiển thị */
+    --text-secondary: #606770; /* Xám chữ phụ */
+    --card-shadow: 0 2px 4px rgba(0, 0, 0, .1), 0 8px 16px rgba(0, 0, 0, .1);
+    --border-color: #dddfe2;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; /* System Fonts */
+    color: var(--text-main);
+}
+
+/* --- Layout & Spacing --- */
+.main-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center; /* Căn giữa dọc */
+    padding-bottom: 80px; /* Khoảng trắng dưới chân */
+}
+
+/* --- Branding (Cột Trái) --- */
+.brand-section {
+    padding-right: 32px;
+}
+
+.brand-logo {
+    font-size: 60px; /* Kích thước logo lớn */
+    font-weight: 800;
+    color: var(--primary-blue);
+    letter-spacing: -2px; /* Dồn chữ lại cho chặt */
+    margin-bottom: 0;
+}
+
+.brand-slogan {
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 32px;
+    color: var(--text-main);
+}
+
+/* --- Card Style (Cột Phải) --- */
+.fb-card {
+    background: #fff;
+    border: none;
+    border-radius: 8px; /* Bo góc 8px */
+    box-shadow: var(--card-shadow); /* Đổ bóng 2 lớp */
+    padding: 20px;
+    width: 100%;
+    max-width: 396px; /* Chiều rộng cố định theo thiết kế */
+    margin: 0 auto; /* Căn giữa nếu màn hình nhỏ */
+}
+
+/* --- Inputs --- */
+.fb-input {
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 14px 16px; /* Padding lớn tạo cảm giác thoáng */
+    font-size: 17px;
+    width: 100%;
+    margin-bottom: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.fb-input:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 2px #e7f3ff; /* Hiệu ứng focus xanh nhạt */
+}
+
+/* --- Buttons --- */
+.btn-fb-primary {
+    background-color: var(--primary-blue);
+    border: none;
+    border-radius: 6px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    padding: 10px 0;
+    width: 100%;
+    transition: background-color 0.2s;
+}
+
+.btn-fb-primary:hover {
+    background-color: #166fe5; /* Tối hơn chút khi hover */
+    color: #fff;
+}
+
+.btn-fb-green {
+    background-color: var(--success-green);
+    border: none;
+    border-radius: 6px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    padding: 10px 20px;
+    transition: background-color 0.2s;
+}
+
+.btn-fb-green:hover {
+    background-color: #36a420;
+    color: #fff;
+}
+
+/* --- Utilities --- */
+.divider {
+    border-bottom: 1px solid var(--border-color);
+    margin: 20px 0;
+}
+
+.link-forgot {
+    color: var(--primary-blue);
+    font-size: 14px;
+    text-decoration: none;
+    margin-top: 16px;
+    display: inline-block;
+}
+
+.link-forgot:hover {
+    text-decoration: underline;
+}
+
+/* --- Footer --- */
+.simple-footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 60px;
+    background: #fff;
+    color: var(--text-secondary);
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- Responsive (Mobile) --- */
+@media (max-width: 992px) {
+    .main-container {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding-top: 40px;
+    }
+    .brand-section {
+        padding-right: 0;
+        margin-bottom: 40px;
+    }
+    .brand-logo {
+        margin: 0 auto;
+    }
+}

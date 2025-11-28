@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Management - MVP TOEIC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+    <style>
+        .management-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .question-table {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+        }
+        .btn-group-sm {
+            gap: 5px;
+        }
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+        }
+        .modal-body {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="management-container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Question Management</h1>
+            <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#questionModal">+ Add Question</button>
+        </div>
+        
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <div class="row">
+                <div class="col-md-4">
+                    <input type="text" class="form-control" id="searchInput" placeholder="Search questions...">
+                </div>
+                <div class="col-md-3">
+                    <select class="form-select" id="skillFilter" onchange="filterQuestions()">
+                        <option value="">All Skills</option>
+                        <option value="VOCABULARY">Vocabulary</option>
+                        <option value="GRAMMAR">Grammar</option>
+                        <option value="READING">Reading</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <button class="btn btn-primary w-100" onclick="filterQuestions()">Search</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Questions Table -->
+        <div class="question-table">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Content</th>
+                            <th>Skill</th>
+                            <th>Correct Answer</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="questionsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="/user/dashboard" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+    </div>
+
+    <!-- Modal for Add/Edit Question -->
+    <div class="modal fade" id="questionModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Add Question</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="questionForm">
+                        <div class="form-group">
+                            <label>Content</label>
+                            <textarea class="form-control" id="content" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Skill Type</label>
+                            <select class="form-select" id="skillType" required>
+                                <option value="">Select...</option>
+                                <option value="VOCABULARY">Vocabulary</option>
+                                <option value="GRAMMAR">Grammar</option>
+                                <option value="READING">Reading</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Option A</label>
+                            <input type="text" class="form-control" id="optionA" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Option B</label>
+                            <input type="text" class="form-control" id="optionB" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Option C</label>
+                            <input type="text" class="form-control" id="optionC" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Option D</label>
+                            <input type="text" class="form-control" id="optionD" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Correct Answer</label>
+                            <select class="form-select" id="correctOption" required>
+                                <option value="">Select...</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <option value="C">C</option>
+                                <option value="D">D</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Explanation</label>
+                            <textarea class="form-control" id="explanation" rows="2"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="saveQuestion()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script th:src="../../js/dashboard.js"></script>
+</body>
+</html>

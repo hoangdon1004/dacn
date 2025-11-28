@@ -1,4 +1,4 @@
-package com.project.toeic_mvp;
+package com.project.toeicmvp;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress - MVP TOEIC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+    <style>
+        .progress-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #1877f2;
+        }
+        .stat-label {
+            color: #606770;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .chart-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+            margin-bottom: 20px;
+            position: relative;
+            height: 400px;
+        }
+        .exam-history {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+        }
+        .exam-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .exam-item:last-child {
+            border-bottom: none;
+        }
+        .exam-score {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1877f2;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-container">
+        <h1 class="mb-4">Your Progress</h1>
+        
+        <!-- Statistics -->
+        <div class="row">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalExams">0</div>
+                    <div class="stat-label">Total Exams</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-value" id="avgScore">0</div>
+                    <div class="stat-label">Average Score</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-value" id="avgVocab">0</div>
+                    <div class="stat-label">Vocabulary Score</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-value" id="avgGrammar">0</div>
+                    <div class="stat-label">Grammar Score</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Chart -->
+        <div class="chart-container">
+            <canvas id="progressChart"></canvas>
+        </div>
+        
+        <!-- Recent Exams -->
+        <h4 class="mt-4 mb-3">Recent Exams</h4>
+        <div class="exam-history" id="examHistory"></div>
+        
+        <div class="text-center mt-4">
+            <a href="/user/dashboard" class="btn btn-primary">Back to Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+        let progressChart = null;
+
+        async function loadProgress() {
+            try {
+                const response = await fetch('/api/progress');
+                const data = await response.json();
+                const progress = data.data;
+                
+                // Update stats
+                document.getElementById('totalExams').textContent = progress.totalExams;
+                document.getElementById('avgScore').textContent = Math.round(progress.averageScore);
+                document.getElementById('avgVocab').textContent = Math.round(progress.averageVocabScore);
+                document.getElementById('avgGrammar').textContent = Math.round(progress.averageGrammarScore);
+                
+                // Display chart
+                displayChart(progress.scoreHistory);
+                
+                // Display exam history
+                displayExamHistory(progress.recentExams);
+            } catch (error) {
+                alert('Error loading progress: ' + error.message);
+            }
+        }
+
+        function displayChart(data) {
+            const ctx = document.getElementById('progressChart').getContext('2d');
+            
+            const labels = data.map(d => new Date(d.date).toLocaleDateString());
+            const scores = data.map(d => d.score);
+            
+            progressChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Total Score',
+                        data: scores,
+                        borderColor: '#1877f2',
+                        backgroundColor: 'rgba(24, 119, 242, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Score Progress Over Time'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            min: 0,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+
+        function displayExamHistory(exams) {
+            const history = document.getElementById('examHistory');
+            let html = '';
+            
+            exams.forEach((exam, index) => {
+                const date = new Date(exam.createdAt).toLocaleDateString();
+                
+                html += `
+                    <div class="exam-item">
+                        <div>
+                            <div><strong>Exam ${index + 1}</strong></div>
+                            <small class="text-muted">${date}</small>
+                        </div>
+                        <div>
+                            <span class="badge bg-primary">${exam.totalScore}</span>
+                            <small class="text-muted ms-2">${Math.floor(exam.durationSeconds / 60)} min</small>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            history.innerHTML = html;
+        }
+
+        loadProgress();
+    </script>
+</body>
+</html>

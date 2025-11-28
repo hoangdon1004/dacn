@@ -1,0 +1,100 @@
+# 🎯 TÓM TẮT - TẠO TÀI KHOẢN ADMIN
+
+## ✅ TÀI KHOẢN MẶC ĐỊNH ĐÃ CÓ
+
+**Admin Account:**
+```
+📧 Email: admin@toeic.com
+🔑 Password: Admin@123
+👤 Role: ADMIN
+```
+
+**User Account:**
+```
+📧 Email: user@toeic.com
+🔑 Password: User@123
+👤 Role: USER
+```
+
+---
+
+## 🚀 BƯỚC THỰC HIỆN
+
+### 1️⃣ **Rebuild Project**
+```bash
+mvn clean package -DskipTests
+```
+
+### 2️⃣ **Khởi động Application**
+```bash
+java -jar target/toeic-mvp-0.0.1-SNAPSHOT.jar
+# hoặc
+mvn spring-boot:run
+```
+
+### 3️⃣ **Kiểm tra Console**
+Bạn sẽ thấy:
+```
+========================================
+✅ Tài khoản Admin đã được tạo!
+========================================
+📧 Email: admin@toeic.com
+🔑 Password: Admin@123
+👤 Role: ADMIN
+🔗 Link: http://localhost:8080/login
+========================================
+```
+
+### 4️⃣ **Login**
+- Truy cập: http://localhost:8080/login
+- Email: `admin@toeic.com`
+- Password: `Admin@123`
+- Click "Đăng nhập"
+
+### 5️⃣ **Kiểm tra Dashboard**
+- **Admin** sẽ được chuyển hướng tới: `/admin/dashboard` ⚙️
+- **User** sẽ được chuyển hướng tới: `/dashboard` 📊
+
+---
+
+## 📁 FILES ĐÃ TẠO
+
+```
+✅ src/main/java/com/project/toeicmvp/util/AdminInitializer.java
+   → Tự động tạo tài khoản khi khởi động
+
+✅ CREATE_ADMIN_ACCOUNT.sql
+   → Script SQL nếu muốn tạo thủ công
+
+✅ ADMIN_ACCOUNT_GUIDE.md
+   → Hướng dẫn chi tiết (file này)
+```
+
+---
+
+## 🔄 NẾU CÓ VẤN ĐỀ
+
+### **Tài khoản không được tạo**
+1. Kiểm tra database connection
+2. Xóa thư mục `target/`
+3. Rebuild: `mvn clean package -DskipTests`
+
+### **Muốn reset tài khoản**
+```sql
+DELETE FROM users;
+```
+Rồi restart app - sẽ tạo lại tài khoản mặc định.
+
+---
+
+## ✨ TIẾP THEO?
+
+Sau khi login thành công, bạn có thể:
+
+1. ✅ **Admin Dashboard** - Quản lý hệ thống
+2. ✅ **User Dashboard** - Làm bài thi TOEIC
+3. ✅ **Tạo thêm tài khoản** - Qua SQL hoặc API
+
+---
+
+**Chuẩn bị xong!** 🎉 Giờ hãy rebuild và test login nhé!

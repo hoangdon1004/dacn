@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Đề Thi - Admin Panel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link th:href="@{/static/css/style.css}" rel="stylesheet" type="text/css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f5f7fa;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        /* --- Top Navigation --- */
+        .top-navbar {
+            background: white;
+            padding: 15px 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea !important;
+            text-decoration: none;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #1c1e21;
+            min-width: 150px;
+            text-align: right;
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding-top: 20px;
+            overflow-y: auto;
+            z-index: 99;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+        }
+
+        .sidebar-menu li {
+            margin: 0;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            padding: 15px 20px;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border-right: 3px solid white;
+        }
+
+        .sidebar-menu i {
+            width: 24px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        /* --- Main Content --- */
+        .main-content {
+            margin-left: 280px;
+            padding: 40px 30px;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+        /* --- Search & Filter --- */
+        .search-section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 15px;
+            align-items: end;
+        }
+
+        .search-form input {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .search-form input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* --- Table Section --- */
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        .table-container table {
+            margin-bottom: 0;
+        }
+
+        .table-container th {
+            background: #f8f9fa;
+            color: #1c1e21;
+            font-weight: 700;
+            border: none;
+            padding: 15px;
+        }
+
+        .table-container td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            color: #606770;
+        }
+
+        .table-container tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .badge-custom {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        /* --- Action Buttons --- */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-action {
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-view {
+            background: #e7f3ff;
+            color: #0066cc;
+        }
+
+        .btn-view:hover {
+            background: #cce5ff;
+        }
+
+        .btn-delete {
+            background: #ffe7e7;
+            color: #cc0000;
+        }
+
+        .btn-delete:hover {
+            background: #ffcccc;
+        }
+
+        /* --- Pagination --- */
+        .pagination-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .pagination-wrapper button,
+        .pagination-wrapper a {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pagination-wrapper button:hover,
+        .pagination-wrapper a:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .pagination-wrapper .active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        /* --- Empty State --- */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #606770;
+        }
+
+        .empty-state i {
+            font-size: 64px;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .empty-state p {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        /* --- Modal --- */
+        .modal-content {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+        }
+
+        .modal-header .btn-close {
+            filter: brightness(0) invert(1);
+        }
+
+        .modal-header h5 {
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #1c1e21;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+                width: 250px;
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px 15px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="top-navbar">
+        <div class="d-flex align-items-center justify-content-between w-100">
+            <a class="navbar-brand" href="/admin/dashboard">⚙️ Admin Panel</a>
+            <div class="user-menu">
+                <span class="user-name" th:text="${#authentication.name}"></span>
+                <div class="dropdown">
+                    <button class="btn btn-light dropdown-toggle" type="button" id="dropdownMenu" data-bs-toggle="dropdown">
+                        <i class="fas fa-user-circle" style="font-size: 24px;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenu">
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <form th:action="@{/logout}" method="post" class="mb-0">
+                                <button type="submit" class="dropdown-item" style="cursor: pointer;">
+                                    <i class="fas fa-sign-out-alt"></i> Logout
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+        <ul class="sidebar-menu">
+            <li>
+                <a href="/admin/dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/users">
+                    <i class="fas fa-users"></i>
+                    <span>User Management</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/exams" class="active">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Exam Management</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/questions">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Question Management</span>
+                </a>
+            </li>
+            <li>
+                <a href="/admin/reports">
+                    <i class="fas fa-bar-chart"></i>
+                    <span>Reports & Analytics</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div>
+                <h1><i class="fas fa-file-alt"></i> Quản Lý Đề Thi</h1>
+            </div>
+            <button class="btn btn-primary-custom" onclick="openCreateModal()">
+                <i class="fas fa-plus"></i> Thêm Đề Thi
+            </button>
+        </div>
+
+        <!-- Search & Filter Section -->
+        <div class="search-section">
+            <form class="search-form" onsubmit="handleSearch(event)">
+                <input type="text" id="searchInput" placeholder="🔍 Tìm kiếm theo email hoặc ID đề thi..." />
+                <button type="submit" class="btn-primary-custom">
+                    <i class="fas fa-search"></i> Tìm Kiếm
+                </button>
+            </form>
+        </div>
+
+        <!-- Table Section -->
+        <div class="table-container">
+            <table class="table" id="examsTable">
+                <thead>
+                    <tr>
+                        <th>ID Đề Thi</th>
+                        <th>Email User</th>
+                        <th>Điểm Tổng</th>
+                        <th>Ngữ Pháp</th>
+                        <th>Từ Vựng</th>
+                        <th>Reading</th>
+                        <th>Thời Gian (s)</th>
+                        <th>Ngày Tạo</th>
+                        <th>Hành Động</th>
+                    </tr>
+                </thead>
+                <tbody id="examsTableBody">
+                    <tr>
+                        <td colspan="9" class="text-center text-muted">Đang tải dữ liệu...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Pagination -->
+            <div class="pagination-wrapper" id="paginationWrapper" style="display: none;"></div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <i class="fas fa-inbox"></i>
+            <p>Không có đề thi nào</p>
+            <small>Hãy thêm đề thi mới để bắt đầu</small>
+        </div>
+    </main>
+
+    <!-- Create / Upload Modal -->
+    <div class="modal fade" id="createModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Thêm Đề Thi - Tải Lên</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Chọn tệp (PDF, DOCX, TXT)</label>
+                        <input class="form-control" type="file" id="examFileInput" accept=".pdf,.docx,.doc,.txt" />
+                        <small class="text-muted">Tên tệp: <span id="selectedFileName"></span></small>
+                    </div>
+
+                    <div id="filePreview" style="min-height:200px; max-height:60vh; overflow:auto; border:1px solid #eee; padding:12px; border-radius:8px;">
+                        <p class="text-muted">Chưa có nội dung để hiển thị</p>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" id="uploadConfirmBtn" class="btn btn-primary" disabled>Tải Lên & Xác Nhận</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal fade" id="detailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Chi Tiết Đề Thi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>ID Đề Thi</label>
+                        <input type="text" id="detailExamId" readonly />
+                    </div>
+                    <div class="form-group">
+                        <label>User</label>
+                        <input type="text" id="detailUserEmail" readonly />
+                    </div>
+                    <div class="form-group">
+                        <label>Điểm Tổng</label>
+                        <input type="text" id="detailTotalScore" readonly />
+                    </div>
+                    <div class="form-group">
+                        <label>Điểm Ngữ Pháp</label>
+                        <input type="text" id="detailGrammarScore" readonly />
+                    </div>
+                    <div class="form-group">
+                        <label>Điểm Từ Vựng</label>
+                        <input type="text" id="detailVocabScore" readonly />
+                    </div>
+                    <div class="form-group">
+                        <label>Điểm Reading</label>
+                        <input type="text" id="detailReadingScore" readonly />
+                    </div>
+                    <div class="form-group">
+                        <label>Thời Gian (giây)</label>
+                        <input type="text" id="detailDuration" readonly />
+                    </div>
+                    <div class="form-group">
+                        <label>Ngày Tạo</label>
+                        <input type="text" id="detailCreatedAt" readonly />
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Libraries for parsing DOCX and PDF in-browser -->
+    <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+
+    <script>
+        // Configure PDF.js worker
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+        }
+
+        let currentPage = 0;
+        let totalPages = 0;
+        const pageSize = 10;
+        let searchKeyword = '';
+
+        // Load exams on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadExams();
+            // Wire file input listener (in case modal opened later)
+            const fileInput = document.getElementById('examFileInput');
+            if (fileInput) fileInput.addEventListener('change', handleFileSelect);
+            const uploadBtn = document.getElementById('uploadConfirmBtn');
+            if (uploadBtn) uploadBtn.addEventListener('click', uploadFile);
+        });
+
+        // Load exams with pagination and search
+        async function loadExams(page = 0) {
+            try {
+                const url = new URL('/api/admin/exams', window.location.origin);
+                url.searchParams.append('page', page);
+                url.searchParams.append('size', pageSize);
+                url.searchParams.append('sort', 'createdAt,desc');
+
+                if (searchKeyword) {
+                    url.searchParams.append('keyword', searchKeyword);
+                    const response = await fetch(`/api/admin/exams/search?keyword=${encodeURIComponent(searchKeyword)}&page=${page}&size=${pageSize}&sort=createdAt,desc`);
+                    const data = await response.json();
+                    displayExams(data.data);
+                } else {
+                    const response = await fetch(url);
+                    const data = await response.json();
+                    displayExams(data.data);
+                }
+            } catch (error) {
+                console.error('Error loading exams:', error);
+                showEmptyState();
+            }
+        }
+
+        // Display exams in table
+        function displayExams(examsPage) {
+            const tbody = document.getElementById('examsTableBody');
+            const emptyState = document.getElementById('emptyState');
+            const paginationWrapper = document.getElementById('paginationWrapper');
+
+            if (!examsPage || examsPage.content.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="9" class="text-center text-muted">Không có dữ liệu</td></tr>';
+                emptyState.style.display = 'block';
+                paginationWrapper.style.display = 'none';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            tbody.innerHTML = '';
+
+            examsPage.content.forEach(exam => {
+                const row = document.createElement('tr');
+                const createdAt = new Date(exam.createdAt).toLocaleDateString('vi-VN');
+                row.innerHTML = `
+                    <td>#${exam.examId}</td>
+                    <td>${exam.user?.email || 'N/A'}</td>
+                    <td><strong>${exam.totalScore || '-'}</strong></td>
+                    <td>${exam.grammarScore || '-'}</td>
+                    <td>${exam.vocabScore || '-'}</td>
+                    <td>${exam.readingScore || '-'}</td>
+                    <td>${exam.durationSeconds || '-'}</td>
+                    <td>${createdAt}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn-action btn-view" onclick="viewExamDetail(${exam.examId})">
+                                <i class="fas fa-eye"></i> Xem
+                            </button>
+                            <button class="btn-action btn-delete" onclick="deleteExam(${exam.examId})">
+                                <i class="fas fa-trash"></i> Xóa
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            // Setup pagination
+            totalPages = examsPage.totalPages;
+            currentPage = examsPage.number;
+            setupPagination(examsPage);
+        }
+
+        // Setup pagination controls
+        function setupPagination(examsPage) {
+            const wrapper = document.getElementById('paginationWrapper');
+            wrapper.innerHTML = '';
+
+            if (totalPages <= 1) {
+                wrapper.style.display = 'none';
+                return;
+            }
+
+            wrapper.style.display = 'flex';
+
+            // Previous button
+            if (currentPage > 0) {
+                const prevBtn = document.createElement('button');
+                prevBtn.textContent = '← Trước';
+                prevBtn.onclick = () => loadExams(currentPage - 1);
+                wrapper.appendChild(prevBtn);
+            }
+
+            // Page numbers
+            for (let i = 0; i < totalPages; i++) {
+                const pageBtn = document.createElement('button');
+                pageBtn.textContent = i + 1;
+                pageBtn.onclick = () => loadExams(i);
+                if (i === currentPage) {
+                    pageBtn.className = 'active';
+                }
+                wrapper.appendChild(pageBtn);
+            }
+
+            // Next button
+            if (currentPage < totalPages - 1) {
+                const nextBtn = document.createElement('button');
+                nextBtn.textContent = 'Tiếp →';
+                nextBtn.onclick = () => loadExams(currentPage + 1);
+                wrapper.appendChild(nextBtn);
+            }
+        }
+
+        // View exam detail
+        async function viewExamDetail(examId) {
+            try {
+                const response = await fetch(`/api/admin/exams/${examId}`);
+                const data = await response.json();
+                const exam = data.data;
+
+                document.getElementById('detailExamId').value = exam.examId;
+                document.getElementById('detailUserEmail').value = exam.user?.email || 'N/A';
+                document.getElementById('detailTotalScore').value = exam.totalScore || '-';
+                document.getElementById('detailGrammarScore').value = exam.grammarScore || '-';
+                document.getElementById('detailVocabScore').value = exam.vocabScore || '-';
+                document.getElementById('detailReadingScore').value = exam.readingScore || '-';
+                document.getElementById('detailDuration').value = exam.durationSeconds || '-';
+                document.getElementById('detailCreatedAt').value = new Date(exam.createdAt).toLocaleString('vi-VN');
+
+                new bootstrap.Modal(document.getElementById('detailModal')).show();
+            } catch (error) {
+                console.error('Error loading exam detail:', error);
+                alert('Lỗi khi tải thông tin đề thi');
+            }
+        }
+
+        // Delete exam
+        async function deleteExam(examId) {
+            if (!confirm('Bạn chắc chắn muốn xóa đề thi này?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/admin/exams/${examId}`, {
+                    method: 'DELETE'
+                });
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert('Xóa đề thi thành công');
+                    loadExams(currentPage);
+                } else {
+                    alert('Lỗi: ' + data.message);
+                }
+            } catch (error) {
+                console.error('Error deleting exam:', error);
+                alert('Lỗi khi xóa đề thi');
+            }
+        }
+
+        // Search handler
+        function handleSearch(event) {
+            event.preventDefault();
+            searchKeyword = document.getElementById('searchInput').value;
+            loadExams(0);
+        }
+
+        // Open create modal: show modal with file input/preview
+        function openCreateModal() {
+            const modalEl = document.getElementById('createModal');
+            if (!modalEl) return alert('Modal upload chưa được khởi tạo');
+            // reset previous state
+            const fileInput = document.getElementById('examFileInput');
+            const preview = document.getElementById('filePreview');
+            const fileName = document.getElementById('selectedFileName');
+            const uploadBtn = document.getElementById('uploadConfirmBtn');
+            if (fileInput) fileInput.value = '';
+            if (preview) preview.innerHTML = '<p class="text-muted">Chưa có nội dung để hiển thị</p>';
+            if (fileName) fileName.textContent = '';
+            if (uploadBtn) uploadBtn.disabled = true;
+            new bootstrap.Modal(modalEl).show();
+        }
+
+        // Parses text content from the exam file to identify and structure questions.
+        function parseQuestionsFromText(text) {
+            const questions = [];
+            // Normalize line endings and add a newline at the start for parsing robustness
+            const processedText = '\n' + text.replace(/\r\n/g, '\n');
+            
+            // Split text into blocks, where each block starts with a number like "1."
+            const questionBlocks = processedText.split(/\n(?=\d+\.\s*)/).filter(s => s.trim());
+
+            for (const block of questionBlocks) {
+                const lines = block.trim().split('\n').filter(line => line.trim());
+                if (lines.length === 0) continue;
+
+                const firstLine = lines[0];
+                const questionMatch = firstLine.match(/^(\d+)\.\s*(.*)/);
+                if (!questionMatch) continue;
+
+                const question = {
+                    number: parseInt(questionMatch[1], 10),
+                    text: questionMatch[2].trim(),
+                    options: [],
+                    type: 'UNASSIGNED'
+                };
+
+                let otherLines = lines.slice(1);
+                let currentText = question.text;
+
+                for (const line of otherLines) {
+                    const optionMatch = line.trim().match(/^([A-D])\.\s*(.*)/);
+                    if (optionMatch) {
+                        question.options.push({
+                            label: optionMatch[1],
+                            text: optionMatch[2].trim()
+                        });
+                    } else {
+                        // This line is part of the question text
+                        currentText += ' ' + line.trim();
+                    }
+                }
+                question.text = currentText;
+
+                // Determine question type
+                if (question.options.length >= 2) {
+                    question.type = 'MULTIPLE_CHOICE';
+                } else if (question.text.includes('.....') || question.text.includes('___')) {
+                    question.type = 'FILL_IN_BLANK';
+                }
+
+                questions.push(question);
+            }
+            return questions;
+        }
+
+        // Renders the parsed questions into the modal's preview area.
+        function renderParsedQuestions(questions, container) {
+            container.innerHTML = '';
+            if (questions.length === 0) {
+                container.innerHTML = '<p class="text-muted">Không tìm thấy câu hỏi nào có thể phân tích được. Vui lòng kiểm tra định dạng tệp.</p>';
+                return;
+            }
+
+            const questionsList = document.createElement('div');
+            questions.forEach(q => {
+                const questionEl = document.createElement('div');
+                questionEl.className = 'mb-4 p-3 border rounded bg-light';
+                
+                let content = `
+                    <div class="d-flex justify-content-between align-items-center">
+                        <p class="mb-1"><strong>Câu ${q.number}:</strong></p>
+                        <span class="badge bg-secondary">${q.type.replace('_', ' ')}</span>
+                    </div>
+                    <p>${q.text.replace(/\.\.\.\.\./g, '<span class="badge bg-info">.....</span>')}</p>
+                `;
+
+                if (q.type === 'MULTIPLE_CHOICE') {
+                    content += '<ul class="list-group">';
+                    q.options.forEach(opt => {
+                        content += `<li class="list-group-item"><strong>${opt.label}.</strong> ${opt.text}</li>`;
+                    });
+                    content += '</ul>';
+                }
+                
+                questionEl.innerHTML = content;
+                questionsList.appendChild(questionEl);
+            });
+            container.appendChild(questionsList);
+        }
+
+        // Handle file selection: read file, parse content, and render questions.
+        async function handleFileSelect(event) {
+            const file = event.target.files[0];
+            const preview = document.getElementById('filePreview');
+            const fileName = document.getElementById('selectedFileName');
+            const uploadBtn = document.getElementById('uploadConfirmBtn');
+            
+            preview.innerHTML = '<p class="text-muted">Đang phân tích tệp...</p>';
+            if (!file) {
+                preview.innerHTML = '<p class="text-muted">Không có tệp được chọn</p>';
+                if (uploadBtn) uploadBtn.disabled = true;
+                if (fileName) fileName.textContent = '';
+                return;
+            }
+            if (fileName) fileName.textContent = file.name;
+            if (uploadBtn) uploadBtn.disabled = false;
+
+            const ext = (file.name.split('.').pop() || '').toLowerCase();
+            let textContent = '';
+
+            try {
+                if (ext === 'pdf' && window.pdfjsLib) {
+                    const url = URL.createObjectURL(file);
+                    const loadingTask = pdfjsLib.getDocument(url);
+                    const pdf = await loadingTask.promise;
+                    for (let i = 1; i <= pdf.numPages; i++) {
+                        const page = await pdf.getPage(i);
+                        const content = await page.getTextContent();
+                        textContent += content.items.map(item => item.str).join(' ') + '\n';
+                    }
+                    URL.revokeObjectURL(url);
+                } else if ((ext === 'docx' || ext === 'doc') && window.mammoth) {
+                    const arrayBuffer = await file.arrayBuffer();
+                    const result = await mammoth.extractRawText({ arrayBuffer: arrayBuffer });
+                    textContent = result.value;
+                } else if (ext === 'txt') {
+                    textContent = await file.text();
+                } else {
+                    preview.innerHTML = '<p class="text-warning">Định dạng tệp không được hỗ trợ để xem trước. Vui lòng tải lên PDF, DOCX, hoặc TXT.</p>';
+                    if (uploadBtn) uploadBtn.disabled = true;
+                    return;
+                }
+                
+                const questions = parseQuestionsFromText(textContent);
+                renderParsedQuestions(questions, preview);
+
+            } catch (err) {
+                console.error('Error parsing file:', err);
+                preview.innerHTML = '<p class="text-danger">Lỗi khi phân tích tệp: ' + (err.message || err) + '</p>';
+                if (uploadBtn) uploadBtn.disabled = true;
+            }
+        }
+
+        // Upload file to server endpoint
+        async function uploadFile() {
+            const fileInput = document.getElementById('examFileInput');
+            const file = fileInput?.files?.[0];
+            if (!file) return alert('Vui lòng chọn tệp trước khi gửi');
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            const uploadBtn = document.getElementById('uploadConfirmBtn');
+            uploadBtn.disabled = true;
+            uploadBtn.textContent = 'Đang gửi...';
+
+            try {
+                const response = await fetch('/api/admin/exams/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json().catch(() => ({}));
+
+                if (response.ok) {
+                    alert('Tải lên thành công');
+                    // close modal and reload list
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('createModal'));
+                    if (modal) modal.hide();
+                    loadExams(0);
+                } else {
+                    alert('Lỗi khi tải lên: ' + (data.message || response.statusText));
+                }
+            } catch (err) {
+                console.error('Upload error:', err);
+                alert('Lỗi khi gửi tệp lên server');
+            } finally {
+                uploadBtn.disabled = false;
+                uploadBtn.textContent = 'Tải Lên & Xác Nhận';
+            }
+        }
+
+        // Show empty state
+        function showEmptyState() {
+            document.getElementById('emptyState').style.display = 'block';
+            document.getElementById('examsTableBody').innerHTML = '';
+        }
+    </script>
+</body>
+</html>

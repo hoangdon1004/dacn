@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive Learning - MVP TOEIC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+    <style>
+        .adaptive-container {
+            display: flex;
+            height: calc(100vh - 60px);
+        }
+        .questions-panel {
+            flex: 1;
+            max-width: 70%;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8f9fa;
+        }
+        .questions-sidebar {
+            flex: 1;
+            max-width: 30%;
+            background: white;
+            border-left: 1px solid #ddd;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        .question-item {
+            padding: 8px 12px;
+            margin: 5px 0;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .question-item.answered {
+            background: #28a745;
+            color: white;
+        }
+        .question-item.current {
+            background: #1877f2;
+            color: white;
+        }
+        .question-content {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+        }
+        .option {
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option:hover {
+            background: #f0f2f5;
+        }
+        .option.selected {
+            border-color: #1877f2;
+            background: #e7f3ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="questions-panel">
+        <h4 class="mb-3">Adaptive Learning Exercise</h4>
+        <div id="questionContainer"></div>
+        
+        <div class="mt-4 d-flex justify-content-between">
+            <button type="button" class="btn btn-secondary" onclick="previousQuestion()">← Previous</button>
+            <button type="button" class="btn btn-primary" onclick="nextQuestion()">Next →</button>
+            <button type="button" class="btn btn-success" onclick="submitExercise()">Submit</button>
+        </div>
+    </div>
+
+    <div class="questions-sidebar">
+        <h5>Questions Progress</h5>
+        <div id="questionsList"></div>
+        
+        <hr>
+        
+        <h6>Statistics</h6>
+        <p>Answered: <strong id="answeredCount">0</strong></p>
+        <p>Total: <strong id="totalCount">0</strong></p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentQuestion = 0;
+        let questions = [];
+        let answers = {};
+        let exerciseId = null;
+
+        async function loadExercise() {
+            try {
+                const response = await fetch('/api/adaptive/history');
+                const data = await response.json();
+                
+                if (data.data.length === 0) {
+                    alert('No adaptive exercises found');
+                    window.location.href = '/user/dashboard';
+                    return;
+                }
+                
+                // Get latest exercise
+                const latest = data.data[0];
+                exerciseId = latest.exerciseId;
+                
+                // Load questions (in real implementation, you'd fetch from server)
+                loadQuestions();
+            } catch (error) {
+                alert('Error: ' + error.message);
+            }
+        }
+
+        async function loadQuestions() {
+            try {
+                const response = await fetch('/api/questions/random?count=25');
+                const data = await response.json();
+                questions = data.data;
+                
+                displayQuestion(0);
+                renderQuestionsList();
+            } catch (error) {
+                alert('Error loading questions: ' + error.message);
+            }
+        }
+
+        function displayQuestion(index) {
+            if (index < 0 || index >= questions.length) return;
+            
+            currentQuestion = index;
+            const q = questions[index];
+            
+            const container = document.getElementById('questionContainer');
+            container.innerHTML = `
+                <div class="question-content">
+                    <h5>Question ${index + 1}/${questions.length}</h5>
+                    <p>${q.content}</p>
+                    
+                    <div class="options">
+                        <div class="option ${answers[q.questionId] === 'A' ? 'selected' : ''}" 
+                             onclick="selectAnswer(${q.questionId}, 'A')">
+                            <strong>A.</strong> ${q.optionA}
+                        </div>
+                        <div class="option ${answers[q.questionId] === 'B' ? 'selected' : ''}" 
+                             onclick="selectAnswer(${q.questionId}, 'B')">
+                            <strong>B.</strong> ${q.optionB}
+                        </div>
+                        <div class="option ${answers[q.questionId] === 'C' ? 'selected' : ''}" 
+                             onclick="selectAnswer(${q.questionId}, 'C')">
+                            <strong>C.</strong> ${q.optionC}
+                        </div>
+                        <div class="option ${answers[q.questionId] === 'D' ? 'selected' : ''}" 
+                             onclick="selectAnswer(${q.questionId}, 'D')">
+                            <strong>D.</strong> ${q.optionD}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectAnswer(questionId, option) {
+            answers[questionId] = option;
+            renderQuestionsList();
+            displayQuestion(currentQuestion);
+        }
+
+        function renderQuestionsList() {
+            const list = document.getElementById('questionsList');
+            let html = '';
+            
+            questions.forEach((q, index) => {
+                const answered = answers[q.questionId] ? 'answered' : '';
+                const current = index === currentQuestion ? 'current' : '';
+                const classes = `question-item ${answered} ${current}`;
+                
+                html += `<div class="${classes}" onclick="displayQuestion(${index})">${index + 1}</div>`;
+            });
+            
+            list.innerHTML = html;
+            document.getElementById('answeredCount').textContent = Object.keys(answers).length;
+            document.getElementById('totalCount').textContent = questions.length;
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < questions.length - 1) {
+                displayQuestion(currentQuestion + 1);
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                displayQuestion(currentQuestion - 1);
+            }
+        }
+
+        async function submitExercise() {
+            try {
+                const response = await fetch(`/api/adaptive/submit?exerciseId=${exerciseId}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(answers)
+                });
+                
+                const data = await response.json();
+                if (data.success) {
+                    alert(`Exercise completed!\nScore: ${data.data.totalScore}/100\nAccuracy: ${data.data.accuracy.toFixed(1)}%`);
+                    window.location.href = '/user/dashboard';
+                }
+            } catch (error) {
+                alert('Error submitting: ' + error.message);
+            }
+        }
+
+        loadExercise();
+    </script>
+</body>
+</html>

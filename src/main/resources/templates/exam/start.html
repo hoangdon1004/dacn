@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Exam - MVP TOEIC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link th:href="@{/css/style.css}" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            padding: 40px 20px;
+        }
+
+        .exam-start-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        .header-section h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-section p {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        /* --- Tabs Navigation --- */
+        .nav-tabs-custom {
+            border-bottom: 3px solid white;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-tabs-custom .nav-link {
+            color: rgba(255, 255, 255, 0.8);
+            border: none;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav-tabs-custom .nav-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .nav-tabs-custom .nav-link.active {
+            background: white;
+            color: #667eea;
+        }
+
+        /* --- Exam Selection Cards --- */
+        .exam-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .exam-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .exam-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .exam-card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            position: relative;
+        }
+
+        .exam-card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .exam-card-badge.new {
+            background: #ff6b6b;
+        }
+
+        .exam-card-badge.popular {
+            background: #ffd93d;
+            color: #333;
+        }
+
+        .exam-card-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .exam-card-code {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+
+        .exam-card-body {
+            padding: 20px;
+        }
+
+        .exam-info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #606770;
+        }
+
+        .exam-info-item i {
+            color: #667eea;
+            width: 20px;
+            text-align: center;
+        }
+
+        .exam-difficulty {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 8px 0;
+        }
+
+        .exam-difficulty.beginner {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .exam-difficulty.intermediate {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .exam-difficulty.advanced {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .exam-stats {
+            display: flex;
+            justify-content: space-between;
+            margin: 15px 0;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1c1e21;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #606770;
+            margin-top: 3px;
+        }
+
+        .exam-card-footer {
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-top: 1px solid #ddd;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-start-exam {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-start-exam:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+            color: white;
+            text-decoration: none;
+        }
+
+        .btn-preview {
+            flex: 0 0 auto;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .btn-preview:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* --- Filters --- */
+        .filter-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filter-item label {
+            color: white;
+            font-weight: 600;
+            margin: 0;
+            min-width: 100px;
+        }
+
+        .filter-item select,
+        .filter-item input {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            background: white;
+            color: #1c1e21;
+            font-weight: 500;
+            min-width: 150px;
+        }
+
+        /* --- Empty State --- */
+        .empty-state {
+            background: white;
+            padding: 60px 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.6;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            color: #1c1e21;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #606770;
+            margin-bottom: 30px;
+        }
+
+        /* --- Info Banners --- */
+        .info-banner {
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid white;
+            padding: 15px 20px;
+            border-radius: 6px;
+            color: white;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .info-banner i {
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .info-banner p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .header-section h1 {
+                font-size: 28px;
+            }
+
+            .exam-cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-tabs-custom {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-item label {
+                min-width: auto;
+            }
+
+            .filter-item select,
+            .filter-item input {
+                min-width: auto;
+                width: 100%;
+            }
+        }
+
+        /* --- Modal for exam instructions --- */
+        .modal-content {
+            border-radius: 12px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .modal-header .btn-close {
+            filter: brightness(0) invert(1);
+        }
+
+        .instruction-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .instruction-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #ddd;
+            display: flex;
+            gap: 12px;
+        }
+
+        .instruction-list li:last-child {
+            border-bottom: none;
+        }
+
+        .instruction-list i {
+            color: #667eea;
+            min-width: 24px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="exam-start-container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <h1>📚 TOEIC Reading Exam</h1>
+            <p>Choose an exam below to start your practice or review previous exams</p>
+        </div>
+
+        <!-- Info Banner -->
+        <div class="info-banner">
+            <i class="fas fa-info-circle"></i>
+            <p><strong>💡 Tip:</strong> Each exam contains 100 questions and takes approximately 2.5 hours. You can save your progress and return later.</p>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs-custom">
+            <a href="#" class="nav-link active" data-tab="available">
+                <i class="fas fa-play-circle"></i> Available Exams
+            </a>
+            <a href="#" class="nav-link" data-tab="my-exams">
+                <i class="fas fa-history"></i> My Exams
+            </a>
+            <a href="#" class="nav-link" data-tab="collections">
+                <i class="fas fa-folder"></i> Collections
+            </a>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="filter-section" id="filterSection">
+            <div class="filter-group">
+                <div class="filter-item">
+                    <label for="difficultyFilter">Difficulty:</label>
+                    <select id="difficultyFilter" onchange="filterExams()">
+                        <option value="">All Levels</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label for="sortFilter">Sort by:</label>
+                    <select id="sortFilter" onchange="filterExams()">
+                        <option value="newest">Newest First</option>
+                        <option value="popular">Most Popular</option>
+                        <option value="difficulty">Difficulty</option>
+                    </select>
+                </div>
+                <div class="filter-item">
+                    <label for="searchFilter">Search:</label>
+                    <input type="text" id="searchFilter" placeholder="Search exams..." onkeyup="filterExams()">
+                </div>
+            </div>
+        </div>
+
+        <!-- Available Exams Tab -->
+        <div id="available-content">
+            <div class="exam-cards-grid" id="examCardsContainer">
+                <!-- Exam cards will be loaded here -->
+            </div>
+        </div>
+
+        <!-- My Exams Tab -->
+        <div id="my-exams-content" style="display: none;">
+            <div class="exam-cards-grid" id="myExamsContainer">
+                <!-- My exams will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Collections Tab -->
+        <div id="collections-content" style="display: none;">
+            <div class="exam-cards-grid" id="collectionsContainer">
+                <!-- Collections will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions Modal -->
+    <div class="modal fade" id="instructionsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">📋 Exam Instructions</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <h6 class="mb-3">Before you start, please read these important instructions:</h6>
+                    <ul class="instruction-list">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Duration:</strong> You will have 120 minutes (2 hours) to complete the exam. The timer will be displayed at the top of the page.
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Questions:</strong> The exam contains 100 questions. You must answer all questions to submit.
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Navigation:</strong> Use the question number panel on the right side to navigate between questions.
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Question Status:</strong> Green = answered, Yellow = unanswered, Blue = current question.
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Automatic Saving:</strong> Your answers are saved automatically. Do not close the browser during the exam.
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Review:</strong> You can review and change your answers before submitting.
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <strong>Submission:</strong> Once submitted, your exam cannot be modified. Review all answers before clicking "Submit".
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="startExamBtn">
+                        <i class="fas fa-play"></i> Start Exam Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Sample exam data - Replace with API call
+        const sampleExams = [
+            {
+                id: 1,
+                code: "EXAM-2024-001",
+                title: "Full TOEIC Practice Test",
+                difficulty: "intermediate",
+                totalQuestions: 100,
+                timeLimit: 120,
+                passedCount: 245,
+                averageScore: 78,
+                description: "Complete TOEIC practice exam with listening and reading sections",
+                badge: "popular",
+                lastTaken: null,
+                progress: null
+            },
+            {
+                id: 2,
+                code: "EXAM-2024-002",
+                title: "Reading Comprehension Basics",
+                difficulty: "beginner",
+                totalQuestions: 100,
+                timeLimit: 90,
+                passedCount: 189,
+                averageScore: 82,
+                description: "Beginner-friendly reading comprehension practice",
+                badge: "new",
+                lastTaken: "2024-11-20",
+                progress: 60
+            },
+            {
+                id: 3,
+                code: "EXAM-2024-003",
+                title: "Advanced Vocabulary Challenge",
+                difficulty: "advanced",
+                totalQuestions: 100,
+                timeLimit: 120,
+                passedCount: 124,
+                averageScore: 71,
+                description: "Challenge your vocabulary with advanced-level questions",
+                badge: null,
+                lastTaken: null,
+                progress: null
+            },
+            {
+                id: 4,
+                code: "EXAM-2024-004",
+                title: "Grammar Mastery Test",
+                difficulty: "intermediate",
+                totalQuestions: 100,
+                timeLimit: 100,
+                passedCount: 198,
+                averageScore: 75,
+                description: "Focus on grammar rules and sentence structure",
+                badge: null,
+                lastTaken: "2024-11-18",
+                progress: 100
+            },
+            {
+                id: 5,
+                code: "EXAM-2024-005",
+                title: "TOEIC Mini Test - Part 1&2",
+                difficulty: "beginner",
+                totalQuestions: 50,
+                timeLimit: 30,
+                passedCount: 312,
+                averageScore: 85,
+                description: "Quick practice with TOEIC Part 1 & 2 questions",
+                badge: "popular",
+                lastTaken: null,
+                progress: null
+            },
+            {
+                id: 6,
+                code: "EXAM-2024-006",
+                title: "Reading Passage Deep Dive",
+                difficulty: "advanced",
+                totalQuestions: 100,
+                timeLimit: 120,
+                passedCount: 92,
+                averageScore: 68,
+                description: "Complex reading passages with detailed comprehension questions",
+                badge: null,
+                lastTaken: null,
+                progress: null
+            }
+        ];
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAvailableExams();
+            setupTabNavigation();
+        });
+
+        // Load available exams
+        function loadAvailableExams() {
+            const container = document.getElementById('examCardsContainer');
+            container.innerHTML = sampleExams.map(exam => createExamCard(exam)).join('');
+            attachCardListeners();
+        }
+
+        // Create exam card HTML
+        function createExamCard(exam) {
+            const badgeHtml = exam.badge ? `<span class="exam-card-badge ${exam.badge}">
+                ${exam.badge === 'new' ? '🆕 NEW' : '⭐ POPULAR'}
+            </span>` : '';
+
+            const progressHtml = exam.progress !== null ? `
+                <div class="mt-2">
+                    <small class="text-muted">Progress: ${exam.progress}%</small>
+                    <div class="progress" style="height: 6px;">
+                        <div class="progress-bar" style="width: ${exam.progress}%;"></div>
+                    </div>
+                </div>
+            ` : '';
+
+            return `
+                <div class="exam-card" data-exam-id="${exam.id}" data-difficulty="${exam.difficulty}">
+                    <div class="exam-card-header">
+                        ${badgeHtml}
+                        <div class="exam-card-title">${exam.title}</div>
+                        <div class="exam-card-code">${exam.code}</div>
+                    </div>
+                    <div class="exam-card-body">
+                        <p style="color: #606770; font-size: 14px; margin-bottom: 12px;">${exam.description}</p>
+                        <div class="exam-difficulty ${exam.difficulty}">
+                            ${exam.difficulty.charAt(0).toUpperCase() + exam.difficulty.slice(1)}
+                        </div>
+                        <div class="exam-info-item">
+                            <i class="fas fa-list-ol"></i>
+                            <span>${exam.totalQuestions} Questions</span>
+                        </div>
+                        <div class="exam-info-item">
+                            <i class="fas fa-clock"></i>
+                            <span>${exam.timeLimit} minutes</span>
+                        </div>
+                        <div class="exam-info-item">
+                            <i class="fas fa-users"></i>
+                            <span>${exam.passedCount} students completed</span>
+                        </div>
+                        <div class="exam-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">${exam.averageScore}</div>
+                                <div class="stat-label">Avg Score</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">${exam.passedCount}</div>
+                                <div class="stat-label">Attempts</div>
+                            </div>
+                        </div>
+                        ${progressHtml}
+                    </div>
+                    <div class="exam-card-footer">
+                        <a href="#" class="btn-start-exam" onclick="startExam(${exam.id}); return false;">
+                            <i class="fas fa-play"></i> Start
+                        </a>
+                        <button class="btn-preview" onclick="previewExam(${exam.id})">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Setup tab navigation
+        function setupTabNavigation() {
+            document.querySelectorAll('.nav-tabs-custom .nav-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const tab = link.dataset.tab;
+
+                    // Update active link
+                    document.querySelectorAll('.nav-tabs-custom .nav-link').forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+
+                    // Update content visibility
+                    document.querySelectorAll('[id$="-content"]').forEach(content => {
+                        content.style.display = 'none';
+                    });
+                    document.getElementById(`${tab}-content`).style.display = 'block';
+
+                    // Load content based on tab
+                    if (tab === 'my-exams') {
+                        loadMyExams();
+                    } else if (tab === 'collections') {
+                        loadCollections();
+                    }
+                });
+            });
+        }
+
+        // Load my exams
+        function loadMyExams() {
+            const container = document.getElementById('myExamsContainer');
+            const myExams = sampleExams.filter(exam => exam.progress !== null);
+            
+            if (myExams.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1/-1;">
+                        <div class="empty-state-icon">📭</div>
+                        <h3>No Exams Yet</h3>
+                        <p>You haven't started any exams yet. Go to Available Exams to get started!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = myExams.map(exam => createExamCard(exam)).join('');
+            attachCardListeners();
+        }
+
+        // Load collections
+        function loadCollections() {
+            const container = document.getElementById('collectionsContainer');
+            container.innerHTML = `
+                <div class="empty-state" style="grid-column: 1/-1;">
+                    <div class="empty-state-icon">📚</div>
+                    <h3>Collections Coming Soon</h3>
+                    <p>Curated exam collections will be available soon!</p>
+                </div>
+            `;
+        }
+
+        // Filter exams
+        function filterExams() {
+            const difficulty = document.getElementById('difficultyFilter').value;
+            const search = document.getElementById('searchFilter').value.toLowerCase();
+            const sort = document.getElementById('sortFilter').value;
+
+            let filtered = sampleExams.filter(exam => {
+                const matchDifficulty = !difficulty || exam.difficulty === difficulty;
+                const matchSearch = !search || exam.title.toLowerCase().includes(search) || exam.code.toLowerCase().includes(search);
+                return matchDifficulty && matchSearch;
+            });
+
+            // Sort
+            if (sort === 'popular') {
+                filtered.sort((a, b) => b.passedCount - a.passedCount);
+            } else if (sort === 'difficulty') {
+                const diffOrder = { beginner: 0, intermediate: 1, advanced: 2 };
+                filtered.sort((a, b) => diffOrder[a.difficulty] - diffOrder[b.difficulty]);
+            } else {
+                filtered.sort((a, b) => b.id - a.id);
+            }
+
+            const container = document.getElementById('examCardsContainer');
+            container.innerHTML = filtered.map(exam => createExamCard(exam)).join('');
+            attachCardListeners();
+        }
+
+        // Start exam
+        function startExam(examId) {
+            const exam = sampleExams.find(e => e.id === examId);
+            if (!exam) return;
+
+            // Show instructions modal
+            const modal = new bootstrap.Modal(document.getElementById('instructionsModal'));
+            document.getElementById('startExamBtn').onclick = () => {
+                modal.hide();
+                // Redirect to actual exam
+                window.location.href = `/exam/take?examId=${examId}`;
+            };
+            modal.show();
+        }
+
+        // Preview exam
+        function previewExam(examId) {
+            const exam = sampleExams.find(e => e.id === examId);
+            if (!exam) return;
+
+            const previewHtml = `
+                <div class="alert alert-info">
+                    <strong>${exam.title}</strong><br>
+                    Code: ${exam.code}<br>
+                    Questions: ${exam.totalQuestions}<br>
+                    Duration: ${exam.timeLimit} minutes
+                </div>
+            `;
+            
+            // For now, just alert - could be expanded to show question preview
+            alert(`Preview: ${exam.title}\n\n${exam.description}\n\nQuestions: ${exam.totalQuestions}\nDuration: ${exam.timeLimit} min`);
+        }
+
+        // Attach listeners to cards
+        function attachCardListeners() {
+            document.querySelectorAll('.exam-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (e.target.closest('.btn-start-exam') || e.target.closest('.btn-preview')) return;
+                    const examId = card.dataset.examId;
+                    startExam(parseInt(examId));
+                });
+            });
+        }
+    </script>
+</body>
+</html>

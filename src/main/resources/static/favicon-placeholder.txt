@@ -1,0 +1,7 @@
+This is a placeholder for favicon.ico
+To create an actual favicon:
+1. Generate a favicon from: https://favicon.io or https://www.favicon-generator.org/
+2. Place the favicon.ico file in this directory (src/main/resources/static/)
+3. The WebConfig.java will serve it automatically
+
+The application will work without a favicon - it just prevents the 404/500 errors.
