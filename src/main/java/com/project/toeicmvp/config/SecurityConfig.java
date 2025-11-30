@@ -55,24 +55,18 @@ public class SecurityConfig {
             )
             
             // 3. Phân quyền truy cập (Authorize)
+            // Trong SecurityConfig.java
             .authorizeHttpRequests(auth -> auth
-                // Tài nguyên tĩnh (CSS, JS, Ảnh) -> Ai cũng truy cập được
-                .requestMatchers("/static/**", "/css/**", "/js/**", "/images/**", "/favicon.ico", "/error").permitAll()
+                .requestMatchers("/login", "/register", "/css/**", "/js/**", "/static/**", "/favicon.ico").permitAll()
                 
-                // Trang Auth (Login, Register) -> Ai cũng truy cập được
-                .requestMatchers("/login", "/register", "/api/auth/**").permitAll()
+                // --- CHO PHÉP USER TRUY CẬP QUẢN LÝ CÂU HỎI ---
+                .requestMatchers("/questions/**", "/api/questions/**").authenticated() 
+                // (Trước đây có thể bạn để là .hasRole("ADMIN"), giờ đổi thành .authenticated() là được)
                 
-                // Admin -> Cần quyền ADMIN
-                .requestMatchers("/admin/**", "/api/admin/**").hasRole("ADMIN")
+                // Chỉ giữ lại các trang nhạy cảm cho Admin
+                .requestMatchers("/admin/users", "/admin/reports").hasRole("ADMIN") 
                 
-                // Các API khác -> Cần đăng nhập (Authenticated)
-                .requestMatchers("/api/**").authenticated()
-                
-                // Các trang người dùng -> Cần đăng nhập
-                .requestMatchers("/exam/**", "/progress", "/adaptive/**", "/questions", "/dashboard", "/").authenticated()
-                
-                // Còn lại -> Cho phép hết (hoặc chặn tùy nhu cầu)
-                .anyRequest().permitAll()
+                .anyRequest().authenticated()
             )
             
             // 4. Cấu hình Form Login

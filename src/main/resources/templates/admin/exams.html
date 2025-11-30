@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" 
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"> <head>
+    </head>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -588,7 +590,7 @@
     <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
 
-    <script>
+    <script th:inline="none">
         // Configure PDF.js worker
         if (window.pdfjsLib) {
             pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
@@ -600,14 +602,7 @@
         let searchKeyword = '';
 
         // Load exams on page load
-        document.addEventListener('DOMContentLoaded', function() {
-            loadExams();
-            // Wire file input listener (in case modal opened later)
-            const fileInput = document.getElementById('examFileInput');
-            if (fileInput) fileInput.addEventListener('change', handleFileSelect);
-            const uploadBtn = document.getElementById('uploadConfirmBtn');
-            if (uploadBtn) uploadBtn.addEventListener('click', uploadFile);
-        });
+
 
         // Load exams with pagination and search
         async function loadExams(page = 0) {
@@ -1005,6 +1000,15 @@ function parseQuestionsFromText(text) {
             document.getElementById('emptyState').style.display = 'block';
             document.getElementById('examsTableBody').innerHTML = '';
         }
+
+                document.addEventListener('DOMContentLoaded', function() {
+            loadExams();
+            // Wire file input listener (in case modal opened later)
+            const fileInput = document.getElementById('examFileInput');
+            if (fileInput) fileInput.addEventListener('change', handleFileSelect);
+            const uploadBtn = document.getElementById('uploadConfirmBtn');
+            if (uploadBtn) uploadBtn.addEventListener('click', uploadFile);
+        });
     </script>
 </body>
 </html>

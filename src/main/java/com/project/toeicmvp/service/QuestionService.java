@@ -59,4 +59,8 @@ public interface QuestionService {
      * Tạo hàng loạt câu hỏi từ file upload
      */
     List<QuestionDTO> createBatchQuestions(List<QuestionImportDto> dtos, User user);
+
+
+    // Thêm dòng này vào interface QuestionService
+List<QuestionDTO> getQuestionsByUser(User user);
 }

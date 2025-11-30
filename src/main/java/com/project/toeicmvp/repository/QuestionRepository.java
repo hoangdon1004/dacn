@@ -1,6 +1,7 @@
 package com.project.toeicmvp.repository;
 
 import com.project.toeicmvp.entity.Question;
+import com.project.toeicmvp.entity.User;
 import com.project.toeicmvp.util.SkillType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -35,4 +36,11 @@ public interface QuestionRepository extends JpaRepository<Question, Long> {
     // Tìm kiếm (Dùng cho Search bar)
     @Query("SELECT q FROM Question q WHERE q.content LIKE CONCAT('%', :keyword, '%') AND q.isDeleted = false")
     List<Question> searchByKeyword(@Param("keyword") String keyword);
+
+    // --- THÊM HÀM NÀY ---
+    // Kiểm tra xem có câu hỏi nào trùng nội dung không (trả về true/false)
+    boolean existsByContent(String content);
+    // --- THÊM HÀM NÀY ---
+    // Tìm câu hỏi của một User cụ thể (chưa bị xóa)
+    List<Question> findByCreatedByAndIsDeletedFalse(User user);
 }

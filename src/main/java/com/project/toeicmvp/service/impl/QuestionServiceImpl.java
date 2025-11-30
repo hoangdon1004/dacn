@@ -26,47 +26,53 @@ public class QuestionServiceImpl implements QuestionService {
     private QuestionRepository questionRepository;
 
     // --- 1. TÍNH NĂNG UPLOAD FILE (BATCH CREATE) - PHIÊN BẢN AN TOÀN ---
+// --- CẬP NHẬT HÀM NÀY ---
     @Override
     @Transactional
     public List<QuestionDTO> createBatchQuestions(List<QuestionImportDto> dtos, User user) {
         List<Question> questionsToSave = new ArrayList<>();
+        int duplicateCount = 0; // Biến đếm số câu trùng
 
         for (QuestionImportDto dto : dtos) {
             try {
-                Question q = new Question();
-
-                // 1. Xử lý Content (An toàn với null)
-                String text = dto.getText() != null ? dto.getText() : "Câu hỏi chưa có nội dung";
+                // 1. Xử lý Content (Ghép đoạn văn nếu có)
+                String text = dto.getText() != null ? dto.getText().trim() : "";
                 String fullContent = text;
                 
                 if (dto.getPassage() != null && !dto.getPassage().trim().isEmpty()) {
-                    fullContent = "Doan_van: " + dto.getPassage() + "\n\n" + text;
+                    fullContent = "Doan_van: " + dto.getPassage().trim() + "\n\n" + text;
                 }
+
+                // --- KIỂM TRA TRÙNG LẶP TẠI ĐÂY ---
+                if (questionRepository.existsByContent(fullContent)) {
+                    duplicateCount++;
+                    System.out.println("Bỏ qua câu trùng: " + text.substring(0, Math.min(text.length(), 30)) + "...");
+                    continue; // Bỏ qua vòng lặp này, không lưu
+                }
+                // -----------------------------------
+
+                Question q = new Question();
                 q.setContent(fullContent);
 
-                // 2. KHỞI TẠO MẶC ĐỊNH CHO CÁC OPTIONS (Tránh lỗi SQL Not Null)
-                // Nếu file word thiếu đáp án nào, nó sẽ lưu là chuỗi rỗng "" thay vì null
-                q.setOptionA("");
-                q.setOptionB("");
-                q.setOptionC("");
-                q.setOptionD("");
+                // 2. Khởi tạo options mặc định
+                q.setOptionA(""); q.setOptionB(""); q.setOptionC(""); q.setOptionD("");
 
-                // 3. Map đáp án từ DTO (Ghi đè lên giá trị mặc định nếu có)
+                // 3. Map đáp án
                 if (dto.getOptions() != null) {
                     for (QuestionImportDto.OptionDto opt : dto.getOptions()) {
                         if (opt.getText() == null) continue;
                         String label = opt.getLabel().toUpperCase().replace(".", "").trim();
                         switch (label) {
-                            case "A": q.setOptionA(opt.getText()); break;
-                            case "B": q.setOptionB(opt.getText()); break;
-                            case "C": q.setOptionC(opt.getText()); break;
-                            case "D": q.setOptionD(opt.getText()); break;
+                            case "A" -> q.setOptionA(opt.getText().trim());
+                            case "B" -> q.setOptionB(opt.getText().trim());
+                            case "C" -> q.setOptionC(opt.getText().trim());
+                            case "D" -> q.setOptionD(opt.getText().trim());
                         }
                     }
                 }
 
-                // 4. Các giá trị bắt buộc khác
-                q.setCorrectOption("A"); // Mặc định A
+                // 4. Các giá trị khác
+                q.setCorrectOption("A");
                 q.setSkillType(SkillType.READING);
                 q.setCreatedBy(user);
                 q.setDeleted(false);
@@ -75,20 +81,22 @@ public class QuestionServiceImpl implements QuestionService {
                 questionsToSave.add(q);
                 
             } catch (Exception e) {
-                // Log lỗi câu này ra console nhưng KHÔNG dừng chương trình
-                System.err.println("Lỗi khi xử lý câu hỏi số " + dto.getNumber() + ": " + e.getMessage());
+                System.err.println("Lỗi xử lý câu " + dto.getNumber());
             }
         }
 
-        // Lưu vào DB
+        // Lưu các câu KHÔNG TRÙNG vào DB
         if (!questionsToSave.isEmpty()) {
             List<Question> savedQuestions = questionRepository.saveAll(questionsToSave);
+            
+            // (Tùy chọn) Bạn có thể log ra console để biết
+            System.out.println("Đã lưu: " + savedQuestions.size() + " câu. Bỏ qua trùng: " + duplicateCount + " câu.");
+            
             return savedQuestions.stream().map(this::convertToDTO).collect(Collectors.toList());
         }
         
         return new ArrayList<>();
     }
-
     // --- 2. CÁC TÍNH NĂNG CRUD (LOGIC CỦA BẠN CHUYỂN SANG) ---
 
     @Override
@@ -162,6 +170,17 @@ public class QuestionServiceImpl implements QuestionService {
         mapDtoToEntity(dto, question); // Cập nhật thông tin mới
 
         return convertToDTO(questionRepository.save(question));
+    }
+
+
+    // Trong file QuestionServiceImpl.java
+
+    @Override
+    public List<QuestionDTO> getQuestionsByUser(User user) {
+        return questionRepository.findByCreatedByAndIsDeletedFalse(user)
+                .stream()
+                .map(this::convertToDTO)
+                .collect(Collectors.toList());
     }
 
     @Override
