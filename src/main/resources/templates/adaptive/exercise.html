@@ -96,26 +96,34 @@
         let exerciseId = null;
 
         async function loadExercise() {
-            try {
-                const response = await fetch('/api/adaptive/history');
-                const data = await response.json();
-                
-                if (data.data.length === 0) {
-                    alert('No adaptive exercises found');
-                    window.location.href = '/user/dashboard';
-                    return;
-                }
-                
-                // Get latest exercise
-                const latest = data.data[0];
-                exerciseId = latest.exerciseId;
-                
-                // Load questions (in real implementation, you'd fetch from server)
-                loadQuestions();
-            } catch (error) {
-                alert('Error: ' + error.message);
+    try {
+        // GỌI API TẠO MỚI (Thay vì lấy history)
+        const response = await fetch('/api/adaptive/start', { 
+            method: 'POST' 
+        });
+        const data = await response.json();
+        
+        if (data.success) {
+            // Lưu ID bài tập mới
+            exerciseId = data.data.exerciseId;
+            // Lấy danh sách câu hỏi từ response (Server đã chọn sẵn câu hỏi Adaptive)
+            questions = data.data.questions; 
+            
+            if (!questions || questions.length === 0) {
+                alert("Không tìm thấy câu hỏi phù hợp để ôn tập!");
+                return;
             }
+
+            displayQuestion(0);
+            renderQuestionsList();
+        } else {
+            alert('Lỗi: ' + data.message);
         }
+    } catch (error) {
+        console.error(error);
+        alert('Lỗi khi tạo bài tập: ' + error.message);
+    }
+}
 
         async function loadQuestions() {
             try {

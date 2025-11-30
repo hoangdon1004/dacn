@@ -15,4 +15,15 @@ public interface ExamAnswerRepository extends JpaRepository<ExamAnswer, Long> {
     
     @Query("SELECT ea FROM ExamAnswer ea WHERE ea.exam = :exam AND ea.isCorrect = false")
     List<ExamAnswer> findIncorrectAnswers(@Param("exam") Exam exam);
+
+
+
+    // Thêm hàm này vào Interface
+@Query("SELECT q.skillType, COUNT(ea) as wrongCount " +
+       "FROM ExamAnswer ea JOIN ea.question q " +
+       "JOIN ea.exam e " +
+       "WHERE e.user.userId = :userId AND ea.isCorrect = false " +
+       "GROUP BY q.skillType " +
+       "ORDER BY wrongCount DESC")
+List<Object[]> findWeakestSkillsByUser(@Param("userId") Long userId);
 }

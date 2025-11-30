@@ -18,7 +18,7 @@ public class AuthController {
 
     @GetMapping("/login")
     public String showLoginForm() {
-        return "auth/login"; // Trả về file templates/auth/login.html
+        return "auth/login";
     }
 
     @GetMapping("/register")
@@ -40,24 +40,25 @@ public class AuthController {
         }
     }
     
-    // Trang chủ tạm thời (Dashboard) - Redirect based on role
+    // Trang chủ (Root URL) - Điều hướng theo quyền
     @GetMapping("/")
     public String home(Authentication authentication) {
         if (authentication != null && authentication.isAuthenticated()) {
-            // Check if user has ADMIN role
+            // Check admin
             for (GrantedAuthority auth : authentication.getAuthorities()) {
                 if (auth.getAuthority().equals("ROLE_ADMIN")) {
                     return "redirect:/admin/dashboard";
                 }
             }
-            // Default to user dashboard
+            // Mặc định về dashboard user
             return "redirect:/dashboard";
         }
         return "redirect:/login";
     }
     
-    @GetMapping("/dashboard")
+    // --- CẬP NHẬT: Map cả 2 đường dẫn để tránh lỗi 404 ---
+    @GetMapping({"/dashboard", "/user/dashboard"})
     public String userDashboard() {
-        return "user/dashboard";
+        return "user/dashboard"; // File HTML nằm tại src/main/resources/templates/user/dashboard.html
     }
 }

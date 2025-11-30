@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 @NoArgsConstructor
@@ -14,4 +15,5 @@ public class AdaptiveExerciseDTO {
     private LocalDateTime createdAt;
     private Integer questionCount;
     private Double accuracy;
+    private List<QuestionDTO> questions;
 }
