@@ -1,5 +1,6 @@
 package com.project.toeicmvp.dto;
 
+import java.time.LocalDateTime;
 import com.project.toeicmvp.util.SkillType;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -18,4 +19,10 @@ public class QuestionDTO {
     private String correctOption;
     private SkillType skillType;
     private String explanation;
+
+    // --- BỔ SUNG 2 TRƯỜNG THIẾU TẠI ĐÂY ---
+    
+    private LocalDateTime createdAt; // Lombok sẽ tự sinh hàm setCreatedAt()
+    
+    private String createdBy;        // Lombok sẽ tự sinh hàm setCreatedBy()
 }

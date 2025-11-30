@@ -318,23 +318,70 @@
                 justify-content: center;
             }
         }
+
+        /* (Giữ nguyên CSS cũ của bạn) */
+        body { background: #f5f7fa; padding: 40px 20px; font-family: system-ui, -apple-system, sans-serif; }
+        .result-container { max-width: 1000px; margin: 0 auto; }
+        .score-card { background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 40px; border-radius: 15px; text-align: center; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4); }
+        .total-score { font-size: 64px; font-weight: 800; margin: 0; }
+        .skill-card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; border-left: 5px solid #667eea; }
+        .skill-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .skill-name { font-weight: 700; font-size: 18px; color: #333; }
+        .skill-score { font-weight: 800; color: #667eea; font-size: 20px; }
+        .progress { height: 10px; border-radius: 5px; background-color: #e9ecef; }
+        .progress-bar { background-color: #667eea; }
+        .answer-item { background: white; border: 1px solid #eee; padding: 15px; margin-bottom: 10px; border-radius: 8px; }
+        .answer-item.correct { border-left: 5px solid #28a745; }
+        .answer-item.incorrect { border-left: 5px solid #dc3545; }
+        .badge-correct { background-color: #d4edda; color: #155724; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .badge-incorrect { background-color: #f8d7da; color: #721c24; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
     </style>
 </head>
 <body>
     <div class="result-container">
-        <!-- Header -->
         <div class="result-header">
             <h1>📊 Exam Results</h1>
             <p>Here's your detailed exam performance analysis</p>
         </div>
 
-        <!-- Score Card -->
-        <div class="score-card" id="scoreCard"></div>
+        <div class="score-card">
+            <h2>
+                <span th:text="${result.totalScore}">0</span>/100
+            </h2>
+            <p>Total Score</p>
+            <p style="font-size: 16px; opacity: 0.9;">
+                <i class="fas fa-clock"></i> Duration: 
+                <span th:text="${result.durationSeconds / 60}">0</span> minutes
+            </p>
+        </div>
 
-        <!-- Skill Analysis -->
-        <div class="skill-analysis" id="skillAnalysis"></div>
+        <div class="skill-analysis">
+            <th:block th:if="${result.analysis != null and result.analysis.skillAnalysis != null}">
+                <div th:each="skill : ${result.analysis.skillAnalysis}" class="skill-card">
+                    <div class="skill-name" th:text="${skill.skillType}">Skill Name</div>
+                    <div class="skill-score" th:text="${#numbers.formatDecimal(skill.accuracy, 1, 1) + '%'}">0.0%</div>
+                    <div class="skill-stats">
+                        <span th:text="${skill.correct}">0</span>/<span th:text="${skill.total}">0</span> correct
+                    </div>
+                    
+                    <div class="progress">
+                        <div class="progress-bar" role="progressbar" 
+                             th:style="'width: ' + ${skill.accuracy} + '%'"
+                             th:aria-valuenow="${skill.accuracy}" aria-valuemin="0" aria-valuemax="100">
+                        </div>
+                    </div>
 
-        <!-- Charts -->
+                    <div th:if="${skill.accuracy >= 80}" class="skill-status status-excellent">Excellent</div>
+                    <div th:if="${skill.accuracy >= 60 and skill.accuracy < 80}" class="skill-status status-good">Good</div>
+                    <div th:if="${skill.accuracy < 60}" class="skill-status status-need-improvement">Need Improvement</div>
+                </div>
+            </th:block>
+            
+            <p th:if="${result.analysis == null or result.analysis.skillAnalysis == null}" class="text-center w-100 text-muted">
+                No skill analysis available.
+            </p>
+        </div>
+
         <div class="charts-section">
             <div class="chart-card">
                 <div class="chart-title">Answer Distribution</div>
@@ -346,136 +393,77 @@
             </div>
         </div>
 
-        <!-- Answer Details -->
         <div class="answers-section">
             <h2>Detailed Answer Review</h2>
-            <div id="answersList"></div>
+            <div id="answersList">
+                <div th:each="answer, stat : ${result.answerDetails}" 
+                     class="answer-item"
+                     th:classappend="${answer.isCorrect} ? 'correct' : 'incorrect'">
+                    
+                    <div class="answer-number">
+                        <i class="fas" th:classappend="${answer.isCorrect} ? 'fa-check-circle' : 'fa-times-circle'"></i>
+                        Question <span th:text="${stat.count}">1</span> - 
+                        <span th:text="${answer.isCorrect} ? 'Correct' : 'Incorrect'">Status</span>
+                    </div>
+
+                    <div class="answer-comparison">
+                        <div class="answer-col">
+                            <div class="answer-label"><i class="fas fa-user"></i> Your Answer</div>
+                            <div class="answer-value" th:text="${answer.selectedOption ?: 'Not answered'}">A</div>
+                        </div>
+                        <div class="answer-col">
+                            <div class="answer-label"><i class="fas fa-check"></i> Correct Answer</div>
+                            <div class="answer-value" th:text="${answer.correctOption}">B</div>
+                        </div>
+                    </div>
+                    
+                    <div th:if="${answer.explanation}" class="mt-2 text-muted small border-top pt-2">
+                        <i class="fas fa-info-circle"></i> <span th:text="${answer.explanation}">Explanation...</span>
+                    </div>
+                </div>
+                
+                <p th:if="${#lists.isEmpty(result.answerDetails)}" class="text-center text-muted">
+                    No answer details available.
+                </p>
+            </div>
         </div>
 
-        <!-- Action Buttons -->
         <div class="action-buttons">
-            <a href="/exam/start" class="btn-action btn-primary-custom">
+            <a href="/exam/take" class="btn-action btn-primary-custom">
                 <i class="fas fa-play"></i> Take Another Exam
             </a>
             <a href="/exam/history" class="btn-action btn-secondary-custom">
                 <i class="fas fa-history"></i> View History
             </a>
-            <a href="/progress" class="btn-action btn-secondary-custom">
-                <i class="fas fa-chart-line"></i> View Progress
-            </a>
-            <a href="/dashboard" class="btn-action btn-secondary-custom">
-                <i class="fas fa-home"></i> Back to Dashboard
+            <a href="/" class="btn-action btn-secondary-custom">
+                <i class="fas fa-home"></i> Back to Home
             </a>
         </div>
     </div>
 
-    <script>
-        let examResult = null;
-
-        async function loadResult() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const examId = urlParams.get('id') || window.location.pathname.split('/').pop();
+    <script th:inline="javascript">
+        document.addEventListener('DOMContentLoaded', function() {
+            /*[[${result}]] là biến object Java được Thymeleaf inject vào JS */
+            const resultData = /*[[${result}]]*/ {}; 
             
-            try {
-                const response = await fetch(`/api/exams/${examId}`);
-                const data = await response.json();
-                
-                if (data.success) {
-                    examResult = data.data;
-                    displayResult();
-                    displayCharts();
-                }
-            } catch (error) {
-                alert('Error loading result: ' + error.message);
-            }
-        }
-
-        function displayResult() {
-            // Score card
-            const scoreCard = document.getElementById('scoreCard');
-            scoreCard.innerHTML = `
-                <h2>${examResult.totalScore || 0}/100</h2>
-                <p>Total Score</p>
-                <p style="font-size: 16px; opacity: 0.9;">
-                    <i class="fas fa-clock"></i> Duration: ${Math.floor((examResult.durationSeconds || 0) / 60)} minutes
-                </p>
-            `;
-            
-            // Skill analysis
-            const skillAnalysis = document.getElementById('skillAnalysis');
-            let skillHtml = '';
-            
-            const skills = examResult.analysis?.skillAnalysis || [];
-            skills.forEach(skill => {
-                const accuracy = skill.accuracy || 0;
-                const statusClass = accuracy >= 80 ? 'status-excellent' : 
-                                  accuracy >= 60 ? 'status-good' : 'status-need-improvement';
-                const statusText = accuracy >= 80 ? 'Excellent' : 
-                                 accuracy >= 60 ? 'Good' : 'Need Improvement';
-                
-                skillHtml += `
-                    <div class="skill-card">
-                        <div class="skill-name">${skill.skillType || 'Skill'}</div>
-                        <div class="skill-score">${accuracy.toFixed(1)}%</div>
-                        <div class="skill-stats">${skill.correct || 0}/${skill.total || 0} correct</div>
-                        <div class="progress">
-                            <div class="progress-bar" style="width: ${accuracy}%;"></div>
-                        </div>
-                        <div class="skill-status ${statusClass}">${statusText}</div>
-                    </div>
-                `;
-            });
-            skillAnalysis.innerHTML = skillHtml || '<p>No skill analysis available</p>';
-            
-            // Answers
-            const answersList = document.getElementById('answersList');
-            let answersHtml = '';
-            
-            const answers = examResult.answerDetails || [];
-            answers.forEach((answer, index) => {
-                const isCorrect = answer.isCorrect || false;
-                const className = isCorrect ? 'correct' : 'incorrect';
-                const icon = isCorrect ? 'check-circle' : 'times-circle';
-                const status = isCorrect ? 'Correct' : 'Incorrect';
-                
-                answersHtml += `
-                    <div class="answer-item ${className}">
-                        <div class="answer-number">
-                            <i class="fas fa-${icon}"></i>
-                            Question ${index + 1} - ${status}
-                        </div>
-                        <div class="answer-comparison">
-                            <div class="answer-col">
-                                <div class="answer-label"><i class="fas fa-user"></i> Your Answer</div>
-                                <div class="answer-value">${answer.selectedOption || 'Not answered'}</div>
-                            </div>
-                            <div class="answer-col">
-                                <div class="answer-label"><i class="fas fa-check"></i> Correct Answer</div>
-                                <div class="answer-value">${answer.correctOption || 'N/A'}</div>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            });
-            answersList.innerHTML = answersHtml || '<p>No answer details available</p>';
-        }
-
-        function displayCharts() {
-            // Answer Distribution Chart
+            // --- 1. Biểu đồ Phân bố Đúng/Sai ---
             const answerCtx = document.getElementById('answerChart');
-            if (answerCtx) {
-                const answers = examResult.answerDetails || [];
-                const correctCount = answers.filter(a => a.isCorrect).length;
-                const incorrectCount = answers.length - correctCount;
+            if (answerCtx && resultData.answerDetails) {
+                const correctCount = resultData.correctCount || 0;
+                const wrongCount = resultData.wrongCount || 0;
+                // Nếu có câu chưa trả lời, tính toán: Total - (Correct + Wrong)
+                // Tuy nhiên ở đây dùng số liệu có sẵn từ DTO nếu có, hoặc tính tay
+                const total = resultData.totalQuestions || (resultData.answerDetails.length); 
+                const unanswered = total - (correctCount + wrongCount);
 
                 new Chart(answerCtx, {
                     type: 'doughnut',
                     data: {
-                        labels: ['Correct', 'Incorrect'],
+                        labels: ['Correct', 'Incorrect', 'Unanswered'],
                         datasets: [{
-                            data: [correctCount, incorrectCount],
-                            backgroundColor: ['#28a745', '#dc3545'],
-                            borderColor: ['#28a745', '#dc3545'],
+                            data: [correctCount, wrongCount, Math.max(0, unanswered)],
+                            backgroundColor: ['#28a745', '#dc3545', '#ffc107'],
+                            borderColor: ['#ffffff', '#ffffff', '#ffffff'],
                             borderWidth: 2
                         }]
                     },
@@ -483,20 +471,18 @@
                         responsive: true,
                         maintainAspectRatio: true,
                         plugins: {
-                            legend: {
-                                position: 'bottom'
-                            }
+                            legend: { position: 'bottom' }
                         }
                     }
                 });
             }
 
-            // Skill Performance Chart
+            // --- 2. Biểu đồ Kỹ năng ---
             const skillCtx = document.getElementById('skillChart');
-            if (skillCtx) {
-                const skills = examResult.analysis?.skillAnalysis || [];
-                const labels = skills.map(s => s.skillType || 'Skill');
-                const data = skills.map(s => s.accuracy || 0);
+            if (skillCtx && resultData.analysis && resultData.analysis.skillAnalysis) {
+                const skills = resultData.analysis.skillAnalysis;
+                const labels = skills.map(s => s.skillType);
+                const data = skills.map(s => s.accuracy);
 
                 new Chart(skillCtx, {
                     type: 'bar',
@@ -513,25 +499,17 @@
                     options: {
                         responsive: true,
                         maintainAspectRatio: true,
-                        indexAxis: 'y',
+                        indexAxis: 'y', // Biểu đồ ngang
                         scales: {
-                            x: {
-                                beginAtZero: true,
-                                max: 100
-                            }
+                            x: { beginAtZero: true, max: 100 }
                         },
                         plugins: {
-                            legend: {
-                                display: false
-                            }
+                            legend: { display: false }
                         }
                     }
                 });
             }
-        }
-
-        // Initialize
-        loadResult();
+        });
     </script>
 </body>
 </html>

@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "users")
-@Data
+@Data // Lombok sẽ tự sinh Getter/Setter chuẩn (getEmail trả về String)
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -31,4 +31,7 @@ public class User {
         USER,
         ADMIN
     }
+
+    // ĐÃ XÓA hàm getEmail() viết tay bị sai đi.
+    // Lombok sẽ tự lo phần này.
 }

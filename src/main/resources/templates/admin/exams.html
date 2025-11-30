@@ -791,58 +791,74 @@
             new bootstrap.Modal(modalEl).show();
         }
 
-        // Parses text content from the exam file to identify and structure questions.
-        function parseQuestionsFromText(text) {
-            const questions = [];
-            // Normalize line endings and add a newline at the start for parsing robustness
-            const processedText = '\n' + text.replace(/\r\n/g, '\n');
-            
-            // Split text into blocks, where each block starts with a number like "1."
-            const questionBlocks = processedText.split(/\n(?=\d+\.\s*)/).filter(s => s.trim());
+// --- BẮT ĐẦU ĐOẠN CODE CẦN THAY THẾ ---
 
-            for (const block of questionBlocks) {
-                const lines = block.trim().split('\n').filter(line => line.trim());
-                if (lines.length === 0) continue;
+// Hàm phân tích đề thi thông minh (Xử lý đoạn văn + Lưu biến toàn cục)
+function parseQuestionsFromText(text) {
+    const questions = [];
+    
+    // 1. Chuẩn hóa văn bản
+    const processedText = '\n' + text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
 
-                const firstLine = lines[0];
-                const questionMatch = firstLine.match(/^(\d+)\.\s*(.*)/);
-                if (!questionMatch) continue;
+    // 2. Tách các khối câu hỏi dựa trên số thứ tự (VD: "42.", "43.")
+    const questionBlocks = processedText.split(/\n(?=\d+\.\s)/).filter(s => s.trim());
 
-                const question = {
-                    number: parseInt(questionMatch[1], 10),
-                    text: questionMatch[2].trim(),
-                    options: [],
-                    type: 'UNASSIGNED'
-                };
+    let currentPassage = ""; // Biến lưu đoạn văn dùng chung
 
-                let otherLines = lines.slice(1);
-                let currentText = question.text;
+    for (const block of questionBlocks) {
+        const matchNumber = block.trim().match(/^(\d+)\.\s/);
+        if (!matchNumber) continue;
 
-                for (const line of otherLines) {
-                    const optionMatch = line.trim().match(/^([A-D])\.\s*(.*)/);
-                    if (optionMatch) {
-                        question.options.push({
-                            label: optionMatch[1],
-                            text: optionMatch[2].trim()
-                        });
-                    } else {
-                        // This line is part of the question text
-                        currentText += ' ' + line.trim();
-                    }
-                }
-                question.text = currentText;
+        const questionNumber = parseInt(matchNumber[1], 10);
+        let contentToParse = block;
 
-                // Determine question type
-                if (question.options.length >= 2) {
-                    question.type = 'MULTIPLE_CHOICE';
-                } else if (question.text.includes('.....') || question.text.includes('___')) {
-                    question.type = 'FILL_IN_BLANK';
-                }
-
-                questions.push(question);
+        // --- XỬ LÝ TỪ KHÓA "Doan_van:" ---
+        const passageSplitRegex = /Doan_van:\s*/i;
+        if (passageSplitRegex.test(contentToParse)) {
+            const splitParts = contentToParse.split(passageSplitRegex);
+            contentToParse = splitParts[0]; // Phần câu hỏi trước đó
+            if (splitParts[1]) {
+                currentPassage = splitParts[1].trim(); // Phần đoạn văn mới
             }
-            return questions;
         }
+        // --------------------------------
+
+        let rawContent = contentToParse.replace(/^(\d+)\.\s/, '').trim();
+
+        // Tách câu hỏi và đáp án A, B, C, D
+        const parts = rawContent.split(/(?:\n|\s)([A-D]\.)\s/);
+        const questionText = parts[0].trim();
+        const options = [];
+
+        for (let i = 1; i < parts.length; i += 2) {
+            if (i + 1 < parts.length) {
+                const label = parts[i].replace('.', '');
+                const content = parts[i+1].trim();
+                options.push({ label: label, text: content });
+            }
+        }
+
+        let type = 'UNASSIGNED';
+        if (options.length >= 2) type = 'MULTIPLE_CHOICE';
+        else if (questionText.includes('---') || questionText.includes('___')) type = 'FILL_IN_BLANK';
+
+        questions.push({
+            number: questionNumber,
+            text: questionText,
+            options: options,
+            type: type,
+            passage: currentPassage
+        });
+    }
+
+    // *** QUAN TRỌNG: Lưu kết quả vào biến toàn cục để hàm uploadFile sử dụng ***
+    window.parsedQuestionsData = questions; 
+    console.log("Dữ liệu đã phân tích:", window.parsedQuestionsData);
+
+    return questions;
+}
+
+// --- KẾT THÚC ĐOẠN CODE CẦN THAY THẾ ---
 
         // Renders the parsed questions into the modal's preview area.
         function renderParsedQuestions(questions, container) {
@@ -934,42 +950,55 @@
 
         // Upload file to server endpoint
         async function uploadFile() {
-            const fileInput = document.getElementById('examFileInput');
-            const file = fileInput?.files?.[0];
-            if (!file) return alert('Vui lòng chọn tệp trước khi gửi');
+    // 1. Kiểm tra dữ liệu (đảm bảo biến này đã được gán ở hàm parse)
+    if (!window.parsedQuestionsData || window.parsedQuestionsData.length === 0) {
+        return alert('Chưa phân tích được câu hỏi nào. Vui lòng chọn file hợp lệ.');
+    }
 
-            const formData = new FormData();
-            formData.append('file', file);
+    const uploadBtn = document.getElementById('uploadConfirmBtn');
+    uploadBtn.disabled = true;
+    uploadBtn.textContent = 'Đang lưu dữ liệu...';
 
-            const uploadBtn = document.getElementById('uploadConfirmBtn');
-            uploadBtn.disabled = true;
-            uploadBtn.textContent = 'Đang gửi...';
+    try {
+        // --- SỬA ĐƯỜNG DẪN TẠI ĐÂY ---
+        // Đường dẫn đúng: /api/questions/batch-create
+        const response = await fetch('/api/questions/batch-create', { 
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+                // Nếu bạn đã tắt CSRF cho /api/** thì không cần thêm token ở đây
+            },
+            body: JSON.stringify(window.parsedQuestionsData) // Gửi JSON danh sách câu hỏi
+        });
 
-            try {
-                const response = await fetch('/api/admin/exams/upload', {
-                    method: 'POST',
-                    body: formData
-                });
+        const data = await response.json().catch(() => ({}));
 
-                const data = await response.json().catch(() => ({}));
-
-                if (response.ok) {
-                    alert('Tải lên thành công');
-                    // close modal and reload list
-                    const modal = bootstrap.Modal.getInstance(document.getElementById('createModal'));
-                    if (modal) modal.hide();
-                    loadExams(0);
-                } else {
-                    alert('Lỗi khi tải lên: ' + (data.message || response.statusText));
-                }
-            } catch (err) {
-                console.error('Upload error:', err);
-                alert('Lỗi khi gửi tệp lên server');
-            } finally {
-                uploadBtn.disabled = false;
-                uploadBtn.textContent = 'Tải Lên & Xác Nhận';
+        if (response.ok) {
+            alert('Thành công! Đã lưu ' + (data.data ? data.data.length : 'các') + ' câu hỏi.');
+            
+            // Đóng modal
+            const modal = bootstrap.Modal.getInstance(document.getElementById('createModal'));
+            if (modal) modal.hide();
+            
+            // Chuyển hướng sang trang quản lý câu hỏi để xem kết quả
+            // Vì trang hiện tại là /admin/exams (quản lý đề thi), có thể nó sẽ không hiện câu hỏi lẻ
+            if (confirm("Lưu thành công. Bạn có muốn chuyển sang trang Quản lý Câu hỏi để kiểm tra không?")) {
+                window.location.href = "/admin/questions"; 
+            } else {
+                // Hoặc reload trang hiện tại nếu bạn đã sửa logic hiển thị
+                location.reload(); 
             }
+        } else {
+            alert('Lỗi: ' + (data.message || response.statusText));
         }
+    } catch (err) {
+        console.error("Upload error:", err);
+        alert('Lỗi kết nối đến Server');
+    } finally {
+        uploadBtn.disabled = false;
+        uploadBtn.textContent = 'Tải Lên & Xác Nhận';
+    }
+}
 
         // Show empty state
         function showEmptyState() {

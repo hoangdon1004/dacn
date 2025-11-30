@@ -10,10 +10,11 @@ import java.time.LocalDateTime;
 @AllArgsConstructor
 public class ExamDTO {
     private Long examId;
+    private Long userId;          // <--- Sửa lỗi setUserId
     private Integer totalScore;
     private Integer vocabScore;
     private Integer grammarScore;
     private Integer readingScore;
     private Integer durationSeconds;
-    private LocalDateTime createdAt;
+    private LocalDateTime examDate; // <--- Sửa lỗi setExamDate
 }

@@ -599,51 +599,103 @@
             }
         }
 
-        function displayQuestion(index) {
-            if (index < 0 || index >= questions.length) return;
+function displayQuestion(index) {
+    // 1. Kiểm tra chỉ mục hợp lệ
+    if (index < 0 || index >= questions.length) return;
+    
+    // 2. Cập nhật câu hỏi hiện tại
+    currentQuestion = index;
+    const q = questions[index];
+    
+    // 3. XỬ LÝ NỘI DUNG (Tách đoạn văn nếu có)
+    let passageHtml = '';
+    let questionContent = q.content;
+
+    // Kiểm tra xem nội dung có bắt đầu bằng từ khóa "Doan_van:" không
+    if (q.content && q.content.startsWith('Doan_van:')) {
+        // Tách đoạn văn và câu hỏi dựa trên 2 dấu xuống dòng (\n\n) hoặc tách thủ công
+        // Ở đây ta tìm vị trí ngắt quãng hợp lý
+        
+        // Cách đơn giản: Tách phần "Doan_van: ..." ra khỏi phần câu hỏi chính
+        // Giả sử format là: "Doan_van: [Nội dung...] \n\n [Câu hỏi...]"
+        const splitIndex = q.content.indexOf('\n\n'); 
+        
+        if (splitIndex !== -1) {
+            // Phần 1: Đoạn văn (Cắt bỏ chữ 'Doan_van:' đi cho đẹp)
+            const rawPassage = q.content.substring(0, splitIndex).replace('Doan_van:', '').trim();
             
-            currentQuestion = index;
-            const q = questions[index];
-            
-            const container = document.getElementById('questionContainer');
-            container.innerHTML = `
-                <div class="question-content">
-                    <span class="question-number">Question ${index + 1} of ${questions.length}</span>
-                    
-                    <div class="question-text">${q.content}</div>
-                    
-                    <div class="options">
-                        <div class="option ${answers[q.questionId] === 'A' ? 'selected' : ''}" 
-                             onclick="selectAnswer(${q.questionId}, 'A')">
-                            <div class="option-label">A</div>
-                            <div class="option-text">${q.optionA}</div>
-                        </div>
-                        <div class="option ${answers[q.questionId] === 'B' ? 'selected' : ''}" 
-                             onclick="selectAnswer(${q.questionId}, 'B')">
-                            <div class="option-label">B</div>
-                            <div class="option-text">${q.optionB}</div>
-                        </div>
-                        <div class="option ${answers[q.questionId] === 'C' ? 'selected' : ''}" 
-                             onclick="selectAnswer(${q.questionId}, 'C')">
-                            <div class="option-label">C</div>
-                            <div class="option-text">${q.optionC}</div>
-                        </div>
-                        <div class="option ${answers[q.questionId] === 'D' ? 'selected' : ''}" 
-                             onclick="selectAnswer(${q.questionId}, 'D')">
-                            <div class="option-label">D</div>
-                            <div class="option-text">${q.optionD}</div>
-                        </div>
-                    </div>
+            // Tạo HTML cho đoạn văn (thêm thanh cuộn nếu dài)
+            passageHtml = `
+                <div class="alert alert-info mb-4" style="white-space: pre-line; max-height: 300px; overflow-y: auto; border-left: 5px solid #17a2b8;">
+                    <h6 class="fw-bold text-info"><i class="fas fa-book-open"></i> Reading Passage:</h6>
+                    <div style="font-size: 15px; line-height: 1.6; color: #333;">${rawPassage}</div>
                 </div>
             `;
-
-            // Update navigation buttons
-            document.getElementById('prevBtn').disabled = index === 0;
-            document.getElementById('nextBtn').disabled = index === questions.length - 1;
-
-            // Update sidebar highlight
-            renderQuestionsList();
+            
+            // Phần 2: Câu hỏi (Lấy phần sau dấu xuống dòng)
+            questionContent = q.content.substring(splitIndex).trim();
+        } else {
+            // Nếu không tìm thấy dấu xuống dòng, nhưng vẫn có Doan_van, ta hiển thị hết nhưng bỏ chữ Doan_van
+             const rawPassage = q.content.replace('Doan_van:', '').trim();
+             passageHtml = `
+                <div class="alert alert-info mb-4" style="white-space: pre-line;">
+                    ${rawPassage}
+                </div>
+            `;
+            questionContent = "Please answer the question based on the passage above.";
         }
+    }
+
+    // 4. Render ra giao diện
+    const container = document.getElementById('questionContainer');
+    container.innerHTML = `
+        <div class="question-content">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="question-number">Question ${index + 1} of ${questions.length}</span>
+                <span class="badge bg-secondary">${q.skillType || 'READING'}</span>
+            </div>
+            
+            ${passageHtml}
+            
+            <div class="question-text" style="font-size: 18px; font-weight: 600; margin-bottom: 20px;">
+                ${questionContent}
+            </div>
+            
+            <div class="options">
+                <div class="option ${answers[q.questionId] === 'A' ? 'selected' : ''}" 
+                     onclick="selectAnswer(${q.questionId}, 'A')">
+                    <div class="option-label">A</div>
+                    <div class="option-text">${q.optionA}</div>
+                </div>
+                <div class="option ${answers[q.questionId] === 'B' ? 'selected' : ''}" 
+                     onclick="selectAnswer(${q.questionId}, 'B')">
+                    <div class="option-label">B</div>
+                    <div class="option-text">${q.optionB}</div>
+                </div>
+                <div class="option ${answers[q.questionId] === 'C' ? 'selected' : ''}" 
+                     onclick="selectAnswer(${q.questionId}, 'C')">
+                    <div class="option-label">C</div>
+                    <div class="option-text">${q.optionC}</div>
+                </div>
+                <div class="option ${answers[q.questionId] === 'D' ? 'selected' : ''}" 
+                     onclick="selectAnswer(${q.questionId}, 'D')">
+                    <div class="option-label">D</div>
+                    <div class="option-text">${q.optionD}</div>
+                </div>
+            </div>
+        </div>
+    `;
+
+    // 5. Cập nhật trạng thái các nút điều hướng
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    
+    if (prevBtn) prevBtn.disabled = index === 0;
+    if (nextBtn) nextBtn.disabled = index === questions.length - 1;
+
+    // 6. Cập nhật sidebar bên phải
+    renderQuestionsList();
+}
 
         function selectAnswer(questionId, option) {
             answers[questionId] = option;

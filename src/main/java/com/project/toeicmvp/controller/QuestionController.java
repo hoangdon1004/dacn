@@ -1,22 +1,43 @@
 package com.project.toeicmvp.controller;
 
+import com.project.toeicmvp.dto.QuestionImportDto;
 import com.project.toeicmvp.service.QuestionService;
 import com.project.toeicmvp.dto.QuestionDTO;
 import com.project.toeicmvp.dto.QuestionCreateDTO;
 import com.project.toeicmvp.entity.User;
+import com.project.toeicmvp.repository.UserRepository; // <--- QUAN TRỌNG
 import com.project.toeicmvp.util.SkillType;
 import com.project.toeicmvp.util.ApiResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UserDetails; // <--- QUAN TRỌNG
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/questions")
 public class QuestionController {
+
     @Autowired
     private QuestionService questionService;
-    
+
+    @Autowired
+    private UserRepository userRepository; // <--- Inject thêm Repository để tìm User
+
+    // --- HÀM PHỤ: Lấy User Entity từ thông tin đăng nhập ---
+    private User getAuthenticatedUser(Authentication auth) {
+        // 1. Lấy UserDetails của Spring Security
+        UserDetails userDetails = (UserDetails) auth.getPrincipal();
+        
+        // 2. Lấy email (username)
+        String email = userDetails.getUsername();
+        
+        // 3. Tìm User Entity trong DB bằng email đó
+        return userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("Không tìm thấy người dùng: " + email));
+    }
+
+    // ... (Các API GET giữ nguyên) ...
     @GetMapping
     public ApiResponse<List<QuestionDTO>> getAllQuestions() {
         return ApiResponse.success(questionService.getAllQuestions());
@@ -41,16 +62,25 @@ public class QuestionController {
     public ApiResponse<QuestionDTO> getById(@PathVariable Long id) {
         return ApiResponse.success(questionService.getQuestionById(id));
     }
-    
+
+    // --- CÁC API POST/PUT CẦN SỬA ---
+
     @PostMapping
     public ApiResponse<QuestionDTO> create(@RequestBody QuestionCreateDTO dto, Authentication auth) {
-        User user = (User) auth.getPrincipal();
+        User user = getAuthenticatedUser(auth); // <--- SỬA TẠI ĐÂY
         return ApiResponse.success("Câu hỏi được tạo thành công", questionService.createQuestion(dto, user));
+    }
+
+    @PostMapping("/batch-create")
+    public ApiResponse<List<QuestionDTO>> batchCreate(@RequestBody List<QuestionImportDto> dtos, Authentication auth) {
+        User user = getAuthenticatedUser(auth); // <--- SỬA TẠI ĐÂY
+        List<QuestionDTO> result = questionService.createBatchQuestions(dtos, user);
+        return ApiResponse.success("Đã lưu thành công " + result.size() + " câu hỏi.", result);
     }
     
     @PutMapping("/{id}")
     public ApiResponse<QuestionDTO> update(@PathVariable Long id, @RequestBody QuestionCreateDTO dto, Authentication auth) {
-        User user = (User) auth.getPrincipal();
+        User user = getAuthenticatedUser(auth); // <--- SỬA TẠI ĐÂY
         return ApiResponse.success("Câu hỏi được cập nhật thành công", questionService.updateQuestion(id, dto, user));
     }
     

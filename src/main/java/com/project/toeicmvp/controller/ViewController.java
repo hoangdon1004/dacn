@@ -12,10 +12,7 @@ public class ViewController {
         return "exam/start";
     }
     
-    @GetMapping("/exam/take")
-    public String takeExam() {
-        return "exam/exam";
-    }
+
     
     @GetMapping("/exam/result")
     public String examResult() {

@@ -11,9 +11,13 @@ import lombok.NoArgsConstructor;
 public class AnswerDetailDTO {
     private Long questionId;
     private String questionContent;
-    private String userAnswer;
-    private String correctAnswer;
-    private Boolean isCorrect;
+    
+    // --- HAI TRƯỜNG QUAN TRỌNG NHẤT ---
+    private String selectedOption; 
+    private String correctOption;
+    // ----------------------------------
+
+    private Boolean isCorrect; // Dùng Boolean Wrapper
     private String explanation;
     private SkillType skillType;
 }

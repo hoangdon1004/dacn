@@ -21,4 +21,8 @@ public class ExamAnswer {  // <--- Tên class này PHẢI khớp với tên file
 
     private String selectedOption;
     private Boolean isCorrect;
+
+
+    @Column(columnDefinition = "TEXT")
+    private String explanation;
 }
