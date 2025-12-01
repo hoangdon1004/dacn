@@ -1,16 +1,44 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
+    <link th:href="@{/css/modern.css}" rel="stylesheet">
     <meta charset="UTF-8">
     <title>Lịch sử làm bài - MVP TOEIC</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <style>
         body { background-color: #f5f7fa; font-family: 'Segoe UI', sans-serif; padding: 40px 0; }
-        .container { max-width: 900px; }
+        .container { max-width: 95%; /* Đã tối ưu chiều rộng */ }
         .card { border: none; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
-        .table th { background-color: #f8f9fa; font-weight: 600; border-top: none; }
-        .score-badge { font-weight: 700; font-size: 1.1em; color: #667eea; }
+        .table th { 
+            background-color: #f8f9fa; 
+            font-weight: 600; 
+            border-top: none; 
+            cursor: pointer; 
+            user-select: none;
+            /* Phân bổ chiều rộng cột */
+            width: auto;
+        }
+        .table th:nth-child(2) { width: 25%; } /* Ngày thi rộng hơn */
+        .table th:nth-child(3), .table th:nth-child(4), .table th:nth-child(5) { width: 15%; text-align: center; } /* Căn giữa cột số */
+        .table th.sortable i { opacity: 0.3; transition: opacity 0.2s; }
+        .table th.sortable:hover i, .table th.sorted i { opacity: 1; }
+        
+        /* === BỔ SUNG: Nhấn mạnh Điểm số === */
+        .score-badge { font-weight: 700; font-size: 1.1em; }
+
+        /* Tổng điểm */
+        .score-success { color: #28a745; font-weight: 900; } /* Điểm cao (trên 70) */
+        .score-info { color: #007bff; font-weight: 700; } /* Điểm trung bình (50-70) */
+        .score-danger { color: #dc3545; font-weight: 700; } /* Điểm thấp/Chưa hoàn thành (dưới 50) */
+        
+        /* Điểm Reading */
+        .reading-score { font-weight: bold; }
+        /* Nền cho điểm Reading */
+        .reading-success { background-color: #d4edda; color: #155724; }
+        .reading-info { background-color: #cce5ff; color: #004085; }
+        
         .btn-detail { background-color: #eef2ff; color: #667eea; border: none; padding: 5px 15px; border-radius: 20px; font-weight: 600; text-decoration: none; transition: all 0.2s; }
         .btn-detail:hover { background-color: #667eea; color: white; }
     </style>
@@ -24,34 +52,54 @@
     </div>
 
     <div class="card p-4">
+        
+        <div class="d-flex flex-wrap align-items-center mb-3">
+            <div class="me-3 mb-2">
+                <input type="text" id="searchInput" class="form-control" placeholder="Tìm kiếm theo ID hoặc Ngày thi...">
+            </div>
+            
+            <div class="form-check form-switch me-3 mb-2">
+                <input class="form-check-input" type="checkbox" id="showIncompleteToggle">
+                <label class="form-check-label text-muted" for="showIncompleteToggle">Hiển thị bài thi chưa hoàn thành</label>
+            </div>
+        </div>
         <div class="table-responsive">
-            <table class="table table-hover align-middle">
+            <table class="table table-hover align-middle" id="examHistoryTable">
                 <thead>
                     <tr>
-                        <th>#ID</th>
-                        <th>Ngày thi</th>
-                        <th>Thời gian</th>
-                        <th>Điểm Reading</th>
-                        <th>Tổng điểm</th>
+                        <th class="sortable" data-sort="id">#ID <i class="fas fa-sort float-end"></i></th>
+                        <th class="sortable" data-sort="date">Ngày thi <i class="fas fa-sort float-end"></i></th>
+                        <th class="sortable text-center" data-sort="duration">Thời gian <i class="fas fa-sort float-end"></i></th>
+                        <th class="text-center">Điểm Reading</th>
+                        <th class="sortable text-center" data-sort="totalScore">Tổng điểm <i class="fas fa-sort float-end"></i></th>
                         <th>Hành động</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <tr th:each="exam : ${history}">
+                    <tr th:each="exam : ${history}" 
+                        th:data-totalscore="${exam.totalScore}" 
+                        th:data-duration="${exam.durationSeconds}"
+                        th:classappend="${exam.durationSeconds lt 300 and exam.totalScore eq 0} ? 'incomplete-exam'">
+                        
                         <td class="text-muted fw-bold">#<span th:text="${exam.examId}">1</span></td>
                         <td>
                             <i class="far fa-calendar-alt me-2 text-primary"></i>
                             <span th:text="${#temporals.format(exam.examDate, 'dd-MM-yyyy HH:mm')}">01/01/2025</span>
                         </td>
-                        <td>
-                            <i class="far fa-clock me-2 text-warning"></i>
+                        <td class="text-center">
+                            <i class="far fa-clock me-2" th:classappend="${exam.durationSeconds lt 300} ? 'text-danger' : 'text-warning'"></i>
                             <span th:text="${exam.durationSeconds / 60}">45</span> phút
                         </td>
-                        <td>
-                            <span class="badge bg-info text-dark" th:text="${exam.readingScore}">300</span>
+                        <td class="text-center">
+                            <span class="badge reading-score px-3 py-2" 
+                                  th:classappend="${exam.readingScore gt 60} ? 'reading-success' : 'reading-info'" 
+                                  th:text="${exam.readingScore}">300</span>
                         </td>
-                        <td>
-                            <span class="score-badge text-success" th:text="${exam.totalScore}">600</span>
+                        <td class="text-center">
+                            <span class="score-badge" 
+                                  th:classappend="${exam.totalScore gt 70} ? 'score-success' : 
+                                                 (${exam.totalScore gt 50} ? 'score-info' : 'score-danger')"
+                                  th:text="${exam.totalScore}">600</span>
                         </td>
                         <td>
                             <a th:href="@{/exam/result/{id}(id=${exam.examId})}" class="btn btn-sm btn-outline-primary rounded-pill px-3">
@@ -77,5 +125,111 @@
     </div>
 </div>
 
+<script>
+$(document).ready(function() {
+    const table = $('#examHistoryTable');
+    const tableBody = table.find('tbody');
+    const rows = tableBody.find('tr');
+    
+    // --- 1. Xử lý Dữ liệu Nhiễu (Data Noise Reduction) ---
+    // Mặc định ẩn các bài thi chưa hoàn thành (thời gian < 5 phút VÀ điểm = 0)
+    rows.each(function() {
+        const duration = parseInt($(this).data('duration'));
+        const totalScore = parseInt($(this).data('totalscore'));
+        
+        if (duration < 300 && totalScore === 0) {
+            $(this).addClass('default-hidden').hide();
+        }
+    });
+
+    // Toggle hiển thị bài thi chưa hoàn thành
+    $('#showIncompleteToggle').on('change', function() {
+        if ($(this).is(':checked')) {
+            tableBody.find('.default-hidden').show();
+        } else {
+            tableBody.find('.default-hidden').hide();
+        }
+    });
+
+    // --- 2. Xử lý Tìm kiếm (Search) ---
+    $('#searchInput').on('keyup', function() {
+        const searchTerm = $(this).val().toLowerCase();
+        
+        tableBody.find('tr').each(function() {
+            const rowText = $(this).text().toLowerCase();
+            const isDefaultHidden = $(this).hasClass('default-hidden') && !$('#showIncompleteToggle').is(':checked');
+
+            if (rowText.includes(searchTerm) && !isDefaultHidden) {
+                $(this).show();
+            } else {
+                $(this).hide();
+            }
+        });
+    });
+
+
+    // --- 3. Xử lý Sắp xếp (Sorting) ---
+    let sortDirection = 'asc';
+    let sortColumn = 'id';
+
+    $('.sortable').on('click', function() {
+        const newSortColumn = $(this).data('sort');
+        
+        // Đổi hướng sắp xếp nếu click vào cột hiện tại
+        if (newSortColumn === sortColumn) {
+            sortDirection = (sortDirection === 'asc') ? 'desc' : 'asc';
+        } else {
+            // Sắp xếp mặc định theo ID (mới nhất -> cũ nhất)
+            sortDirection = (newSortColumn === 'id') ? 'desc' : 'asc'; 
+            sortColumn = newSortColumn;
+        }
+
+        // Cập nhật icon sắp xếp
+        $('.sortable').removeClass('sorted');
+        $('.sortable i').removeClass('fa-sort-up fa-sort-down').addClass('fa-sort');
+        
+        $(this).addClass('sorted');
+        $(this).find('i').removeClass('fa-sort').addClass(sortDirection === 'asc' ? 'fa-sort-up' : 'fa-sort-down');
+
+        // Lấy tất cả các hàng (không bao gồm hàng trống)
+        const sortableRows = tableBody.find('tr').not('[th\\:if="#lists.isEmpty(history)"]'); 
+
+        sortableRows.sort(function(a, b) {
+            let valA, valB;
+
+            switch(sortColumn) {
+                case 'id':
+                    valA = parseInt($(a).find('td:eq(0) span').text());
+                    valB = parseInt($(b).find('td:eq(0) span').text());
+                    break;
+                case 'date':
+                    // Sử dụng text để so sánh ngày tháng (Cần định dạng yyyy-MM-dd HH:mm để sắp xếp chính xác hơn)
+                    valA = $(a).find('td:eq(1) span').text();
+                    valB = $(b).find('td:eq(1) span').text();
+                    break;
+                case 'duration':
+                    valA = parseInt($(a).find('td:eq(2) span').text());
+                    valB = parseInt($(b).find('td:eq(2) span').text());
+                    break;
+                case 'totalScore':
+                    valA = parseInt($(a).find('td:eq(4) span').text());
+                    valB = parseInt($(b).find('td:eq(4) span').text());
+                    break;
+            }
+
+            if (valA < valB) {
+                return (sortDirection === 'asc') ? -1 : 1;
+            }
+            if (valA > valB) {
+                return (sortDirection === 'asc') ? 1 : -1;
+            }
+            return 0;
+        }).appendTo(tableBody);
+    });
+
+    // Thiết lập sắp xếp mặc định theo ID giảm dần (mới nhất lên đầu)
+    $('[data-sort="id"]').click(); 
+});
+</script>
 </body>
 </html>

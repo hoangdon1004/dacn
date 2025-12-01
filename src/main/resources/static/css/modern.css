@@ -1,0 +1,69 @@
+/* 1. Font chữ xịn xò */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f3f4f6; /* Màu nền xám xanh dịu mắt */
+    color: #1f2937;
+}
+
+/* 2. Biến mọi cái Card thành hiện đại (Bo tròn, Đổ bóng nhẹ) */
+.card, .question-content, .score-card {
+    border: none !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important; /* Bóng mờ ảo */
+    background: #ffffff;
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px); /* Hiệu ứng bay lên khi di chuột */
+}
+
+/* 3. Nút bấm Gradient (Màu chuyển sắc) */
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    border: none !important;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 8px;
+}
+
+.btn-primary:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+/* 4. Sidebar đẹp */
+.sidebar {
+    background: #ffffff !important;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.03);
+    border-right: none !important;
+}
+
+.sidebar a {
+    color: #4b5563 !important;
+    border-radius: 8px;
+    margin: 5px 10px;
+    font-weight: 500;
+}
+
+.sidebar a:hover, .sidebar a.active {
+    background-color: #f3f4f6 !important;
+    color: #667eea !important; /* Màu tím xanh chủ đạo */
+}
+
+/* 5. Input đẹp hơn */
+.form-control {
+    border-radius: 8px !important;
+    padding: 12px 15px !important;
+    border: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+}
+
+.form-control:focus {
+    background-color: #fff;
+    border-color: #667eea;
+    box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1) !important;
+}

@@ -56,9 +56,12 @@ public class AuthController {
         return "redirect:/login";
     }
     
-    // --- CẬP NHẬT: Map cả 2 đường dẫn để tránh lỗi 404 ---
-    @GetMapping({"/dashboard", "/user/dashboard"})
-    public String userDashboard() {
-        return "user/dashboard"; // File HTML nằm tại src/main/resources/templates/user/dashboard.html
-    }
+    // // --- CẬP NHẬT: Map cả 2 đường dẫn để tránh lỗi 404 ---
+    // @GetMapping({"/dashboard", "/user/dashboard"})
+    // public String userDashboard() {
+    //     return "user/dashboard"; // File HTML nằm tại src/main/resources/templates/user/dashboard.html
+    // }
+
+
+    
 }

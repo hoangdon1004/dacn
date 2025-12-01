@@ -1,63 +1,333 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>MVP TOEIC - Đăng nhập</title>
+    <title>Đăng nhập - MVP TOEIC</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link th:href="@{/static/css/style.css}" rel="stylesheet" type="text/css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 1000px;
+            min-height: 600px;
+            display: flex;
+        }
+
+        /* Cột Trái: Branding (Đã cập nhật Slogan to hơn) */
+        .login-left {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50%;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .circle-decoration {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+        }
+        .circle-1 { width: 200px; height: 200px; top: -50px; left: -50px; }
+        .circle-2 { width: 300px; height: 300px; bottom: -100px; right: -50px; }
+
+        .brand-logo {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+            letter-spacing: -1px;
+        }
+
+        .illustration-icon {
+            font-size: 6rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            animation: float 4s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-desc {
+            font-size: 1.35rem; /* Tăng kích thước chữ (UX Polish C) */
+            font-weight: 500;
+            opacity: 0.95;
+            line-height: 1.4;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Cột Phải: Form */
+        .login-right {
+            width: 50%;
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: #fff;
+        }
+
+        .login-header {
+            margin-bottom: 35px;
+        }
+        .login-header h2 {
+            font-weight: 800;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+
+        /* Tinh chỉnh Form Input (UX Polish A & B) */
+        .form-group {
+            margin-bottom: 25px; /* Khoảng cách thoáng */
+        }
+
+        .form-label {
+            font-weight: 700; /* Đậm hơn để tách biệt */
+            color: #4a5568;
+            margin-bottom: 10px; /* Tăng khoảng cách với input */
+            display: block;
+            font-size: 0.9rem;
+            text-transform: uppercase; /* Chữ in hoa nhỏ cho chuyên nghiệp */
+            letter-spacing: 0.5px;
+        }
+
+        .input-group {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px; /* Bo tròn hơn chút */
+            overflow: hidden;
+            transition: all 0.2s;
+            background: #f8fafc;
+        }
+
+        .input-group:focus-within {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1); /* Shadow mềm hơn */
+            background: #fff;
+        }
+
+        .input-group-text {
+            background: transparent;
+            border: none;
+            color: #a0aec0;
+            padding-left: 18px;
+            padding-right: 12px;
+        }
+        
+        .input-group:focus-within .input-group-text {
+            color: #667eea;
+        }
+
+        .form-control {
+            border: none;
+            background: transparent;
+            padding: 14px 5px; /* Padding lớn hơn cho dễ nhập */
+            font-size: 1rem;
+            color: #2d3748;
+        }
+        .form-control:focus {
+            box-shadow: none;
+            background: transparent;
+        }
+        
+        /* Placeholder mờ đi */
+        .form-control::placeholder {
+            color: #cbd5e0;
+            font-weight: 400;
+        }
+
+        .toggle-password {
+            cursor: pointer;
+            padding-right: 18px;
+            padding-left: 10px;
+            color: #a0aec0;
+            transition: color 0.2s;
+        }
+        .toggle-password:hover {
+            color: #667eea;
+        }
+
+        /* Link Quên mật khẩu (UX Polish B) */
+        .forgot-link {
+            font-size: 0.85rem;
+            color: #718096; /* Màu xám trung tính */
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+        .forgot-link:hover {
+            color: #667eea; /* Hover mới hiện màu tím */
+            text-decoration: underline;
+        }
+
+        .btn-login {
+            background: linear-gradient(to right, #667eea, #764ba2);
+            border: none;
+            color: white;
+            padding: 14px;
+            font-weight: 700;
+            border-radius: 12px;
+            width: 100%;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+            box-shadow: 0 4px 6px rgba(102, 126, 234, 0.25);
+        }
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 14px rgba(102, 126, 234, 0.3);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin: 30px 0;
+            color: #a0aec0;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .divider span { padding: 0 15px; }
+
+        .btn-register {
+            border: 2px solid #e2e8f0;
+            color: #4a5568;
+            font-weight: 700;
+            padding: 12px;
+            border-radius: 12px;
+            width: 100%;
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-register:hover {
+            border-color: #cbd5e0;
+            background: #f8fafc;
+            color: #2d3748;
+        }
+
+        @media (max-width: 992px) {
+            .login-container { flex-direction: column; height: auto; max-width: 500px; }
+            .login-left { display: none; }
+            .login-right { width: 100%; padding: 40px 30px; }
+        }
+    </style>
 </head>
 <body>
 
-<div class="container main-container">
-    <div class="row w-100 align-items-center">
+    <div class="login-container">
         
-        <div class="col-lg-7 col-md-12 brand-section">
-            <h1 class="brand-logo">MVP TOEIC</h1>
-            <p class="brand-slogan">
-                Luyện thi Reading chuẩn đầu ra.<br>
-                Kết nối, học tập và chia sẻ kiến thức.
-            </p>
-        </div>
-
-        <div class="col-lg-5 col-md-12">
-            <div class="fb-card">
-                <div th:if="${param.error}" class="alert alert-danger text-center p-2 mb-3" style="font-size: 14px;">
-                    Email hoặc mật khẩu không đúng!
-                </div>
-                <div th:if="${param.success}" class="alert alert-success text-center p-2 mb-3" style="font-size: 14px;">
-                    Tạo tài khoản thành công.
-                </div>
-
-                <form th:action="@{/login}" method="post">
-                    <input type="email" name="username" class="fb-input" placeholder="Email hoặc số điện thoại" required autofocus>
-                    
-                    <input type="password" name="password" class="fb-input" placeholder="Mật khẩu" required>
-
-                    <button type="submit" class="btn-fb-primary mt-2">Đăng nhập</button>
-                    
-                    <div class="text-center">
-                        <a href="#" class="link-forgot">Quên mật khẩu?</a>
-                    </div>
-                </form>
-
-                <div class="divider"></div>
-
-                <div class="text-center">
-                    <a th:href="@{/register}" class="btn btn-fb-green">Tạo tài khoản mới</a>
-                </div>
-            </div>
+        <div class="login-left">
+            <div class="circle-decoration circle-1"></div>
+            <div class="circle-decoration circle-2"></div>
             
-            <p class="mt-4 text-center text-secondary small">
-                <strong>Tạo Trang</strong> dành cho người nổi tiếng, thương hiệu hoặc doanh nghiệp.
+            <div class="illustration-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h1 class="brand-logo">MVP TOEIC</h1>
+            <p class="brand-desc">
+                Nền tảng luyện thi thông minh<br>
+                Học hiệu quả, đạt chuẩn đầu ra
             </p>
         </div>
-    </div>
-</div>
 
-<div class="simple-footer">
-    <div class="container text-center">
-        MVP TOEIC © 2025. English Learning Platform.
+        <div class="login-right">
+            <div class="login-header">
+                <h2>Đăng Nhập</h2>
+                <p class="text-muted">Vui lòng nhập thông tin tài khoản của bạn</p>
+            </div>
+
+            <div th:if="${param.error}" class="alert alert-danger d-flex align-items-center p-2 small mb-4 rounded-3">
+                <i class="fas fa-exclamation-circle me-2"></i> Email hoặc mật khẩu không đúng
+            </div>
+            <div th:if="${param.success}" class="alert alert-success d-flex align-items-center p-2 small mb-4 rounded-3">
+                <i class="fas fa-check-circle me-2"></i> Đăng ký thành công!
+            </div>
+            <div th:if="${param.logout}" class="alert alert-info d-flex align-items-center p-2 small mb-4 rounded-3">
+                <i class="fas fa-info-circle me-2"></i> Bạn đã đăng xuất
+            </div>
+
+            <form th:action="@{/login}" method="post">
+                
+                <div class="form-group">
+                    <label class="form-label">EMAIL</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="far fa-envelope"></i></span>
+                        <input type="email" name="username" class="form-control" placeholder="name@example.com" required autofocus>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="d-flex justify-content-between mb-2">
+                        <label class="form-label mb-0">MẬT KHẨU</label>
+                        <a href="#" class="forgot-link">Quên mật khẩu?</a>
+                    </div>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                        <input type="password" name="password" id="passwordInput" class="form-control" placeholder="Nhập mật khẩu" required>
+                        <span class="input-group-text toggle-password" onclick="togglePassword()">
+                            <i class="far fa-eye" id="toggleIcon"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login">ĐĂNG NHẬP</button>
+            </form>
+
+            <div class="divider"><span>Chưa có tài khoản?</span></div>
+
+            <a th:href="@{/register}" class="btn-register">Tạo tài khoản mới</a>
+        </div>
+
     </div>
-</div>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('passwordInput');
+            const toggleIcon = document.getElementById('toggleIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+    </script>
 
 </body>
 </html>

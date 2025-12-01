@@ -1,231 +1,504 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="vi">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adaptive Learning - MVP TOEIC</title>
+    <title>Luyện Tập Thông Minh - MVP TOEIC</title>
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link th:href="@{/css/style.css}" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
-        .adaptive-container {
+        :root {
+            --header-height: 60px;
+            --footer-height: 70px;
+            --primary-color: #4e73df;
+            --bg-color: #f8fafc;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            height: 100vh;
+            overflow: hidden; /* Chống cuộn toàn trang */
             display: flex;
-            height: calc(100vh - 60px);
+            flex-direction: column;
         }
-        .questions-panel {
-            flex: 1;
-            max-width: 70%;
-            overflow-y: auto;
-            padding: 20px;
-            background: #f8f9fa;
-        }
-        .questions-sidebar {
-            flex: 1;
-            max-width: 30%;
+
+        /* --- HEADER --- */
+        .exam-header {
+            height: var(--header-height);
             background: white;
-            border-left: 1px solid #ddd;
-            padding: 20px;
+            border-bottom: 1px solid #e3e6f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            flex-shrink: 0;
+            z-index: 100;
+        }
+
+        /* --- LAYOUT CHÍNH --- */
+        .split-container {
+            display: flex;
+            flex: 1;
+            height: calc(100vh - var(--header-height));
+            overflow: hidden;
+        }
+
+        /* CỘT TRÁI: ĐOẠN VĂN */
+        .pane-passage {
+            width: 45%;
+            background-color: white;
+            border-right: 1px solid #e3e6f0;
+            display: flex;
+            flex-direction: column;
+            display: none; /* Ẩn mặc định, JS sẽ hiện nếu có bài đọc */
+        }
+
+        .passage-header {
+            padding: 15px 25px;
+            background-color: #f8f9fc;
+            border-bottom: 1px solid #e3e6f0;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .passage-content {
+            flex: 1;
             overflow-y: auto;
+            padding: 25px;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #2d3748;
         }
-        .question-item {
-            padding: 8px 12px;
-            margin: 5px 0;
-            border-radius: 4px;
+
+        /* CỘT PHẢI: CÂU HỎI */
+        .pane-question {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: #f8fafc;
+            position: relative;
+        }
+
+        .question-scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+            padding-bottom: 100px; /* Chừa chỗ cho footer */
+        }
+
+        .question-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .question-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        /* ĐÁP ÁN */
+        .option-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 15px;
+            margin-bottom: 12px;
+            border: 2px solid #edf2f7;
+            border-radius: 10px;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: all 0.2s ease;
+            background: white;
         }
-        .question-item.answered {
-            background: #28a745;
+
+        .option-item:hover {
+            background-color: #f7fafc;
+            border-color: #cbd5e0;
+        }
+
+        .option-item.selected {
+            background-color: #ebf8ff;
+            border-color: var(--primary-color);
+        }
+
+        .option-label {
+            width: 32px;
+            height: 32px;
+            background-color: #edf2f7;
+            color: #4a5568;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .option-item.selected .option-label {
+            background-color: var(--primary-color);
             color: white;
         }
-        .question-item.current {
-            background: #1877f2;
-            color: white;
-        }
-        .question-content {
+
+        /* FOOTER (ACTION BAR) */
+        .action-bar {
+            height: var(--footer-height);
             background: white;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+            border-top: 1px solid #e3e6f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.03);
         }
-        .option {
-            padding: 12px;
-            margin: 10px 0;
-            border: 2px solid #ddd;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: all 0.2s;
+
+        /* SIDEBAR */
+        .q-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
         }
-        .option:hover {
-            background: #f0f2f5;
-        }
-        .option.selected {
-            border-color: #1877f2;
-            background: #e7f3ff;
+        
+        .btn-q-cell {
+            width: 100%;
+            aspect-ratio: 1;
+            font-weight: 600;
         }
     </style>
 </head>
 <body>
-    <div class="questions-panel">
-        <h4 class="mb-3">Adaptive Learning Exercise</h4>
-        <div id="questionContainer"></div>
+
+    <header class="exam-header">
+        <div class="d-flex align-items-center gap-3">
+            <a href="/dashboard" class="text-decoration-none text-secondary fw-bold">
+                <i class="fas fa-chevron-left"></i> Thoát
+            </a>
+            <div class="vr text-secondary"></div>
+            <h5 class="mb-0 fw-bold text-primary">Adaptive Practice</h5>
+            <span class="badge bg-light text-dark border" id="skillBadge">READING</span>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+            <div class="text-end d-none d-md-block">
+                <span id="timer" class="fw-bold font-monospace fs-5 text-danger">00:00</span>
+            </div>
+            <button class="btn btn-outline-secondary position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#questionListSidebar">
+                <i class="fas fa-th-large"></i>
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="progressBadge">0/20</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="split-container">
         
-        <div class="mt-4 d-flex justify-content-between">
-            <button type="button" class="btn btn-secondary" onclick="previousQuestion()">← Previous</button>
-            <button type="button" class="btn btn-primary" onclick="nextQuestion()">Next →</button>
-            <button type="button" class="btn btn-success" onclick="submitExercise()">Submit</button>
+        <div class="pane-passage" id="panePassage">
+            <div class="passage-header">
+                <i class="fas fa-book-open me-2"></i> Reading Passage
+            </div>
+            <div class="passage-content" id="passageContent">
+                </div>
+        </div>
+
+        <div class="pane-question">
+            <div class="question-scroll-area">
+                
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h6 class="text-muted fw-bold text-uppercase" id="questionIndexLabel">Question 1</h6>
+                    <span class="text-muted small" id="questionIdLabel">#ID</span>
+                </div>
+
+                <div class="question-card">
+                    <div class="question-title" id="questionText">
+                        <div class="text-center py-4">
+                            <div class="spinner-border text-primary" role="status"></div>
+                            <p class="mt-2 text-muted">Đang tải câu hỏi thông minh...</p>
+                        </div>
+                    </div>
+
+                    <div class="options-list" id="optionsContainer"></div>
+                </div>
+
+            </div>
+
+            <div class="action-bar">
+                <button class="btn btn-outline-secondary px-4" id="btnPrev" onclick="prevQuestion()" disabled>
+                    <i class="fas fa-arrow-left me-2"></i>Trước
+                </button>
+                
+                <button class="btn btn-success px-5 fw-bold shadow-sm" onclick="submitExam()">
+                    <i class="fas fa-check-circle me-2"></i>NỘP BÀI
+                </button>
+
+                <button class="btn btn-primary px-4" id="btnNext" onclick="nextQuestion()">
+                    Sau <i class="fas fa-arrow-right ms-2"></i>
+                </button>
+            </div>
         </div>
     </div>
 
-    <div class="questions-sidebar">
-        <h5>Questions Progress</h5>
-        <div id="questionsList"></div>
-        
-        <hr>
-        
-        <h6>Statistics</h6>
-        <p>Answered: <strong id="answeredCount">0</strong></p>
-        <p>Total: <strong id="totalCount">0</strong></p>
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="questionListSidebar">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold">Danh sách câu hỏi</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="q-grid" id="qGrid"></div>
+            
+            <div class="mt-4 pt-3 border-top">
+                <div class="d-flex justify-content-between small mb-1">
+                    <span>Tiến độ</span>
+                    <span class="fw-bold"><span id="answeredCount">0</span>/<span id="totalCount">0</span></span>
+                </div>
+                <div class="progress" style="height: 8px;">
+                    <div class="progress-bar bg-success" id="progressBar" style="width: 0%"></div>
+                </div>
+            </div>
+            
+            <div class="d-flex gap-3 mt-3 justify-content-center small text-muted">
+                <div class="d-flex align-items-center gap-1"><span class="badge bg-success p-1 rounded-circle"> </span> Đã làm</div>
+                <div class="d-flex align-items-center gap-1"><span class="badge bg-primary p-1 rounded-circle"> </span> Đang xem</div>
+                <div class="d-flex align-items-center gap-1"><span class="badge bg-secondary p-1 rounded-circle"> </span> Chưa làm</div>
+            </div>
+        </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
     <script>
-        let currentQuestion = 0;
+        // --- KHỞI TẠO BIẾN ---
         let questions = [];
+        let currentIndex = 0;
         let answers = {};
         let exerciseId = null;
+        let startTime = Date.now();
 
-        async function loadExercise() {
-    try {
-        // GỌI API TẠO MỚI (Thay vì lấy history)
-        const response = await fetch('/api/adaptive/start', { 
-            method: 'POST' 
+        document.addEventListener('DOMContentLoaded', () => {
+            loadExercise();
+            startTimer();
+            
+            // Phím tắt
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight') nextQuestion();
+                if (e.key === 'ArrowLeft') prevQuestion();
+            });
         });
-        const data = await response.json();
-        
-        if (data.success) {
-            // Lưu ID bài tập mới
-            exerciseId = data.data.exerciseId;
-            // Lấy danh sách câu hỏi từ response (Server đã chọn sẵn câu hỏi Adaptive)
-            questions = data.data.questions; 
-            
-            if (!questions || questions.length === 0) {
-                alert("Không tìm thấy câu hỏi phù hợp để ôn tập!");
-                return;
-            }
 
-            displayQuestion(0);
-            renderQuestionsList();
-        } else {
-            alert('Lỗi: ' + data.message);
-        }
-    } catch (error) {
-        console.error(error);
-        alert('Lỗi khi tạo bài tập: ' + error.message);
-    }
-}
-
-        async function loadQuestions() {
+        // --- 1. TẢI DỮ LIỆU TỪ API ---
+        async function loadExercise() {
             try {
-                const response = await fetch('/api/questions/random?count=25');
-                const data = await response.json();
-                questions = data.data;
+                const res = await fetch('/api/adaptive/start', { method: 'POST' });
+                const data = await res.json();
                 
-                displayQuestion(0);
-                renderQuestionsList();
-            } catch (error) {
-                alert('Error loading questions: ' + error.message);
+                if (data.success && data.data?.questions?.length > 0) {
+                    exerciseId = data.data.exerciseId;
+                    questions = data.data.questions;
+                    
+                    // Render lần đầu
+                    renderQuestion(0);
+                    renderSidebar();
+                } else {
+                    alert("Không tìm thấy câu hỏi phù hợp. Vui lòng thử lại sau.");
+                    window.location.href = '/dashboard';
+                }
+            } catch (e) {
+                console.error(e);
+                alert("Lỗi kết nối Server!");
             }
         }
 
-        function displayQuestion(index) {
+        // --- 2. HIỂN THỊ CÂU HỎI (Hàm quan trọng nhất) ---
+        // --- HÀM FORMAT VĂN BẢN NÂNG CAO ---
+        function formatPassageText(text) {
+            // 1. Xử lý xuống dòng
+            let formatted = text.replace(/\n/g, '<br>');
+            
+            // 2. Làm nổi bật vị trí câu hỏi (Highlight)
+            // Regex tìm: (số) hoặc ------(số)
+            // Ví dụ: (35) hoặc ------(31)
+            formatted = formatted.replace(/(\(\d+\)|------\(\d+\)|------)/g, function(match) {
+                return `<span class="badge bg-warning text-dark border border-dark mx-1" style="font-size: 0.9em;">${match}</span>`;
+            });
+
+            return formatted;
+        }
+
+        // --- HÀM RENDER QUESTION (ĐÃ CẬP NHẬT) ---
+        function renderQuestion(index) {
             if (index < 0 || index >= questions.length) return;
-            
-            currentQuestion = index;
+            currentIndex = index;
             const q = questions[index];
-            
-            const container = document.getElementById('questionContainer');
-            container.innerHTML = `
-                <div class="question-content">
-                    <h5>Question ${index + 1}/${questions.length}</h5>
-                    <p>${q.content}</p>
-                    
-                    <div class="options">
-                        <div class="option ${answers[q.questionId] === 'A' ? 'selected' : ''}" 
-                             onclick="selectAnswer(${q.questionId}, 'A')">
-                            <strong>A.</strong> ${q.optionA}
-                        </div>
-                        <div class="option ${answers[q.questionId] === 'B' ? 'selected' : ''}" 
-                             onclick="selectAnswer(${q.questionId}, 'B')">
-                            <strong>B.</strong> ${q.optionB}
-                        </div>
-                        <div class="option ${answers[q.questionId] === 'C' ? 'selected' : ''}" 
-                             onclick="selectAnswer(${q.questionId}, 'C')">
-                            <strong>C.</strong> ${q.optionC}
-                        </div>
-                        <div class="option ${answers[q.questionId] === 'D' ? 'selected' : ''}" 
-                             onclick="selectAnswer(${q.questionId}, 'D')">
-                            <strong>D.</strong> ${q.optionD}
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
 
-        function selectAnswer(questionId, option) {
-            answers[questionId] = option;
-            renderQuestionsList();
-            displayQuestion(currentQuestion);
-        }
+            // ... (Phần cập nhật Header giữ nguyên) ...
+            const idxLabel = document.getElementById('questionIndexLabel');
+            if (idxLabel) idxLabel.innerText = `Question ${index + 1} / ${questions.length}`;
+            const idLabel = document.getElementById('questionIdLabel');
+            if (idLabel) idLabel.innerText = `#${q.questionId}`;
+            const skillBadge = document.getElementById('skillBadge');
+            if (skillBadge) skillBadge.innerText = q.skillType || 'READING';
 
-        function renderQuestionsList() {
-            const list = document.getElementById('questionsList');
-            let html = '';
-            
-            questions.forEach((q, index) => {
-                const answered = answers[q.questionId] ? 'answered' : '';
-                const current = index === currentQuestion ? 'current' : '';
-                const classes = `question-item ${answered} ${current}`;
+            // --- XỬ LÝ SPLIT VIEW & FORMAT TEXT ---
+            const panePassage = document.getElementById('panePassage');
+            const passageContent = document.getElementById('passageContent');
+            const questionText = document.getElementById('questionText');
+
+            if (q.content.startsWith('Doan_van:')) {
+                const parts = q.content.split('\n\n');
                 
-                html += `<div class="${classes}" onclick="displayQuestion(${index})">${index + 1}</div>`;
+                if (parts.length > 1) {
+                    // Hiện cột trái
+                    if(panePassage) panePassage.style.display = 'flex';
+                    
+                    // Lấy nội dung đoạn văn
+                    let rawPassage = parts[0].replace('Doan_van:', '').trim();
+                    
+                    // ÁP DỤNG FORMAT MỚI TẠI ĐÂY
+                    if(passageContent) passageContent.innerHTML = formatPassageText(rawPassage);
+                    
+                    // Câu hỏi là phần còn lại
+                    if(questionText) questionText.innerText = parts.slice(1).join('\n\n').trim();
+                } else {
+                    if(panePassage) panePassage.style.display = 'none';
+                    if(questionText) questionText.innerText = q.content.replace('Doan_van:', '');
+                }
+            } else {
+                // Ẩn cột trái
+                if(panePassage) panePassage.style.display = 'none';
+                if(questionText) questionText.innerText = q.content;
+            }
+
+            // ... (Phần Render Options và Buttons giữ nguyên không đổi) ...
+            const optionsContainer = document.getElementById('optionsContainer');
+            if (optionsContainer) {
+                optionsContainer.innerHTML = '';
+                ['A', 'B', 'C', 'D'].forEach(label => {
+                    const text = q['option' + label];
+                    if (text) {
+                        const isSelected = answers[q.questionId] === label ? 'selected' : '';
+                        optionsContainer.innerHTML += `
+                            <div class="option-item ${isSelected}" onclick="selectAnswer(${q.questionId}, '${label}')">
+                                <div class="option-label">${label}</div>
+                                <div class="flex-grow-1">${text}</div>
+                            </div>
+                        `;
+                    }
+                });
+            }
+            
+            const btnPrev = document.getElementById('btnPrev');
+            const btnNext = document.getElementById('btnNext');
+            if (btnPrev) btnPrev.disabled = (index === 0);
+            if (btnNext) btnNext.disabled = (index === questions.length - 1);
+            
+            updateSidebarUI();
+        }
+
+        function selectAnswer(qId, option) {
+            answers[qId] = option;
+            renderQuestion(currentIndex); // Render lại để hiện màu xanh
+        }
+
+        function renderSidebar() {
+            const grid = document.getElementById('qGrid');
+            if (!grid) return;
+            
+            grid.innerHTML = '';
+            questions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn btn-outline-secondary btn-sm btn-q-cell';
+                btn.innerText = idx + 1;
+                btn.id = `cell-${idx}`;
+                btn.onclick = () => renderQuestion(idx);
+                grid.appendChild(btn);
             });
             
-            list.innerHTML = html;
-            document.getElementById('answeredCount').textContent = Object.keys(answers).length;
-            document.getElementById('totalCount').textContent = questions.length;
+            const totalEl = document.getElementById('totalCount');
+            if(totalEl) totalEl.innerText = questions.length;
+        }
+
+        function updateSidebarUI() {
+            const count = Object.keys(answers).length;
+            
+            const ansCountEl = document.getElementById('answeredCount');
+            if(ansCountEl) ansCountEl.innerText = count;
+
+            const badgeEl = document.getElementById('progressBadge');
+            if(badgeEl) badgeEl.innerText = `${count}/${questions.length}`;
+
+            const progBar = document.getElementById('progressBar');
+            if(progBar) progBar.style.width = (count / questions.length * 100) + '%';
+
+            // Highlight ô câu hỏi
+            questions.forEach((q, idx) => {
+                const cell = document.getElementById(`cell-${idx}`);
+                if (cell) {
+                    // Reset class
+                    cell.className = 'btn btn-sm btn-q-cell ';
+                    if (idx === currentIndex) {
+                        cell.classList.add('btn-primary'); // Đang xem
+                    } else if (answers[q.questionId]) {
+                        cell.classList.add('btn-success'); // Đã làm
+                    } else {
+                        cell.classList.add('btn-outline-secondary'); // Chưa làm
+                    }
+                }
+            });
         }
 
         function nextQuestion() {
-            if (currentQuestion < questions.length - 1) {
-                displayQuestion(currentQuestion + 1);
-            }
+            if (currentIndex < questions.length - 1) renderQuestion(currentIndex + 1);
         }
 
-        function previousQuestion() {
-            if (currentQuestion > 0) {
-                displayQuestion(currentQuestion - 1);
-            }
+        function prevQuestion() {
+            if (currentIndex > 0) renderQuestion(currentIndex - 1);
         }
 
-        async function submitExercise() {
+        async function submitExam() {
+            const answered = Object.keys(answers).length;
+            if (answered < questions.length) {
+                if (!confirm(`Bạn còn ${questions.length - answered} câu chưa làm. Chắc chắn nộp?`)) return;
+            } else {
+                if (!confirm("Nộp bài ngay?")) return;
+            }
+
             try {
-                const response = await fetch(`/api/adaptive/submit?exerciseId=${exerciseId}`, {
+                const res = await fetch(`/api/adaptive/submit?exerciseId=${exerciseId}`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(answers)
                 });
-                
-                const data = await response.json();
+                const data = await res.json();
                 if (data.success) {
-                    alert(`Exercise completed!\nScore: ${data.data.totalScore}/100\nAccuracy: ${data.data.accuracy.toFixed(1)}%`);
-                    window.location.href = '/user/dashboard';
+                    alert(`Điểm số: ${data.data.totalScore}\nĐộ chính xác: ${data.data.accuracy.toFixed(1)}%`);
+                    window.location.href = '/dashboard';
+                } else {
+                    alert('Lỗi: ' + data.message);
                 }
-            } catch (error) {
-                alert('Error submitting: ' + error.message);
+            } catch (e) {
+                alert("Lỗi nộp bài: " + e.message);
             }
         }
 
-        loadExercise();
+        function startTimer() {
+            setInterval(() => {
+                const diff = Math.floor((Date.now() - startTime) / 1000);
+                const m = String(Math.floor(diff / 60)).padStart(2, '0');
+                const s = String(diff % 60).padStart(2, '0');
+                const timerEl = document.getElementById('timer');
+                if(timerEl) timerEl.innerText = `${m}:${s}`;
+            }, 1000);
+        }
     </script>
 </body>
 </html>

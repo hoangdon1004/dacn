@@ -7,141 +7,281 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
     <style>
-        body { background-color: #f5f7fa; padding: 40px 20px; font-family: system-ui, -apple-system, sans-serif; }
-        .container { max-width: 1000px; margin: 0 auto; }
-        .card-stat { border: none; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); padding: 25px; text-align: center; background: white; transition: transform 0.2s; }
-        .card-stat:hover { transform: translateY(-5px); }
-        .stat-value { font-size: 2.5rem; font-weight: 700; color: #667eea; margin-bottom: 5px; }
-        .stat-label { color: #6c757d; font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; }
-        .chart-container { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 30px; }
-        .table-container { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-        .table thead th { background-color: #667eea; color: white; border: none; padding: 15px; }
-        .table tbody td { padding: 15px; border-bottom: 1px solid #eee; }
+        body { 
+            background-color: #f8f9fc; 
+            padding: 40px 20px; 
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+        
+        /* --- STAT CARDS STYLING --- */
+        .card-stat { 
+            border: none; 
+            border-radius: 16px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05); 
+            padding: 25px 20px; 
+            background: white; 
+            transition: transform 0.2s, box-shadow 0.2s;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            border-left: 5px solid transparent; /* Border màu bên trái */
+        }
+        .card-stat:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1); 
+        }
+        
+        .stat-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            opacity: 0.8;
+        }
+        
+        .stat-value { 
+            font-size: 2rem; 
+            font-weight: 800; 
+            margin-bottom: 5px; 
+            line-height: 1.2;
+        }
+        
+        .stat-unit {
+            font-size: 1rem;
+            color: #9ca3af;
+            font-weight: 500;
+        }
+        
+        .stat-label { 
+            color: #6b7280; 
+            font-weight: 600; 
+            text-transform: uppercase; 
+            font-size: 0.75rem; 
+            letter-spacing: 1px; 
+        }
+
+        /* Màu sắc riêng cho từng thẻ */
+        .card-total { border-left-color: #4e73df; }
+        .card-total .stat-value, .card-total .stat-icon { color: #4e73df; }
+        
+        .card-avg { border-left-color: #f6c23e; }
+        .card-avg .stat-value, .card-avg .stat-icon { color: #f6c23e; }
+        
+        .card-vocab { border-left-color: #1cc88a; }
+        .card-vocab .stat-value, .card-vocab .stat-icon { color: #1cc88a; }
+        
+        .card-grammar { border-left-color: #36b9cc; }
+        .card-grammar .stat-value, .card-grammar .stat-icon { color: #36b9cc; }
+
+        /* --- CHART CONTAINER --- */
+        .chart-card { 
+            background: white; 
+            border-radius: 16px; 
+            padding: 30px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05); 
+            margin-bottom: 30px; 
+        }
     </style>
 </head>
 <body>
 
 <div class="container">
     <div class="d-flex justify-content-between align-items-center mb-5">
-        <h2 class="fw-bold text-dark mb-0"><i class="fas fa-chart-line me-2"></i>Your Progress</h2>
-        <a href="/dashboard" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-2"></i>Back to Dashboard</a>
+        <div>
+            <h2 class="fw-bold text-dark mb-1"><i class="fas fa-chart-line me-2 text-primary"></i>Tiến Độ Học Tập</h2>
+            <p class="text-muted mb-0">Theo dõi sự cải thiện điểm số của bạn qua từng bài thi.</p>
+        </div>
+        <a href="/dashboard" class="btn btn-outline-secondary rounded-pill px-4"><i class="fas fa-arrow-left me-2"></i>Dashboard</a>
     </div>
 
     <div class="row g-4 mb-5">
         <div class="col-md-3 col-6">
-            <div class="card-stat">
+            <div class="card-stat card-total">
+                <div class="stat-icon"><i class="fas fa-file-signature"></i></div>
                 <div class="stat-value" id="totalExams">0</div>
-                <div class="stat-label">Total Exams</div>
+                <div class="stat-label">Tổng số bài thi</div>
             </div>
         </div>
+        
         <div class="col-md-3 col-6">
-            <div class="card-stat">
-                <div class="stat-value" id="avgScore">0</div>
-                <div class="stat-label">Avg. Score</div>
+            <div class="card-stat card-avg">
+                <div class="stat-icon"><i class="fas fa-star"></i></div>
+                <div class="stat-value">
+                    <span id="avgScore">0</span><span class="stat-unit">/100</span>
+                </div>
+                <div class="stat-label">Điểm trung bình</div>
             </div>
         </div>
+        
         <div class="col-md-3 col-6">
-            <div class="card-stat">
-                <div class="stat-value text-success" id="vocabScore">0</div>
-                <div class="stat-label">Vocabulary</div>
+            <div class="card-stat card-vocab">
+                <div class="stat-icon"><i class="fas fa-book-open"></i></div>
+                <div class="stat-value">
+                    <span id="vocabScore">0</span><span class="stat-unit">/100</span>
+                </div>
+                <div class="stat-label">Điểm Từ Vựng (Avg)</div>
             </div>
         </div>
+        
         <div class="col-md-3 col-6">
-            <div class="card-stat">
-                <div class="stat-value text-warning" id="grammarScore">0</div>
-                <div class="stat-label">Grammar</div>
+            <div class="card-stat card-grammar">
+                <div class="stat-icon"><i class="fas fa-pen-nib"></i></div>
+                <div class="stat-value">
+                    <span id="grammarScore">0</span><span class="stat-unit">/100</span>
+                </div>
+                <div class="stat-label">Điểm Ngữ Pháp (Avg)</div>
             </div>
         </div>
     </div>
 
-    <div class="chart-container">
-        <h5 class="text-muted mb-4 text-center">Score History</h5>
-        <canvas id="progressChart" style="max-height: 400px;"></canvas>
+    <div class="row">
+        <div class="col-12">
+            <div class="chart-card">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="fw-bold text-secondary m-0">Lịch sử điểm số</h5>
+                    <span class="badge bg-light text-dark border">Reading Skill</span>
+                </div>
+                <div style="height: 400px;">
+                    <canvas id="progressChart"></canvas>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
 <script>
-    // Hàm load dữ liệu từ API
+    // --- HÀM LOAD DỮ LIỆU ---
     async function loadProgress() {
         try {
             const response = await fetch('/api/progress');
-            
-            if (!response.ok) throw new Error("API Error: " + response.status);
+            if (!response.ok) throw new Error("Không thể tải dữ liệu: " + response.status);
 
             const result = await response.json();
 
             if (result.success) {
                 const data = result.data;
                 
-                // Điền dữ liệu vào ô số liệu (An toàn với null)
+                // 1. Hiển thị KPI (Thêm hiệu ứng đếm số nếu muốn, ở đây gán thẳng)
                 document.getElementById('totalExams').innerText = data.totalExams || 0;
                 document.getElementById('avgScore').innerText = Math.round(data.averageScore || 0);
                 
-                // Kiểm tra kỹ tên biến trong JSON trả về
+                // Xử lý fallback tên biến (do có thể khác nhau ở DTO)
                 const vocab = data.vocabularyScore !== undefined ? data.vocabularyScore : (data.averageVocabScore || 0);
                 const grammar = data.grammarScore !== undefined ? data.grammarScore : (data.averageGrammarScore || 0);
 
                 document.getElementById('vocabScore').innerText = Math.round(vocab);
                 document.getElementById('grammarScore').innerText = Math.round(grammar);
 
-                // Vẽ biểu đồ
+                // 2. Vẽ biểu đồ nếu có dữ liệu
                 if (data.recentExams && data.recentExams.length > 0) {
                     renderChart(data.recentExams);
+                } else {
+                    // Nếu chưa có bài thi nào, hiển thị chart rỗng hoặc thông báo
+                    renderChart([]); // Vẽ khung chart trống
                 }
-            } else {
-                console.error("Failed to load progress:", result.message);
-                alert("Error: " + result.message);
             }
         } catch (error) {
-            console.error("Error fetching progress:", error);
+            console.error("Lỗi:", error);
         }
     }
 
+    // --- HÀM VẼ BIỂU ĐỒ ---
     function renderChart(exams) {
-        // Đảo ngược mảng để hiển thị từ cũ đến mới (trái -> phải)
-        const sortedExams = [...exams].reverse();
+        // Sắp xếp: Bài cũ nhất bên trái, mới nhất bên phải
+        // Giả sử API trả về mới nhất trước, ta cần reverse lại
+        // Tạo bản copy để không ảnh hưởng mảng gốc
+        const sortedExams = [...exams].reverse(); 
         
-        const labels = sortedExams.map((e, index) => `Test ${index + 1}`);
+        // Trục X: Tên bài thi (Exam 1, Exam 2...) hoặc Ngày thi
+        const labels = sortedExams.map((e, index) => {
+            // Format ngày tháng ngắn gọn: 30/11
+            const date = new Date(e.examDate);
+            return `Bài ${index + 1} (${date.getDate()}/${date.getMonth() + 1})`;
+        });
+
+        // Trục Y: Điểm số
         const scores = sortedExams.map(e => e.totalScore);
-        const vocabScores = sortedExams.map(e => e.vocabScore || 0);
-        const grammarScores = sortedExams.map(e => e.grammarScore || 0);
 
         const ctx = document.getElementById('progressChart').getContext('2d');
+        
+        // Tạo Gradient màu xanh đẹp mắt
+        const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+        gradient.addColorStop(0, 'rgba(78, 115, 223, 0.5)'); // Xanh đậm ở trên
+        gradient.addColorStop(1, 'rgba(78, 115, 223, 0.0)'); // Trong suốt ở dưới
+
         new Chart(ctx, {
             type: 'line',
             data: {
                 labels: labels,
-                datasets: [
-                    {
-                        label: 'Total Score',
-                        data: scores,
-                        borderColor: '#667eea',
-                        backgroundColor: 'rgba(102, 126, 238, 0.1)',
-                        borderWidth: 3,
-                        fill: true,
-                        tension: 0.4
-                    }
-                ]
+                datasets: [{
+                    label: 'Tổng Điểm',
+                    data: scores,
+                    backgroundColor: gradient,
+                    borderColor: '#4e73df',
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#4e73df',
+                    pointHoverBackgroundColor: '#4e73df',
+                    pointHoverBorderColor: '#fff',
+                    borderWidth: 3,
+                    pointRadius: 5,     // Điểm tròn to hơn
+                    pointHoverRadius: 7,
+                    fill: true,         // Tô màu dưới đường
+                    tension: 0.4        // Đường cong mềm mại
+                }]
             },
             options: {
                 responsive: true,
+                maintainAspectRatio: false,
                 scales: {
                     y: {
                         beginAtZero: true,
-                        max: 100 // Hoặc điểm tối đa của bạn
+                        max: 100, // Thang điểm tối đa (Sửa thành 990 nếu là Full Test)
+                        grid: {
+                            borderDash: [2],
+                            drawBorder: false,
+                            color: "#e3e6f0"
+                        },
+                        ticks: {
+                            padding: 10,
+                            color: "#858796"
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false,
+                            drawBorder: false
+                        },
+                        ticks: {
+                            padding: 10,
+                            color: "#858796"
+                        }
                     }
                 },
                 plugins: {
                     legend: {
-                        position: 'bottom'
+                        display: false // Ẩn chú thích mặc định vì chỉ có 1 đường
+                    },
+                    tooltip: {
+                        backgroundColor: "rgb(255,255,255)",
+                        bodyColor: "#858796",
+                        titleColor: "#6e707e",
+                        borderColor: '#dddfeb',
+                        borderWidth: 1,
+                        padding: 15,
+                        displayColors: false,
+                        callbacks: {
+                            label: function(context) {
+                                return 'Điểm số: ' + context.parsed.y;
+                            }
+                        }
                     }
                 }
             }
         });
     }
 
-    // Gọi hàm khi trang load
+    // Chạy khi load trang
     document.addEventListener('DOMContentLoaded', loadProgress);
 </script>
 

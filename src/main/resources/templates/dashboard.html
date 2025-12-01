@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Dashboard</title>
+    
+    <!-- CSS riêng cho Dashboard -->
+    <th:block layout:fragment="css">
+        <style>
+            /* Hero Section */
+            .hero-section {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                padding: 80px 0 60px;
+                color: white;
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .hero-section::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.1)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,117.3C1248,117,1344,139,1392,149.3L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+                background-size: cover;
+                opacity: 0.3;
+            }
+            
+            .hero-content {
+                position: relative;
+                z-index: 1;
+            }
+            
+            .hero-stats {
+                background: rgba(255, 255, 255, 0.15);
+                backdrop-filter: blur(10px);
+                border-radius: 20px;
+                padding: 30px;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            }
+            
+            .stat-item {
+                text-align: center;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+                font-weight: 800;
+                display: block;
+                margin-bottom: 5px;
+            }
+            
+            .stat-label {
+                font-size: 0.9rem;
+                opacity: 0.9;
+            }
+            
+            /* Feature Cards */
+            .feature-card {
+                background: white;
+                border-radius: 16px;
+                padding: 30px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+                transition: all 0.3s ease;
+                height: 100%;
+                border: 2px solid transparent;
+            }
+            
+            .feature-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+                border-color: var(--primary-color);
+            }
+            
+            .feature-icon {
+                width: 70px;
+                height: 70px;
+                border-radius: 16px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 2rem;
+                margin-bottom: 20px;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+            }
+            
+            .feature-card.orange .feature-icon {
+                background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            }
+            
+            .feature-card.green .feature-icon {
+                background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            }
+            
+            .feature-card.yellow .feature-icon {
+                background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+                color: #333;
+            }
+            
+            .feature-title {
+                font-size: 1.3rem;
+                font-weight: 700;
+                margin-bottom: 15px;
+                color: var(--dark-color);
+            }
+            
+            .feature-desc {
+                color: #64748b;
+                margin-bottom: 20px;
+                line-height: 1.6;
+            }
+            
+            .btn-feature {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                border: none;
+                color: white;
+                padding: 12px 24px;
+                border-radius: 30px;
+                font-weight: 600;
+                transition: all 0.3s;
+            }
+            
+            .btn-feature:hover {
+                transform: scale(1.05);
+                box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            }
+            
+            /* Progress Section */
+            .progress-card {
+                background: white;
+                border-radius: 16px;
+                padding: 25px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+                margin-bottom: 20px;
+            }
+            
+            .progress-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 15px;
+            }
+            
+            .progress-title {
+                font-weight: 700;
+                color: var(--dark-color);
+            }
+            
+            .progress-percent {
+                font-weight: 700;
+                color: var(--primary-color);
+            }
+            
+            .custom-progress {
+                height: 12px;
+                border-radius: 10px;
+                background: #e2e8f0;
+                overflow: hidden;
+            }
+            
+            .custom-progress-bar {
+                height: 100%;
+                background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+                border-radius: 10px;
+                transition: width 1s ease;
+            }
+            
+            /* CTA Section */
+            .cta-section {
+                background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+                border-radius: 20px;
+                padding: 50px;
+                color: white;
+                text-align: center;
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .cta-section::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                right: -10%;
+                width: 300px;
+                height: 300px;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 50%;
+            }
+            
+            .cta-title {
+                font-size: 2rem;
+                font-weight: 800;
+                margin-bottom: 20px;
+            }
+            
+            .btn-cta {
+                background: white;
+                color: #f5576c;
+                padding: 15px 40px;
+                border-radius: 50px;
+                font-weight: 700;
+                border: none;
+                box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+                transition: all 0.3s;
+            }
+            
+            .btn-cta:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            }
+            
+            /* Testimonials */
+            .testimonial-card {
+                background: white;
+                border-radius: 16px;
+                padding: 30px;
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+                position: relative;
+                margin-top: 20px;
+            }
+            
+            .quote-icon {
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                font-size: 3rem;
+                color: #e2e8f0;
+            }
+            
+            .testimonial-text {
+                font-style: italic;
+                color: #475569;
+                margin-bottom: 20px;
+                line-height: 1.8;
+            }
+            
+            .testimonial-author {
+                display: flex;
+                align-items: center;
+            }
+            
+            .author-avatar {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: white;
+                font-weight: 700;
+                margin-right: 15px;
+            }
+            
+            .author-info h6 {
+                margin: 0;
+                font-weight: 700;
+            }
+            
+            .author-info p {
+                margin: 0;
+                font-size: 0.85rem;
+                color: #94a3b8;
+            }
+        </style>
+    </th:block>
+</head>
+
+<body>
+
+    <!-- NỘI DUNG DASHBOARD -->
+    <div layout:fragment="content">
+        
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row align-items-center hero-content">
+                    <div class="col-lg-6" data-aos="fade-right">
+                        <h1 class="display-4 fw-bold mb-3">Chào mừng trở lại! 👋</h1>
+                        <p class="lead mb-4">Hôm nay là một ngày tuyệt vời để cải thiện kỹ năng TOEIC của bạn</p>
+                        <a href="/adaptive/exercise" class="btn btn-light btn-lg px-4 me-3">
+                            <i class="fas fa-play me-2"></i>Bắt đầu luyện tập
+                        </a>
+                        <a href="/tests" class="btn btn-outline-light btn-lg px-4">
+                            <i class="fas fa-file-alt me-2"></i>Làm đề thi
+                        </a>
+                    </div>
+                    
+                    <div class="col-lg-6 mt-4 mt-lg-0" data-aos="fade-left">
+                        <div class="hero-stats">
+                            <div class="row">
+                                <div class="col-4 stat-item">
+                                    <span class="stat-number">850</span>
+                                    <span class="stat-label">Điểm hiện tại</span>
+                                </div>
+                                <div class="col-4 stat-item">
+                                    <span class="stat-number">45</span>
+                                    <span class="stat-label">Ngày streak</span>
+                                </div>
+                                <div class="col-4 stat-item">
+                                    <span class="stat-number">234</span>
+                                    <span class="stat-label">Câu hỏi</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Features Section -->
+        <section class="py-5" style="background: #f8fafc;">
+            <div class="container">
+                <div class="text-center mb-5" data-aos="fade-up">
+                    <h2 class="section-title">Tính năng nổi bật</h2>
+                    <p class="text-muted">Khám phá các công cụ học tập thông minh</p>
+                </div>
+                
+                <div class="row g-4">
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3 class="feature-title">Adaptive Learning</h3>
+                            <p class="feature-desc">Hệ thống tự động phân tích điểm yếu và đề xuất bài tập phù hợp</p>
+                            <a href="/adaptive/exercise" class="btn btn-feature w-100">
+                                Bắt đầu <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                        <div class="feature-card orange">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3 class="feature-title">Theo dõi Tiến độ</h3>
+                            <p class="feature-desc">Biểu đồ chi tiết giúp bạn nhìn rõ sự phát triển qua từng ngày</p>
+                            <a href="/progress" class="btn btn-feature w-100">
+                                Xem chi tiết <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                        <div class="feature-card green">
+                            <div class="feature-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <h3 class="feature-title">Đề thi thực chiến</h3>
+                            <p class="feature-desc">Hơn 50+ đề thi TOEIC chuẩn ETS, cập nhật liên tục</p>
+                            <a href="/tests" class="btn btn-feature w-100">
+                                Làm đề <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                        <div class="feature-card yellow">
+                            <div class="feature-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <h3 class="feature-title">Bảng xếp hạng</h3>
+                            <p class="feature-desc">Thi đua với bạn bè, nhận huy hiệu và phần thưởng hấp dẫn</p>
+                            <a href="/leaderboard" class="btn btn-feature w-100">
+                                Xem BXH <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Progress Section -->
+        <section class="py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8">
+                        <h3 class="mb-4" data-aos="fade-up">Tiến độ học tập của bạn</h3>
+                        
+                        <div class="progress-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="progress-header">
+                                <span class="progress-title">
+                                    <i class="fas fa-book-reader text-primary me-2"></i>Reading
+                                </span>
+                                <span class="progress-percent">85%</span>
+                            </div>
+                            <div class="custom-progress">
+                                <div class="custom-progress-bar" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="progress-header">
+                                <span class="progress-title">
+                                    <i class="fas fa-headphones text-success me-2"></i>Listening
+                                </span>
+                                <span class="progress-percent">72%</span>
+                            </div>
+                            <div class="custom-progress">
+                                <div class="custom-progress-bar" style="width: 72%; background: linear-gradient(90deg, #4facfe 0%, #00f2fe 100%);"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="progress-card" data-aos="fade-up" data-aos-delay="300">
+                            <div class="progress-header">
+                                <span class="progress-title">
+                                    <i class="fas fa-spell-check text-warning me-2"></i>Grammar
+                                </span>
+                                <span class="progress-percent">90%</span>
+                            </div>
+                            <div class="custom-progress">
+                                <div class="custom-progress-bar" style="width: 90%; background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-4">
+                        <div class="testimonial-card" data-aos="fade-left">
+                            <i class="fas fa-quote-right quote-icon"></i>
+                            <p class="testimonial-text">
+                                "Nhờ MVP TOEIC, điểm số của mình đã tăng từ 650 lên 850 chỉ trong 3 tháng. 
+                                Hệ thống Adaptive Learning thực sự hiệu quả!"
+                            </p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar">NT</div>
+                                <div class="author-info">
+                                    <h6>Nguyễn Thị Anh</h6>
+                                    <p>TOEIC 850</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <section class="py-5" style="background: #f8fafc;">
+            <div class="container">
+                <div class="cta-section" data-aos="zoom-in">
+                    <h2 class="cta-title">Sẵn sàng chinh phục mục tiêu TOEIC?</h2>
+                    <p class="mb-4 fs-5">Bắt đầu hành trình của bạn ngay hôm nay với bài kiểm tra trình độ miễn phí</p>
+                    <button class="btn btn-cta">
+                        <i class="fas fa-rocket me-2"></i>Làm bài kiểm tra trình độ
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+    </div>
+
+    <!-- JAVASCRIPT RIÊNG -->
+    <th:block layout:fragment="scripts">
+        <script>
+            // Animate progress bars on scroll
+            const animateProgressBars = () => {
+                const progressBars = document.querySelectorAll('.custom-progress-bar');
+                progressBars.forEach(bar => {
+                    const targetWidth = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = targetWidth;
+                    }, 300);
+                });
+            };
+            
+            // Trigger animation when page loads
+            window.addEventListener('load', animateProgressBars);
+        </script>
+    </th:block>
+
+</body>
+</html>

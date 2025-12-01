@@ -16,12 +16,12 @@ public class ViewController {
     //     return "user/progress"; 
     // }
 
-    // Trang Luyện tập Adaptive
-    @GetMapping("/adaptive/exercise")
-    public String adaptiveExercise() {
-        // Trả về file: src/main/resources/templates/adaptive/exercise.html
-        return "adaptive/exercise";
-    }
+    // // Trang Luyện tập Adaptive
+    // @GetMapping("/adaptive/exercise")
+    // public String adaptiveExercise() {
+    //     // Trả về file: src/main/resources/templates/adaptive/exercise.html
+    //     return "adaptive/exercise";
+    // }
 
     // --- 2. ADMIN ROUTES (Quản lý) ---
     

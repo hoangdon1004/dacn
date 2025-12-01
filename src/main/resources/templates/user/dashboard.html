@@ -4,169 +4,272 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - MVP TOEIC</title>
+    
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link th:href="@{/static/css/style.css}" rel="stylesheet" type="text/css">
-    <link th:href="@{/static/dashboard.css}" rel="stylesheet" type="text/css">
+    
+    <style>
+        body { background-color: #f8f9fc; font-family: 'Segoe UI', sans-serif; }
+        
+        /* --- Sidebar --- */
+        .sidebar {
+            width: 260px; background: white; min-height: 100vh;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05); position: fixed; left: 0; top: 0; z-index: 1000;
+        }
+        .sidebar-header { padding: 20px; border-bottom: 1px solid #f0f0f0; }
+        .brand-logo { font-weight: 800; color: #4e73df; font-size: 1.5rem; text-decoration: none; }
+        .menu-group-label { font-size: 0.75rem; font-weight: 700; color: #b0b3b8; text-transform: uppercase; margin: 20px 20px 10px; }
+        .menu-link {
+            display: flex; align-items: center; padding: 12px 20px; color: #5a5c69; text-decoration: none; transition: 0.2s;
+            border-left: 4px solid transparent; font-weight: 500;
+        }
+        .menu-link:hover, .menu-link.active { background-color: #f8f9fc; color: #4e73df; border-left-color: #4e73df; }
+        .menu-icon { width: 25px; margin-right: 10px; text-align: center; }
+
+        /* --- Main Content --- */
+        .main-content { margin-left: 260px; padding: 30px; }
+        
+        /* Welcome Banner */
+        .welcome-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white; padding: 40px; border-radius: 15px; margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            position: relative; overflow: hidden;
+        }
+        .welcome-deco { position: absolute; opacity: 0.1; font-size: 10rem; right: -20px; bottom: -40px; transform: rotate(-15deg); }
+
+        /* KPI Cards (Updated Typography) */
+        .kpi-card {
+            background: white; border-radius: 12px; padding: 25px; border: none; height: 100%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.2s;
+            border-left: 5px solid #4e73df;
+        }
+        .kpi-card:hover { transform: translateY(-5px); }
+        
+        /* Số liệu TO và ĐẬM hơn */
+        .kpi-value { 
+            font-size: 2.8rem; /* Tăng kích thước */
+            font-weight: 900;  /* Tăng độ đậm */
+            color: #4e73df; 
+            margin-bottom: 0; 
+            line-height: 1.1;
+        }
+        
+        .kpi-label { 
+            font-size: 0.85rem; font-weight: 700; color: #858796; 
+            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;
+        }
+        
+        /* Đơn vị nhỏ rõ ràng hơn */
+        .kpi-unit { 
+            font-size: 1.1rem; 
+            color: #858796; /* Màu đậm hơn chút để dễ đọc */
+            font-weight: 600; 
+        }
+        
+        /* Colors for Cards */
+        .card-exam { border-left-color: #4e73df; } .card-exam .kpi-value { color: #4e73df; }
+        .card-score { border-left-color: #1cc88a; } .card-score .kpi-value { color: #1cc88a; }
+        .card-vocab { border-left-color: #36b9cc; } .card-vocab .kpi-value { color: #36b9cc; }
+        .card-grammar { border-left-color: #f6c23e; } .card-grammar .kpi-value { color: #f6c23e; }
+
+        /* Feature Grid */
+        .feature-card {
+            background: white; border-radius: 15px; padding: 25px; text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: all 0.3s; height: 100%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-decoration: none; color: #5a5c69;
+        }
+        .feature-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); color: #4e73df; }
+        .feature-icon {
+            width: 60px; height: 60px; border-radius: 50%; background-color: #f0f4ff; color: #4e73df;
+            display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+        .feature-card:hover .feature-icon { background-color: #4e73df; color: white; }
+        .feature-title { font-weight: 700; margin-bottom: 5px; font-size: 1.1rem; }
+        .feature-desc { font-size: 0.9rem; color: #858796; }
+
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; padding: 20px; }
+        }
+    </style>
 </head>
 <body>
-    <!-- Top Navigation Bar -->
-    <nav class="navbar top-navbar">
-        <div class="d-flex align-items-center justify-content-between w-100">
-            <a class="navbar-brand" href="/dashboard">📚 MVP TOEIC</a>
-            <button class="btn btn-light toggle-sidebar d-md-none" onclick="toggleSidebar()">
-                <i class="fas fa-bars"></i>
-            </button>
-            <div class="user-menu">
-                <span class="user-name" th:text="${#authentication.name}"></span>
-                <div class="dropdown">
-                    <button class="btn btn-light dropdown-toggle" type="button" id="dropdownMenu" data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="fas fa-user-circle" style="font-size: 24px;"></i>
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenu">
-                        <li><a class="dropdown-item" href="#"><i class="fas fa-cog"></i> Settings</a></li>
-                        <li><hr class="dropdown-divider"></li>
-                        <li>
-                            <form th:action="@{/logout}" method="post" class="mb-0">
-                                <button type="submit" class="dropdown-item" style="cursor: pointer;">
-                                    <i class="fas fa-sign-out-alt"></i> Logout
-                                </button>
-                            </form>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <a href="/dashboard" class="brand-logo"><i class="fas fa-graduation-cap me-2"></i>MVP TOEIC</a>
         </div>
-    </nav>
+        
+        <div class="menu-group-label">Học Tập</div>
+        <a href="/exam/start" class="menu-link"><i class="fas fa-file-alt menu-icon"></i>Thi Thử Full</a>
+        <a href="/adaptive/exercise" class="menu-link"><i class="fas fa-brain menu-icon"></i>Luyện Tập Adaptive</a>
+        
+        <div class="menu-group-label">Theo Dõi</div>
+        <a href="/progress" class="menu-link"><i class="fas fa-chart-line menu-icon"></i>Tiến Độ Học Tập</a>
+        <a href="/exam/history" class="menu-link"><i class="fas fa-history menu-icon"></i>Lịch Sử Thi</a>
 
-    <!-- Overlay for mobile sidebar -->
-    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+        <div class="menu-group-label">Cộng Đồng</div>
+        <a href="/questions/manage" class="menu-link"><i class="fas fa-upload menu-icon"></i>Đóng Góp Câu Hỏi</a>
 
-    <!-- Left Sidebar -->
-    <aside class="sidebar" id="sidebar">
-        <ul class="sidebar-menu">
-            <li>
-                <a href="/dashboard" class="active">
-                    <i class="fas fa-home"></i>
-                    <span>Dashboard</span>
-                </a>
-            </li>
-            <li>
-                <a href="/exam/start">
-                    <i class="fas fa-file-alt"></i>
-                    <span>Start Exam</span>
-                </a>
-            </li>
-            <li>
-                <a href="/adaptive/exercise">
-                    <i class="fas fa-brain"></i>
-                    <span>Adaptive Learning</span>
-                </a>
-            </li>
-            <li>
-                <a href="/progress">
-                    <i class="fas fa-chart-line"></i>
-                    <span>Progress Tracking</span>
-                </a>
-            </li>
-            <li>
-                <a href="/questions">
-                    <i class="fas fa-database"></i>
-                    <span>Question Bank</span>
-                </a>
-            </li>
-            <li>
-                <a href="/exam/history">
-                    <i class="fas fa-history"></i>
-                    <span>Exam History</span>
-                </a>
-            </li>
-            <div class="sidebar-divider"></div>
-            <li>
-                <a href="#" onclick="toggleTheme()" style="cursor: pointer;">
-                    <i class="fas fa-moon"></i>
-                    <span>Dark Mode</span>
-                </a>
-            </li>
-            <li>
-                <form th:action="@{/logout}" method="post" style="margin-top: 20px; padding-left: 20px; padding-right: 20px;">
-                    <button type="submit" class="btn btn-logout w-100" style="cursor: pointer; background-color: #dc3545; color: white; border: none; padding: 10px; border-radius: 6px; display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 600;">
-                        <i class="fas fa-sign-out-alt"></i>
-                        <span>Logout</span>
-                    </button>
-                </form>
-            </li>
-        </ul>
+        <div class="mt-5 px-4">
+            <form th:action="@{/logout}" method="post">
+                <button class="btn btn-outline-danger w-100"><i class="fas fa-sign-out-alt me-2"></i>Đăng Xuất</button>
+            </form>
+        </div>
     </aside>
 
-    <!-- Main Content -->
     <main class="main-content">
-        <!-- Welcome Section -->
-        <div class="welcome-card">
-            <h1>Welcome back, <span th:text="${#authentication.name}">User</span>! 👋</h1>
-            <p class="lead">Ready to enhance your English skills?</p>
+        
+        <div class="welcome-banner">
+            <i class="fas fa-rocket welcome-deco"></i>
+            <h2 class="fw-bold">Xin chào, <span th:text="${#authentication.name}">User</span>! 👋</h2>
+            <p class="mb-4 opacity-75">Hôm nay là một ngày tuyệt vời để nâng cao điểm số TOEIC của bạn.</p>
+            <a href="/exam/start" class="btn btn-light text-primary fw-bold px-4 rounded-pill shadow-sm">
+                <i class="fas fa-play me-2"></i>Bắt đầu bài thi ngay
+            </a>
         </div>
 
-        <!-- Statistics -->
-        <div class="stats-row">
-            <div class="row g-3">
-                <div class="col-lg-3 col-md-6">
-                    <div class="stat-box">
-                        <div class="stat-value" id="totalExams">0</div>
-                        <p class="stat-label">Total Exams Completed</p>
+        <h5 class="fw-bold text-dark mb-3">Tổng Quan</h5>
+        <div class="row g-4 mb-5">
+            <div class="col-xl-3 col-md-6">
+                <div class="kpi-card card-exam">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="kpi-label">Đã hoàn thành</div>
+                            <div class="d-flex align-items-baseline">
+                                <div class="kpi-value" id="totalExams">0</div>
+                                <span class="kpi-unit ms-1">Bài</span> </div>
+                        </div>
+                        <i class="fas fa-clipboard-check fa-2x text-gray-300 opacity-25"></i>
                     </div>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="stat-box">
-                        <div class="stat-value" id="avgScore">0</div>
-                        <p class="stat-label">Average Score</p>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="kpi-card card-score">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="kpi-label">Điểm Trung Bình</div>
+                            <div class="d-flex align-items-baseline">
+                                <div class="kpi-value" id="avgScore">0</div>
+                                <span class="kpi-unit ms-1">/100</span>
+                            </div>
+                        </div>
+                        <i class="fas fa-star fa-2x text-gray-300 opacity-25"></i>
                     </div>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="stat-box">
-                        <div class="stat-value" id="totalAdaptive">0</div>
-                        <p class="stat-label">Adaptive Exercises</p>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="kpi-card card-vocab">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="kpi-label">Điểm Từ Vựng</div>
+                            <div class="d-flex align-items-baseline">
+                                <div class="kpi-value" id="vocabScore">0</div>
+                                <span class="kpi-unit ms-1">/100</span> </div>
+                        </div>
+                        <i class="fas fa-book-open fa-2x text-gray-300 opacity-25"></i>
                     </div>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <div class="stat-box">
-                        <div class="stat-value" id="lastExamDate">N/A</div>
-                        <p class="stat-label">Last Exam Date</p>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="kpi-card card-grammar">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="kpi-label">Điểm Ngữ Pháp</div>
+                            <div class="d-flex align-items-baseline">
+                                <div class="kpi-value" id="grammarScore">0</div>
+                                <span class="kpi-unit ms-1">/100</span> </div>
+                        </div>
+                        <i class="fas fa-pen-nib fa-2x text-gray-300 opacity-25"></i>
                     </div>
                 </div>
             </div>
         </div>
 
-
-
-        <div class="col-md-4">
-        <div class="card shadow-sm h-100 border-primary">
-            <div class="card-body text-center">
-                <div class="mb-3 text-primary">
-                    <i class="fas fa-plus-circle fa-3x"></i>
-                </div>
-                <h5 class="card-title">Đóng Góp Đề Thi</h5>
-                <p class="card-text text-muted">Bạn có đề thi hay? Hãy tải lên để chia sẻ cùng mọi người.</p>
-                
-                <a href="/questions/manage" class="btn btn-outline-primary w-100">
-                    <i class="fas fa-upload me-2"></i>Thêm Câu Hỏi
+        <h5 class="fw-bold text-dark mb-3">Công Cụ & Tính Năng</h5>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <a href="/exam/start" class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-stopwatch"></i></div>
+                    <div class="feature-title">Thi Thử Full Test</div>
+                    <div class="feature-desc">Làm bài thi 100 câu Reading có tính giờ như thi thật.</div>
                 </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/adaptive/exercise" class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-brain"></i></div>
+                    <div class="feature-title">Luyện Tập Thông Minh</div>
+                    <div class="feature-desc">Hệ thống tự động chọn câu hỏi dựa trên điểm yếu của bạn.</div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/progress" class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chart-area"></i></div>
+                    <div class="feature-title">Xem Tiến Độ</div>
+                    <div class="feature-desc">Biểu đồ phân tích sự tiến bộ và các kỹ năng cần cải thiện.</div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/exam/history" class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-history"></i></div>
+                    <div class="feature-title">Lịch Sử Bài Làm</div>
+                    <div class="feature-desc">Xem lại chi tiết kết quả các bài thi trước đây.</div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <a href="/questions/manage" class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <div class="feature-title">Đóng Góp Đề Thi</div>
+                    <div class="feature-desc">Tải lên file Word để chia sẻ đề thi với cộng đồng.</div>
+                </a>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="feature-card" style="opacity: 0.6; cursor: default;">
+                    <div class="feature-icon bg-light text-muted"><i class="fas fa-headphones"></i></div>
+                    <div class="feature-title">Listening (Coming Soon)</div>
+                    <div class="feature-desc">Tính năng luyện nghe đang được phát triển.</div>
                 </div>
             </div>
         </div>
 
-        <!-- Features Section -->
-        <div class="features-section">
-            <h2>Features & Tools</h2>
-            <div class="row g-4">
-                <div class="col-lg-4 col-md-6">
-                    <div class="feature-card">
-                        <span class="feature-icon">📝</span>
-                        <h5>Reading Exam</h5>
-                        <p>Take a full-length reading exam with 100 questions, timer, and detailed feedback.</p>
-                        <a href="/exam/start" class="btn btn-primary btn-feature">Start Exam</a>
-                    </div>
-         x
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                const res = await fetch('/api/progress');
+                const json = await res.json();
+                
+                if (json.success) {
+                    const data = json.data;
+                    
+                    // Xử lý hiển thị số liệu
+                    if (data.totalExams === 0) {
+                        // Nếu chưa làm bài nào, hiển thị 0 nhưng nút Start ở trên sẽ lo phần CTA
+                        document.getElementById('totalExams').innerText = '0';
+                        document.getElementById('avgScore').innerText = '0';
+                        document.getElementById('vocabScore').innerText = '0';
+                        document.getElementById('grammarScore').innerText = '0';
+                    } else {
+                        document.getElementById('totalExams').innerText = data.totalExams;
+                        document.getElementById('avgScore').innerText = Math.round(data.averageScore);
+                        
+                        const vocab = data.vocabularyScore !== undefined ? data.vocabularyScore : (data.averageVocabScore || 0);
+                        const grammar = data.grammarScore !== undefined ? data.grammarScore : (data.averageGrammarScore || 0);
+                        
+                        document.getElementById('vocabScore').innerText = Math.round(vocab);
+                        document.getElementById('grammarScore').innerText = Math.round(grammar);
+                    }
+                }
+            } catch (e) { console.error(e); }
+        });
     </script>
+
 </body>
 </html>
