@@ -8,8 +8,8 @@ import com.project.toeicmvp.entity.User;
 import com.project.toeicmvp.repository.QuestionRepository;
 import com.project.toeicmvp.service.QuestionService;
 import com.project.toeicmvp.util.SkillType;
-import com.project.toeicmvp.util.ValidationException; // Đảm bảo bạn đã có class này
-import com.project.toeicmvp.util.ValidationUtils;     // Đảm bảo bạn đã có class này
+import com.project.toeicmvp.util.ValidationException;
+import com.project.toeicmvp.util.ValidationUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,17 +25,15 @@ public class QuestionServiceImpl implements QuestionService {
     @Autowired
     private QuestionRepository questionRepository;
 
-    // --- 1. TÍNH NĂNG UPLOAD FILE (BATCH CREATE) - PHIÊN BẢN AN TOÀN ---
-// --- CẬP NHẬT HÀM NÀY ---
+    // --- 1. TÍNH NĂNG UPLOAD FILE (BATCH CREATE) ---
     @Override
     @Transactional
     public List<QuestionDTO> createBatchQuestions(List<QuestionImportDto> dtos, User user) {
         List<Question> questionsToSave = new ArrayList<>();
-        int duplicateCount = 0; // Biến đếm số câu trùng
+        int duplicateCount = 0;
 
         for (QuestionImportDto dto : dtos) {
             try {
-                // 1. Xử lý Content (Ghép đoạn văn nếu có)
                 String text = dto.getText() != null ? dto.getText().trim() : "";
                 String fullContent = text;
                 
@@ -43,21 +41,17 @@ public class QuestionServiceImpl implements QuestionService {
                     fullContent = "Doan_van: " + dto.getPassage().trim() + "\n\n" + text;
                 }
 
-                // --- KIỂM TRA TRÙNG LẶP TẠI ĐÂY ---
+                // Check trùng lặp
                 if (questionRepository.existsByContent(fullContent)) {
                     duplicateCount++;
-                    System.out.println("Bỏ qua câu trùng: " + text.substring(0, Math.min(text.length(), 30)) + "...");
-                    continue; // Bỏ qua vòng lặp này, không lưu
+                    System.out.println("Bỏ qua câu trùng: " + (text.length() > 20 ? text.substring(0, 20) : text) + "...");
+                    continue;
                 }
-                // -----------------------------------
 
                 Question q = new Question();
                 q.setContent(fullContent);
-
-                // 2. Khởi tạo options mặc định
                 q.setOptionA(""); q.setOptionB(""); q.setOptionC(""); q.setOptionD("");
 
-                // 3. Map đáp án
                 if (dto.getOptions() != null) {
                     for (QuestionImportDto.OptionDto opt : dto.getOptions()) {
                         if (opt.getText() == null) continue;
@@ -71,8 +65,7 @@ public class QuestionServiceImpl implements QuestionService {
                     }
                 }
 
-                // 4. Các giá trị khác
-                q.setCorrectOption("A");
+                q.setCorrectOption("A"); // Mặc định
                 q.setSkillType(SkillType.READING);
                 q.setCreatedBy(user);
                 q.setDeleted(false);
@@ -85,23 +78,26 @@ public class QuestionServiceImpl implements QuestionService {
             }
         }
 
-        // Lưu các câu KHÔNG TRÙNG vào DB
         if (!questionsToSave.isEmpty()) {
             List<Question> savedQuestions = questionRepository.saveAll(questionsToSave);
-            
-            // (Tùy chọn) Bạn có thể log ra console để biết
-            System.out.println("Đã lưu: " + savedQuestions.size() + " câu. Bỏ qua trùng: " + duplicateCount + " câu.");
-            
             return savedQuestions.stream().map(this::convertToDTO).collect(Collectors.toList());
         }
         
         return new ArrayList<>();
     }
-    // --- 2. CÁC TÍNH NĂNG CRUD (LOGIC CỦA BẠN CHUYỂN SANG) ---
+
+    // --- 2. CÁC TÍNH NĂNG CRUD ---
 
     @Override
     public List<QuestionDTO> getAllQuestions() {
         return questionRepository.findByIsDeletedFalse().stream()
+                .map(this::convertToDTO)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<QuestionDTO> getQuestionsByUser(User user) {
+        return questionRepository.findByCreatedByAndIsDeletedFalse(user).stream()
                 .map(this::convertToDTO)
                 .collect(Collectors.toList());
     }
@@ -139,17 +135,16 @@ public class QuestionServiceImpl implements QuestionService {
 
     @Override
     public QuestionDTO createQuestion(QuestionCreateDTO dto, User createdBy) {
-        // Validation Logic (Giữ nguyên của bạn)
         ValidationUtils.validateQuestionContent(dto.getContent());
         ValidationUtils.validateCorrectOption(dto.getCorrectOption());
-
+        
         if (isOptionEmpty(dto.getOptionA())) throw new ValidationException("Option A không được để trống");
         if (isOptionEmpty(dto.getOptionB())) throw new ValidationException("Option B không được để trống");
         if (isOptionEmpty(dto.getOptionC())) throw new ValidationException("Option C không được để trống");
         if (isOptionEmpty(dto.getOptionD())) throw new ValidationException("Option D không được để trống");
 
         Question question = new Question();
-        mapDtoToEntity(dto, question); // Gọi hàm phụ để map dữ liệu cho gọn
+        mapDtoToEntity(dto, question);
         
         question.setCreatedBy(createdBy);
         question.setCreatedAt(LocalDateTime.now());
@@ -163,31 +158,19 @@ public class QuestionServiceImpl implements QuestionService {
         Question question = questionRepository.findById(id)
                 .orElseThrow(() -> new ValidationException("Câu hỏi không tồn tại"));
 
-        // Validation Logic
         ValidationUtils.validateQuestionContent(dto.getContent());
         ValidationUtils.validateCorrectOption(dto.getCorrectOption());
 
-        mapDtoToEntity(dto, question); // Cập nhật thông tin mới
+        mapDtoToEntity(dto, question);
 
         return convertToDTO(questionRepository.save(question));
-    }
-
-
-    // Trong file QuestionServiceImpl.java
-
-    @Override
-    public List<QuestionDTO> getQuestionsByUser(User user) {
-        return questionRepository.findByCreatedByAndIsDeletedFalse(user)
-                .stream()
-                .map(this::convertToDTO)
-                .collect(Collectors.toList());
     }
 
     @Override
     public void deleteQuestion(Long id) {
         Question question = questionRepository.findById(id)
                 .orElseThrow(() -> new ValidationException("Câu hỏi không tồn tại"));
-        question.setDeleted(true); // Soft Delete
+        question.setDeleted(true);
         questionRepository.save(question);
     }
 
@@ -199,7 +182,7 @@ public class QuestionServiceImpl implements QuestionService {
         questionRepository.save(question);
     }
 
-    // --- 3. CÁC HÀM TIỆN ÍCH (HELPER METHODS) ---
+    // --- 3. HELPER METHODS ---
 
     private void mapDtoToEntity(QuestionCreateDTO dto, Question q) {
         q.setContent(dto.getContent());
@@ -217,24 +200,22 @@ public class QuestionServiceImpl implements QuestionService {
     }
 
     private QuestionDTO convertToDTO(Question q) {
-    QuestionDTO dto = new QuestionDTO();
-    dto.setQuestionId(q.getQuestionId());
-    dto.setContent(q.getContent());
-    dto.setOptionA(q.getOptionA());
-    dto.setOptionB(q.getOptionB());
-    dto.setOptionC(q.getOptionC());
-    dto.setOptionD(q.getOptionD());
-    dto.setCorrectOption(q.getCorrectOption());
-    dto.setSkillType(q.getSkillType());
-    dto.setExplanation(q.getExplanation());
-    
-    // Sửa lỗi tại đây:
-    dto.setCreatedAt(q.getCreatedAt()); // Gán ngày giờ đúng kiểu LocalDateTime
+        QuestionDTO dto = new QuestionDTO();
+        dto.setQuestionId(q.getQuestionId());
+        dto.setContent(q.getContent());
+        dto.setOptionA(q.getOptionA());
+        dto.setOptionB(q.getOptionB());
+        dto.setOptionC(q.getOptionC());
+        dto.setOptionD(q.getOptionD());
+        dto.setCorrectOption(q.getCorrectOption());
+        dto.setSkillType(q.getSkillType());
+        dto.setExplanation(q.getExplanation());
+        dto.setCreatedAt(q.getCreatedAt());
 
-    if (q.getCreatedBy() != null) {
-        dto.setCreatedBy(q.getCreatedBy().getEmail()); // Gán email người tạo đúng vào field createdBy
+        if (q.getCreatedBy() != null) {
+            dto.setCreatedBy(q.getCreatedBy().getEmail());
+        }
+        
+        return dto;
     }
-    
-    return dto;
-}
 }

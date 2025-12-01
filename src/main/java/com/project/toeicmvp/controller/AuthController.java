@@ -40,21 +40,21 @@ public class AuthController {
         }
     }
     
-    // Trang chủ (Root URL) - Điều hướng theo quyền
-    @GetMapping("/")
-    public String home(Authentication authentication) {
-        if (authentication != null && authentication.isAuthenticated()) {
-            // Check admin
-            for (GrantedAuthority auth : authentication.getAuthorities()) {
-                if (auth.getAuthority().equals("ROLE_ADMIN")) {
-                    return "redirect:/admin/dashboard";
-                }
-            }
-            // Mặc định về dashboard user
-            return "redirect:/dashboard";
-        }
-        return "redirect:/login";
-    }
+    // // Trang chủ (Root URL) - Điều hướng theo quyền
+    // @GetMapping("/")
+    // public String home(Authentication authentication) {
+    //     if (authentication != null && authentication.isAuthenticated()) {
+    //         // Check admin
+    //         for (GrantedAuthority auth : authentication.getAuthorities()) {
+    //             if (auth.getAuthority().equals("ROLE_ADMIN")) {
+    //                 return "redirect:/admin/dashboard";
+    //             }
+    //         }
+    //         // Mặc định về dashboard user
+    //         return "redirect:/dashboard";
+    //     }
+    //     return "redirect:/login";
+    // }
     
     // // --- CẬP NHẬT: Map cả 2 đường dẫn để tránh lỗi 404 ---
     // @GetMapping({"/dashboard", "/user/dashboard"})
