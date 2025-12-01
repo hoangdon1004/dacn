@@ -1,16 +1,31 @@
+/* adaptive-split.css - Final Version */
+
 :root {
     --header-height: 60px;
     --footer-height: 70px;
-    --primary-color: #2563eb;
+    --primary-color: #2563eb; /* Xanh dương đậm */
     --bg-color: #f8fafc;
     --border-color: #e2e8f0;
+    
+    /* Màu phản hồi */
+    --success-bg: #dcfce7;
+    --success-border: #22c55e;
+    --success-text: #15803d;
+    
+    --error-bg: #fee2e2;
+    --error-border: #ef4444;
+    --error-text: #b91c1c;
+    
+    --warning-bg: #fffbeb;
+    --warning-border: #fcd34d;
+    --warning-text: #b45309;
 }
 
 body {
     background-color: var(--bg-color);
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     height: 100vh;
-    overflow: hidden; /* Chống cuộn body, chỉ cuộn nội dung */
+    overflow: hidden; 
     display: flex;
     flex-direction: column;
 }
@@ -31,13 +46,13 @@ body {
 .split-container {
     display: flex;
     flex: 1;
-    height: calc(100vh - var(--header-height)); /* Chiếm toàn bộ chiều cao còn lại */
+    height: calc(100vh - var(--header-height)); 
     overflow: hidden;
 }
 
-/* Cột Trái: PASSAGE (Đoạn văn) */
+/* Cột Trái: PASSAGE */
 .pane-passage {
-    width: 45%; /* Chiếm 45% màn hình */
+    width: 45%; 
     background-color: white;
     border-right: 1px solid var(--border-color);
     display: flex;
@@ -48,25 +63,27 @@ body {
     padding: 16px 24px;
     border-bottom: 1px solid var(--border-color);
     background-color: #f8fafc;
-    font-weight: 600;
+    font-weight: 700;
     color: #475569;
     display: flex;
     align-items: center;
     gap: 8px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
 }
 
 .passage-content {
     flex: 1;
-    overflow-y: auto; /* Cuộn độc lập */
+    overflow-y: auto; 
     padding: 24px;
     font-size: 16px;
     line-height: 1.8;
-    color: #1e293b;
+    color: #334155;
 }
 
-/* Cột Phải: QUESTION (Câu hỏi) */
+/* Cột Phải: QUESTION */
 .pane-question {
-    flex: 1; /* Chiếm phần còn lại (55%) */
+    flex: 1; 
     display: flex;
     flex-direction: column;
     background-color: #f1f5f9;
@@ -77,7 +94,7 @@ body {
     flex: 1;
     overflow-y: auto;
     padding: 24px;
-    padding-bottom: 100px; /* Chừa chỗ cho footer */
+    padding-bottom: 100px; 
 }
 
 .question-card {
@@ -92,6 +109,7 @@ body {
     font-weight: 600;
     color: #1e293b;
     margin-bottom: 24px;
+    line-height: 1.5;
 }
 
 /* Options (Đáp án) */
@@ -136,6 +154,61 @@ body {
     color: white;
 }
 
+/* --- FEEDBACK STYLES (QUAN TRỌNG) --- */
+.option-item.correct-answer {
+    background-color: var(--success-bg) !important;
+    border-color: var(--success-border) !important;
+    color: var(--success-text);
+    pointer-events: none; /* Không cho click lại */
+}
+.option-item.correct-answer .option-label {
+    background-color: var(--success-border);
+    color: white;
+}
+
+.option-item.wrong-answer {
+    background-color: var(--error-bg) !important;
+    border-color: var(--error-border) !important;
+    color: var(--error-text);
+    pointer-events: none;
+}
+.option-item.wrong-answer .option-label {
+    background-color: var(--error-border);
+    color: white;
+}
+
+/* Khung giải thích */
+.explanation-card {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: var(--warning-bg);
+    border: 1px solid var(--warning-border);
+    border-radius: 8px;
+    animation: slideDown 0.3s ease-out;
+}
+
+.explanation-title {
+    font-weight: 700;
+    color: var(--warning-text);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+.explanation-content {
+    color: #451a03;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
 /* --- FOOTER (ACTION BAR) --- */
 .action-bar {
     height: var(--footer-height);
@@ -152,7 +225,7 @@ body {
     box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.05);
 }
 
-/* --- OFFCANVAS SIDEBAR (Question List) --- */
+/* --- OFFCANVAS SIDEBAR --- */
 .q-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
@@ -169,15 +242,79 @@ body {
     font-weight: 600;
     color: #64748b;
     cursor: pointer;
+    font-size: 0.9rem;
 }
 .q-cell:hover { background-color: #f1f5f9; }
+
+/* Màu sidebar */
 .q-cell.active { border-color: var(--primary-color); color: var(--primary-color); background-color: #eff6ff; }
-.q-cell.done { background-color: #22c55e; color: white; border-color: #22c55e; }
+.q-cell.done { background-color: var(--success-border); color: white; border-color: var(--success-border); } /* Xanh khi làm đúng */
+.q-cell.fail { background-color: var(--error-border); color: white; border-color: var(--error-border); }    /* Đỏ khi làm sai */
 
 /* --- RESPONSIVE --- */
 @media (max-width: 992px) {
     .split-container { flex-direction: column; overflow-y: auto; }
-    .pane-passage { width: 100%; height: 40vh; border-right: none; border-bottom: 4px solid #e2e8f0; }
+    .pane-passage { width: 100%; height: 40vh; border-right: none; border-bottom: 4px solid var(--border-color); display: none; /* JS sẽ hiện lại */ }
     .pane-question { height: 60vh; }
-    body { overflow: auto; } /* Cho phép cuộn trên mobile */
+    body { overflow: auto; }
+}
+
+/* --- FEEDBACK STYLES (ĐÚNG / SAI) --- */
+
+/* 1. Đáp án ĐÚNG (Xanh lá) */
+.option-item.correct {
+    background-color: #d1fae5 !important;
+    border-color: #10b981 !important;
+    color: #064e3b;
+    pointer-events: none; /* Chặn click lại */
+}
+.option-item.correct .option-label {
+    background-color: #10b981;
+    color: white;
+}
+
+/* 2. Đáp án SAI (Đỏ) */
+.option-item.incorrect {
+    background-color: #fee2e2 !important;
+    border-color: #ef4444 !important;
+    color: #7f1d1d;
+    pointer-events: none;
+}
+.option-item.incorrect .option-label {
+    background-color: #ef4444;
+    color: white;
+}
+
+/* 3. Trạng thái bị vô hiệu hóa (Các đáp án còn lại) */
+.option-item.disabled {
+    opacity: 0.6;
+    pointer-events: none;
+    background-color: #f8fafc;
+}
+
+/* 4. Khung Giải thích (Vàng) */
+.explanation-box {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 10px;
+    color: #92400e;
+    animation: slideDown 0.3s ease-out;
+}
+.explanation-title {
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 5. Sidebar (Màu xanh/đỏ) */
+.q-cell.is-correct { background-color: #10b981; color: white; border-color: #10b981; }
+.q-cell.is-incorrect { background-color: #ef4444; color: white; border-color: #ef4444; }
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
