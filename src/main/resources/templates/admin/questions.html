@@ -134,7 +134,7 @@
             }
         }
 
-        // 2. Hàm Xử lý File Word (Logic cũ của bạn)
+        // 2. Hàm Xử lý File Word
         document.getElementById('examFileInput').addEventListener('change', async function(e) {
             const file = e.target.files[0];
             if(!file) return;
@@ -199,9 +199,7 @@
 
         // --- DÁN HÀM parseQuestionsFromText CHUẨN VÀO ĐÂY ---
         function parseQuestionsFromText(text) {
-            // (Copy nội dung hàm parseQuestionsFromText có xử lý Doan_van mà tôi đã gửi trước đó vào đây)
-            // ...
-            
+
             // Tạm thời demo:
             const questions = []; 
             // Logic parse thực tế...
