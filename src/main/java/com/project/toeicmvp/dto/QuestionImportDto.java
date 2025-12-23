@@ -10,6 +10,9 @@ public class QuestionImportDto {
     private String type; // MULTIPLE_CHOICE, FILL_IN_BLANK
     private List<OptionDto> options;
     private String passage; // Đoạn văn (nếu có)
+    private String correctAnswer; // Đáp án đúng: A, B, C, hoặc D
+    private String explanation; // Giải thích vì sao đáp án này đúng
+    private String skillType; // VOCABULARY, GRAMMAR, READING, LISTENING
 
     @Data
     public static class OptionDto {

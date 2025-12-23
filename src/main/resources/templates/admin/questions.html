@@ -139,25 +139,35 @@
             const file = e.target.files[0];
             if(!file) return;
 
-            const arrayBuffer = await file.arrayBuffer();
-            const result = await mammoth.extractRawText({ arrayBuffer: arrayBuffer });
-            const text = result.value;
+            try {
+                const arrayBuffer = await file.arrayBuffer();
+                const result = await mammoth.extractRawText({ arrayBuffer: arrayBuffer });
+                const text = result.value;
 
-            // Gọi hàm parse (Copy hàm parseQuestionsFromText chuẩn của bạn vào đây)
-            const questions = parseQuestionsFromText(text);
-            
-            // Hiển thị preview
-            const preview = document.getElementById('filePreview');
-            preview.innerHTML = `<div class="alert alert-success">Đã tìm thấy <strong>${questions.length}</strong> câu hỏi!</div>`;
-            
-            // Lưu biến toàn cục để upload
-            window.parsedQuestionsData = questions;
-            document.getElementById('uploadConfirmBtn').disabled = false;
+                // Gọi hàm parse
+                const questions = parseQuestionsFromText(text);
+                console.log("Đã phân tích xong:", questions);
+                
+                // Lưu biến toàn cục để upload
+                window.parsedQuestionsData = questions;
+                
+                // Hiển thị preview
+                renderPreviewList();
+            } catch (error) {
+                console.error("Lỗi khi xử lý file:", error);
+                const preview = document.getElementById('previewList');
+                if (preview) {
+                    preview.innerHTML = '<div class="alert alert-danger">Lỗi: ' + error.message + '</div>';
+                }
+            }
         });
 
         // 3. Hàm Upload (Gửi JSON)
         async function uploadFile() {
-            if (!window.parsedQuestionsData) return;
+            if (!window.parsedQuestionsData || window.parsedQuestionsData.length === 0) {
+                alert('Vui lòng chọn file có câu hỏi hợp lệ!');
+                return;
+            }
 
             const btn = document.getElementById('uploadConfirmBtn');
             btn.disabled = true;
@@ -170,20 +180,18 @@
                     body: JSON.stringify(window.parsedQuestionsData)
                 });
                 
-                if(response.ok) {
-                // Giả sử API trả về message: "Hoàn tất! Đã thêm 0 câu mới. Bỏ qua 46 câu trùng lặp."
-                const res = await response.json(); 
+                const res = await response.json();
                 
-                // Hiển thị thông báo chi tiết từ Server
-                alert(res.message); 
-                
-                bootstrap.Modal.getInstance(document.getElementById('uploadModal')).hide();
-                loadQuestions();
-            } else {
-                    alert("Lỗi khi lưu dữ liệu");
+                if (response.ok) {
+                    alert(res.message || 'Lưu thành công!');
+                    bootstrap.Modal.getInstance(document.getElementById('uploadModal')).hide();
+                    loadQuestions();
+                } else {
+                    alert('Lỗi: ' + (res.message || response.statusText));
                 }
             } catch (e) {
-                alert("Lỗi kết nối Server");
+                console.error("Upload error:", e);
+                alert('Lỗi kết nối Server: ' + e.message);
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fas fa-save me-2"></i>Lưu vào Ngân hàng';
@@ -199,12 +207,85 @@
 
         // --- DÁN HÀM parseQuestionsFromText CHUẨN VÀO ĐÂY ---
         function parseQuestionsFromText(text) {
+            const questions = [];
+            
+            // 1. Chuẩn hóa văn bản
+            const processedText = '\n' + text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
 
-            // Tạm thời demo:
-            const questions = []; 
-            // Logic parse thực tế...
-            // Nhớ trả về list object đúng format DTO
-            return questions; 
+            // 2. Cắt văn bản thành từng khối dựa vào "Question X"
+            const questionBlocks = processedText.split(/\nQuestion\s+(\d+)/i).filter(s => s.trim());
+
+            let currentPassage = ""; 
+
+            for (let i = 0; i < questionBlocks.length; i += 2) {
+                if (i + 1 >= questionBlocks.length) break;
+                
+                const questionNumber = parseInt(questionBlocks[i], 10);
+                const block = questionBlocks[i + 1];
+                
+                // --- LOGIC XỬ LÝ "Doan_van:" ---
+                let contentToParse = block;
+                const passageSplitRegex = /Doan_van:\s*/i;
+                
+                if (passageSplitRegex.test(contentToParse)) {
+                    const splitParts = contentToParse.split(passageSplitRegex);
+                    if (splitParts[1]) {
+                        currentPassage = splitParts[1].trim();
+                    }
+                    contentToParse = splitParts[0]; 
+                }
+
+                // 3. Tách nội dung câu hỏi và đáp án
+                const parts = contentToParse.split(/(?:\n|\s)([A-D]\.)\s+/);
+                const questionText = parts[0].trim();
+                const options = [];
+
+                // Lấy đáp án và kiểm tra dấu [*]
+                let correctAnswer = null;
+                for (let i = 1; i < parts.length; i += 2) {
+                    if (i + 1 < parts.length) {
+                        const label = parts[i].replace('.', '').trim();
+                        let content = parts[i+1].trim();
+                        
+                        // Kiểm tra [*] hoặc [CORRECT]
+                        const hasCorrectMark = /^\[\*\]|\[CORRECT\]/i.test(content);
+                        if (hasCorrectMark) {
+                            correctAnswer = label;
+                            content = content.replace(/^\[\*\]\s*|\[CORRECT\]\s*/i, '').trim();
+                        }
+                        
+                        options.push({ label: label, text: content });
+                    }
+                }
+
+                // 4. Xác định loại câu
+                let type = 'UNASSIGNED';
+                if (options.length >= 2) type = 'MULTIPLE_CHOICE';
+                else if (questionText.includes('---') || questionText.includes('___')) type = 'FILL_IN_BLANK';
+
+                // 5. EXTRACT EXPLANATION
+                let explanation = "";
+                const explanationRegex = /(?:Explanation|Note):\s*(.+?)(?=\nQuestion|\n\d+\.|\Z)/is;
+                const explanationMatch = block.match(explanationRegex);
+                if (explanationMatch) {
+                    explanation = explanationMatch[1].trim();
+                }
+
+                // 6. Đóng gói dữ liệu
+                if (questionText.length > 0 && options.length > 0) {
+                    questions.push({
+                        number: questionNumber,
+                        text: questionText,
+                        options: options,
+                        type: type,
+                        passage: currentPassage,
+                        correctAnswer: correctAnswer,
+                        explanation: explanation
+                    });
+                }
+            }
+
+            return questions;
         }
 
 
@@ -236,6 +317,11 @@
             const countBadge = document.getElementById('previewCount');
             const uploadBtn = document.getElementById('uploadConfirmBtn');
             
+            if (!listContainer) {
+                console.error("Không tìm thấy element previewList");
+                return;
+            }
+            
             const questions = window.parsedQuestionsData || [];
             
             // Cập nhật số lượng
@@ -249,39 +335,24 @@
                 return;
             }
 
-            // Render từng dòng
-            let html = '<ul class="list-group list-group-flush">';
-            
-            questions.forEach((q, index) => {
-                // Kiểm tra xem câu này có đoạn văn không
-                const hasPassage = q.passage && q.passage.length > 0;
-                const passageBadge = hasPassage ? '<span class="badge bg-info me-2">Có đoạn văn</span>' : '';
-                
+            let html = '<div class="list-group">';
+            questions.forEach((q, idx) => {
                 html += `
-                    <li class="list-group-item d-flex justify-content-between align-items-start">
-                        <div class="ms-2 me-auto" style="max-width: 85%;">
-                            <div class="fw-bold mb-1">
-                                <span class="badge bg-secondary me-1">#${q.number}</span>
-                                ${passageBadge}
-                                ${q.type}
-                            </div>
-                            <div class="text-truncate" title="${q.text}">
-                                ${q.text}
-                            </div>
+                    <div class="list-group-item p-3 d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <h6 class="mb-2"><strong>Câu ${q.number}: </strong>${q.text.substring(0, 60)}...</h6>
                             <small class="text-muted">
-                                A: ${q.options[0]?.text || ''} | 
-                                B: ${q.options[1]?.text || ''} ...
+                                Loại: <span class="badge bg-info">${q.skillType || 'READING'}</span>
+                                | Đáp án đúng: <span class="badge bg-success">${q.correctAnswer || 'A'}</span>
                             </small>
                         </div>
-                        
-                        <button class="btn btn-sm btn-outline-danger ms-2" onclick="removeQuestionFromPreview(${index})" title="Bỏ câu này">
-                            <i class="fas fa-times"></i>
+                        <button class="btn btn-sm btn-outline-danger ms-3" onclick="removeQuestionFromPreview(${idx})">
+                            <i class="bi bi-trash"></i> Xóa
                         </button>
-                    </li>
+                    </div>
                 `;
             });
-            
-            html += '</ul>';
+            html += '</div>';
             listContainer.innerHTML = html;
         }
 
@@ -300,49 +371,76 @@
         function parseQuestionsFromText(text) {
             const questions = [];
             
-            // 1. Chuẩn hóa văn bản: Xử lý xuống dòng để dễ cắt chuỗi
+            // 1. Chuẩn hóa văn bản
             const processedText = '\n' + text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
 
-            // 2. Cắt văn bản thành từng khối dựa vào Số thứ tự câu hỏi (VD: "1.", "42.")
-            // Regex: Tìm dấu xuống dòng (\n) + Số (\d+) + Dấu chấm (\.) + Khoảng trắng
-            const questionBlocks = processedText.split(/\n(?=\d+\.\s)/).filter(s => s.trim());
+            // 1.5 DETECT SKILL TYPE từ "Skill: [TYPE]" ở đầu file
+            let currentSkillType = "READING"; // Mặc định
+            const skillMatch = processedText.match(/^[\s\n]*Skill:\s*(VOCABULARY|GRAMMAR|READING|LISTENING)/i);
+            if (skillMatch) {
+                currentSkillType = skillMatch[1].toUpperCase();
+            }
 
-            // Biến lưu trữ đoạn văn hiện tại (dùng chung cho các câu hỏi thuộc cùng 1 bài đọc)
-            let currentPassage = ""; 
+            // 2. Cắt văn bản thành từng khối dựa vào "Question X" hoặc "X."
+            // Thử cách mới: tách theo "Question X" trước, nếu không có thì tách theo "X."
+            let questionBlocks = [];
+            
+            if (/Question\s+\d+/i.test(processedText)) {
+                // Format: "Question 1", "Question 2"
+                const parts = processedText.split(/\nQuestion\s+(\d+)/i);
+                for (let i = 1; i < parts.length; i += 2) {
+                    questionBlocks.push({ number: parseInt(parts[i], 10), content: parts[i + 1] });
+                }
+            } else {
+                // Format cũ: "1.", "2."
+                const blocks = processedText.split(/\n(?=\d+\.\s)/).filter(s => s.trim());
+                for (const block of blocks) {
+                    const match = block.trim().match(/^(\d+)\.\s/);
+                    if (match) {
+                        questionBlocks.push({ 
+                            number: parseInt(match[1], 10), 
+                            content: block.replace(/^(\d+)\.\s/, '') 
+                        });
+                    }
+                }
+            }
 
-            for (const block of questionBlocks) {
-                // Kiểm tra xem khối này có bắt đầu bằng số không (để lọc bỏ rác)
-                const matchNumber = block.trim().match(/^(\d+)\.\s/);
-                if (!matchNumber) continue;
+            let currentPassage = "";
 
-                const questionNumber = parseInt(matchNumber[1], 10);
+            for (const qBlock of questionBlocks) {
+                const questionNumber = qBlock.number;
+                let contentToParse = qBlock.content;
                 
-                // --- LOGIC XỬ LÝ "Doan_van:" ---
-                let contentToParse = block;
+                // DETECT SKILL TYPE từ nội dung câu (nếu không có "Skill: ..." global)
+                let detectedSkillType = currentSkillType; // Mặc định dùng cái global nếu có
 
                 // Kiểm tra xem trong câu này có chứa từ khóa "Doan_van:" không
                 // (Không phân biệt hoa thường)
                 const passageSplitRegex = /Doan_van:\s*/i;
                 
                 if (passageSplitRegex.test(contentToParse)) {
-                    // Nếu tìm thấy, tách khối này làm 2 phần
-                    const splitParts = contentToParse.split(passageSplitRegex);
+                    // Nếu có Doan_van, đây là câu READING
+                    detectedSkillType = "READING";
                     
-                    // Phần 1: Nội dung thuộc về câu hỏi (thường là rỗng hoặc phần thừa của câu trước)
-                    // Nhưng quan trọng là ta đã tách được Đoạn văn ra.
-                    // Trong một số trường hợp, người dùng đặt Doan_van ngay sau số thứ tự câu.
-                    // Ví dụ: "41. Doan_van: ..." -> contentToParse sẽ bị cắt bớt.
+                    // Tách khối làm 2 phần
+                    const splitParts = contentToParse.split(passageSplitRegex);
                     
                     // Phần 2: Nội dung ĐOẠN VĂN MỚI
                     if (splitParts[1]) {
                         currentPassage = splitParts[1].trim();
                     }
                     
-                    // Loại bỏ phần đoạn văn khỏi nội dung câu hỏi để tránh bị lưu trùng
-                    // (Chỉ giữ lại phần trước Doan_van nếu có)
+                    // Loại bỏ phần đoạn văn khỏi nội dung câu hỏi
                     contentToParse = splitParts[0]; 
+                } else {
+                    // Nếu không có Doan_van, check xem có chỗ trống (GRAMMAR) không
+                    if (contentToParse.includes('___') || contentToParse.includes('------') || contentToParse.includes('_____')) {
+                        detectedSkillType = "GRAMMAR";
+                    } else {
+                        // Mặc định là VOCABULARY nếu không phải READING hay GRAMMAR
+                        detectedSkillType = "VOCABULARY";
+                    }
                 }
-                // --------------------------------
 
                 // 3. Tách nội dung câu hỏi và đáp án
                 // Bỏ số thứ tự ở đầu (VD: "1. ")
@@ -357,10 +455,20 @@
                 const options = [];
 
                 // Các phần tử tiếp theo là cặp [Label, Nội dung] (VD: "A.", "nội dung A")
+                let correctAnswer = null; // Lưu đáp án đúng
                 for (let i = 1; i < parts.length; i += 2) {
                     if (i + 1 < parts.length) {
                         const label = parts[i].replace('.', ''); // Lấy "A", "B"...
-                        const content = parts[i+1].trim();
+                        let content = parts[i+1].trim();
+                        
+                        // Kiểm tra xem có dấu [*] hoặc [CORRECT] không
+                        const hasCorrectMark = /^\[\*\]|\[CORRECT\]/i.test(content);
+                        if (hasCorrectMark) {
+                            correctAnswer = label; // Lưu lại đáp án đúng
+                            // Loại bỏ dấu [*] hoặc [CORRECT] khỏi nội dung
+                            content = content.replace(/^\[\*\]\s*|\[CORRECT\]\s*/i, '').trim();
+                        }
+                        
                         options.push({
                             label: label,
                             text: content
@@ -376,25 +484,34 @@
                     type = 'FILL_IN_BLANK'; 
                 }
 
-                // 5. Đóng gói dữ liệu (DTO)
+                // 5. EXTRACT EXPLANATION (Giải thích)
+                // Tìm phần "Explanation:" hoặc "Note:" ở cuối
+                let explanation = "";
+                const explanationRegex = /(?:Explanation|Note):\s*(.+?)(?=\n(?:Question|\d+\.|$))/is;
+                const explanationMatch = contentToParse.match(explanationRegex);
+                if (explanationMatch) {
+                    explanation = explanationMatch[1].trim();
+                }
+
+                // 6. Đóng gói dữ liệu (DTO)
                 // Chỉ thêm vào danh sách nếu lấy được nội dung câu hỏi
                 if (questionText.length > 0 || options.length > 0) {
                     questions.push({
                         number: questionNumber,
-                        text: questionText,       // Nội dung câu hỏi
-                        options: options,         // Danh sách đáp án
+                        text: questionText,
+                        options: options,
                         type: type,
-                        passage: currentPassage   // Gắn đoạn văn (nếu có)
+                        passage: currentPassage,
+                        correctAnswer: correctAnswer,
+                        explanation: explanation,
+                        skillType: detectedSkillType  // Dùng skill type được detect (không phải global)
                     });
                 }
             }
-
-            // *** QUAN TRỌNG: Lưu kết quả vào biến toàn cục để hàm uploadFile sử dụng ***
-            window.parsedQuestionsData = questions;
             
-            console.log("Đã phân tích xong:", questions); // Log ra console để debug nếu cần
             return questions;
         }
+        
     </script>
 
 </body>

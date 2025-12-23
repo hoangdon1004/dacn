@@ -65,8 +65,24 @@ public class QuestionServiceImpl implements QuestionService {
                     }
                 }
 
-                q.setCorrectOption("A"); // Mặc định
-                q.setSkillType(SkillType.READING);
+                q.setCorrectOption(
+                    (dto.getCorrectAnswer() != null && !dto.getCorrectAnswer().isEmpty()) 
+                    ? dto.getCorrectAnswer().toUpperCase() 
+                    : "A" // Mặc định nếu không chỉ định
+                );
+                q.setExplanation(dto.getExplanation() != null ? dto.getExplanation() : "");
+                
+                // Set skill type từ DTO nếu có, nếu không mặc định là READING
+                try {
+                    if (dto.getSkillType() != null && !dto.getSkillType().isEmpty()) {
+                        q.setSkillType(SkillType.valueOf(dto.getSkillType().toUpperCase()));
+                    } else {
+                        q.setSkillType(SkillType.READING);
+                    }
+                } catch (IllegalArgumentException e) {
+                    q.setSkillType(SkillType.READING); // Nếu skillType không hợp lệ, mặc định READING
+                }
+                
                 q.setCreatedBy(user);
                 q.setDeleted(false);
                 q.setCreatedAt(LocalDateTime.now());
@@ -170,8 +186,8 @@ public class QuestionServiceImpl implements QuestionService {
     public void deleteQuestion(Long id) {
         Question question = questionRepository.findById(id)
                 .orElseThrow(() -> new ValidationException("Câu hỏi không tồn tại"));
-        question.setDeleted(true);
-        questionRepository.save(question);
+        // Hard delete - xóa hoàn toàn khỏi database
+        questionRepository.delete(question);
     }
 
     @Override

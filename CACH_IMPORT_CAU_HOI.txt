@@ -1,0 +1,184 @@
+====================================================================
+HƯỚNG DẪN ĐỊNH DẠNG FILE IMPORT CÂU HỎI TOEIC
+====================================================================
+
+✅ ĐỊNH DẠNG CHUẨN ĐƯỢC CHẤP NHẬN:
+
+1. CÂU VOCABULARY (Từ vựng)
+2. CÂU GRAMMAR (Ngữ pháp)
+3. CÂU READING (Đọc hiểu - có đoạn văn)
+
+⭐ CÁCH CHỈ ĐỊNH ĐÁP ÁN ĐÚNG:
+   - Dùng dấu [*] hoặc [CORRECT] phía trước đáp án đúng
+   - Ví dụ: [*] B. hoặc [CORRECT] B. hoặc *B.
+
+⭐ CÁCH THÊM GIẢI THÍCH:
+   - Dùng "Explanation:" hoặc "Note:" để bắt đầu phần giải thích
+   - Viết trên dòng riêng sau 4 đáp án
+   - Ví dụ: Explanation: Từ "postpone" có nghĩa là hoãn lại, nên đáp án đúng là B
+
+====================================================================
+VÍ DỤ 1: CÂU VOCABULARY (ĐÁP ÁN C, CÓ GIẢI THÍCH)
+====================================================================
+
+Question 1
+The company is looking for candidates with excellent communication skills.
+A. The company is finding new employees.
+B. Excellent candidates are looking for communication skills.
+[*] C. The company needs people who can communicate well.
+D. Communication skills are not important.
+Explanation: "Looking for candidates with excellent communication skills" có nghĩa là công ty cần những người có kỹ năng giao tiếp tốt. Đáp án C diễn đạt lại ý này một cách chính xác nhất.
+
+---
+
+Question 2
+The manager decided to postpone the meeting until next week.
+A. move the meeting to an earlier date
+[*] B. delay the meeting to a later time
+C. cancel the meeting completely
+D. extend the meeting for longer
+Explanation: Từ "postpone" có nghĩa là hoãn lại hoặc trì hoãn. Nên đáp án đúng là B - "delay the meeting to a later time" (hoãn bài họp lại đến một thời gian sau).
+
+---
+
+====================================================================
+VÍ DỤ 2: CÂU GRAMMAR (ĐÁP ÁN A, CÓ GIẢI THÍCH)
+====================================================================
+
+Question 3
+If the weather _______ nice tomorrow, we will go to the beach.
+[*] A. is
+B. was
+C. will be
+D. has been
+Explanation: Đây là câu điều kiện loại 1 (Conditional Type 1): If + Simple Present, will + V. Phía sau "if" phải dùng thì hiện tại đơn (is), không phải "will be". Nên đáp án đúng là A.
+
+---
+
+Question 4
+She has been working in this company _______ five years.
+A. since
+B. during
+[*] C. for
+D. while
+Explanation: Khi chỉ khoảng thời gian (5 năm) trong thì Perfect Continuous, ta dùng "for". Trong khi "since" dùng cho thời điểm bắt đầu (since 2020). Nên đáp án đúng là C.
+
+---
+
+====================================================================
+VÍ DỤ 3: CÂU READING (CÓ ĐOẠN VĂN, ĐÁP ÁN B, CÓ GIẢI THÍCH)
+====================================================================
+
+Question 5
+Doan_van: The annual meeting was scheduled for March 15th at the conference center downtown. All department heads were required to attend, and they were expected to bring reports on their quarterly performance. The meeting would review the company's financial status and discuss new strategic initiatives for the upcoming year.
+
+What was the location of the annual meeting?
+A. The company headquarters
+[*] B. The conference center downtown
+C. The training facility
+D. The hotel downtown
+Explanation: Câu đầu tiên của đoạn văn nói rõ: "The annual meeting was scheduled for March 15th at the conference center downtown." Vì vậy đáp án đúng là B.
+
+---
+
+Question 6
+Doan_van: The annual meeting was scheduled for March 15th at the conference center downtown. All department heads were required to attend, and they were expected to bring reports on their quarterly performance. The meeting would review the company's financial status and discuss new strategic initiatives for the upcoming year.
+
+What were department heads expected to bring to the meeting?
+A. Presentation slides
+[*] B. Quarterly performance reports
+C. Financial statements
+D. Strategic documents
+Explanation: Đoạn văn nói "they were expected to bring reports on their quarterly performance" (họ được yêu cầu mang báo cáo về kết quả hoạt động quý). Nên đáp án đúng là B.
+
+---
+
+====================================================================
+CÁC QUY TẮC QUAN TRỌNG
+====================================================================
+
+✅ PHẢI TUÂN THỨ:
+1. Mỗi câu hỏi bắt đầu bằng "Question X" (X là số thứ tự)
+2. Tiếp theo là nội dung câu hỏi (có thể có "Doan_van: đoạn văn")
+3. 4 lựa chọn A, B, C, D
+4. Dùng "---" để phân tách câu hỏi
+5. Định dạng phải chuẩn: "A. ..." "B. ..." "C. ..." "D. ..."
+
+⭐ CHỈ ĐỊNH ĐÁP ÁN ĐÚNG:
+   - Dùng [*] hoặc [CORRECT] PHÍA TRƯỚC đáp án đúng
+   - Ví dụ: [*] B. Nội dung
+   - Ví dụ: [CORRECT] C. Nội dung
+   - Nếu không chỉ định, mặc định là A
+
+❌ KHÔNG ĐƯỢC:
+1. Thiếu câu hỏi hoặc đáp án
+2. Có nhiều hơn 4 lựa chọn
+3. Không dùng dấu "---" để phân tách
+4. Không chỉ định dấu [*] cho đáp án đúng
+5. Định dạng sai khác (VD: "A ..." thay vì "A. ...")
+
+====================================================================
+CÁCH SỬ DỤNG
+====================================================================
+
+1. Copy toàn bộ nội dung ở trên (hoặc một phần) vào Microsoft Word
+2. Lưu file với tên có ý nghĩa, ví dụ: "Cau_hoi_TOEIC_Part5.docx"
+3. Vào Admin → "Tải Lên File Word"
+4. Chọn file .docx vừa tạo
+5. Hệ thống sẽ tự động:
+   - Phân tích câu hỏi
+   - Tách đoạn văn (nếu có)
+   - Hiển thị preview
+6. Click "Lưu vào Ngân hàng" để thêm vào database
+
+====================================================================
+CÂU HỎI THỰC TẬP - BẠN CÓ THỂ COPY LẬP TỨC
+====================================================================
+
+Question 7
+The employee was promoted because of _______ hard work and dedication.
+A. his
+[*] B. their
+C. her
+D. its
+Explanation: "Employee" là danh từ số ít nhưng không xác định giới tính. Dùng "their" (singular they) là cách hiện đại và chính xác để thay thế. "Their" có thể dùng cho cả nam lẫn nữ.
+
+---
+
+Question 8
+Doan_van: In recent years, climate change has become a major concern for environmental scientists and policymakers worldwide. Rising global temperatures have led to increased frequency of extreme weather events such as hurricanes, floods, and droughts. Many countries have implemented new policies to reduce carbon emissions and promote renewable energy sources.
+
+According to the passage, what has led to increased frequency of extreme weather events?
+A. Extreme weather events
+[*] B. Rising global temperatures
+C. New environmental policies
+D. Carbon emissions
+Explanation: Đoạn văn nói rõ "Rising global temperatures have led to increased frequency of extreme weather events". Đáp án B chính xác với thông tin trong bài.
+
+---
+
+Question 9
+The manager asked the team to focus on improving customer _______.
+A. satisfy
+B. satisfied
+[*] C. satisfaction
+D. satisfactory
+Explanation: Sau động từ "improving" cần danh từ (noun). "Satisfaction" là danh từ có nghĩa là sự hài lòng/thoả mãn. Các tùy chọn khác là động từ hoặc tính từ, không phù hợp.
+
+---
+
+Question 10
+Doan_van: The research team discovered that regular exercise not only improves physical health but also enhances mental well-being. Studies show that people who exercise regularly have lower rates of depression and anxiety. Additionally, physical activity can boost cognitive function and improve memory.
+
+What are the benefits of regular exercise mentioned in the passage?
+A. Only physical health
+[*] B. Physical health and mental well-being
+C. Only mental well-being
+D. Stress relief only
+Explanation: Câu đầu tiên của đoạn văn nói "regular exercise not only improves physical health but also enhances mental well-being". Từ "not only...but also" cho thấy cả hai lợi ích đều được đề cập. Nên đáp án B là chính xác.
+
+---
+
+====================================================================
+END OF TEMPLATE
+====================================================================
