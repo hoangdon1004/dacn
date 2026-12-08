@@ -1,0 +1,255 @@
+================================================================================
+TOEIC MVP - SAMPLE QUESTIONS (15 Questions)
+Format: Question | Options | Skill Type | Explanation
+================================================================================
+
+Question 1
+READING COMPREHENSION
+Doan_van: The global market for renewable energy has expanded significantly 
+over the past decade. Solar and wind power have become increasingly 
+cost-competitive with fossil fuels. Major corporations are now investing 
+heavily in renewable energy projects to reduce their carbon footprint.
+
+Which of the following best describes the main idea of the passage?
+A. Renewable energy is more expensive than fossil fuels.
+B. Solar power is the only viable renewable energy source.
+[*] C. Renewable energy has become increasingly competitive and widely adopted.
+D. Governments should ban the use of fossil fuels immediately.
+Explanation: The passage states that renewable energy has "expanded significantly" 
+and "become increasingly cost-competitive." Option C correctly summarizes this 
+main idea, while the other options either contradict the passage or are too extreme.
+Skill Type: READING
+
+---
+
+Question 2
+VOCABULARY
+The word 'expand' in the passage is closest in meaning to ___.
+A. shrink
+[*] B. grow
+C. stabilize
+D. decline
+Explanation: 'Expand' means to increase in size or scope, which is synonymous 
+with 'grow.' The other options represent opposite or unrelated meanings.
+Skill Type: VOCABULARY
+
+---
+
+Question 3
+GRAMMAR
+According to the passage, corporations are investing in renewable energy 
+___ reduce their carbon footprint.
+[*] A. in order to
+B. regardless of
+C. in spite of
+D. as a result of
+Explanation: 'In order to' expresses purpose or intention, which is the correct 
+logical connector. The passage indicates that corporations are investing in 
+renewable energy with the goal of reducing their carbon footprint.
+Skill Type: GRAMMAR
+
+---
+
+Question 4
+GRAMMAR
+The manager ___ aware that the project deadline has been postponed 
+until next month.
+[*] A. isn't
+B. hasn't
+C. didn't
+D. won't be
+Explanation: The sentence requires a present tense negative form. 'Isn't' 
+(is not) is the correct form to show the manager's current state of awareness. 
+The other options use incorrect tense forms.
+Skill Type: GRAMMAR
+
+---
+
+Question 5
+GRAMMAR
+If the company ___ invested in technology earlier, it would have 
+maintained its market position.
+A. has
+B. have
+[*] C. had
+D. having
+Explanation: This is a third conditional sentence (expressing a past condition 
+contrary to fact). The correct form is 'had invested.' 'Had' is the past perfect 
+auxiliary needed in the conditional clause.
+Skill Type: GRAMMAR
+
+---
+
+Question 6
+VOCABULARY
+Ms. Johnson's presentation was so ___ that it received a standing 
+ovation from the audience.
+A. dull
+[*] B. compelling
+C. tedious
+D. monotonous
+Explanation: The context indicates that the audience gave a standing ovation, 
+which is a positive response. 'Compelling' (engaging and interesting) is the only 
+option that logically explains such a positive reaction. The other options 
+describe negative qualities.
+Skill Type: VOCABULARY
+
+---
+
+Question 7
+READING COMPREHENSION
+Doan_van: Working from home has become increasingly popular among professionals. 
+Employees benefit from increased flexibility, reduced commute time, and improved 
+work-life balance. Additionally, companies can save on office space and overhead 
+costs. However, some workers find it challenging to maintain focus without 
+direct supervision.
+
+What is NOT mentioned as a benefit of working from home?
+A. Reduced commute time
+B. Increased flexibility
+[*] C. Higher salary
+D. Improved work-life balance
+Explanation: The passage mentions flexibility, reduced commute time, improved 
+work-life balance, and cost savings. Higher salary is never mentioned as a 
+benefit, making it the correct answer.
+Skill Type: READING
+
+---
+
+Question 8
+VOCABULARY
+The term 'overhead costs' in the passage refers to ___.
+A. employee wages and salaries
+[*] B. indirect expenses necessary to operate a business
+C. costs related to shipping and delivery
+D. expenses for marketing and advertising
+Explanation: Overhead costs are the indirect expenses required to run a business, 
+such as rent, utilities, and office equipment. In the context of the passage, 
+companies save on these costs when employees work from home, as there's less 
+need for office space and facilities.
+Skill Type: VOCABULARY
+
+---
+
+Question 9
+READING COMPREHENSION
+According to the passage, which of the following is a challenge of 
+remote work?
+A. Increased office costs
+[*] B. Difficulty maintaining focus without supervision
+C. Longer commute times
+D. Reduced flexibility
+Explanation: The passage explicitly states: 'some workers find it challenging 
+to maintain focus without direct supervision.' This is identified as a challenge 
+of working from home.
+Skill Type: READING
+
+---
+
+Question 10
+GRAMMAR
+The survey showed that employees ___ more satisfied with their jobs 
+after the company ___ flexible work arrangements.
+[*] A. were / introduced
+B. are / introduced
+C. were / has introduced
+D. are / introduces
+Explanation: Both clauses refer to past events. 'Were' (past tense) is correct 
+for the main clause, and 'introduced' (simple past) is correct for the subordinate 
+clause showing the sequence of past events.
+Skill Type: GRAMMAR
+
+---
+
+Question 11
+GRAMMAR
+Digital transformation ___ significant changes in how businesses operate, 
+requiring companies to adapt or risk becoming obsolete.
+A. brings
+[*] B. has brought
+C. brought
+D. is bringing
+Explanation: The present perfect 'has brought' is appropriate here because 
+the action started in the past and continues to have relevance in the present. 
+The passage discusses ongoing changes that affect current business practices.
+Skill Type: GRAMMAR
+
+---
+
+Question 12
+VOCABULARY
+The CEO's decision to expand into new markets was ___, resulting in 
+record profits for the company.
+A. controversial
+B. risky
+[*] C. strategic
+D. unexpected
+Explanation: 'Strategic' means carefully planned and well-thought-out. The context 
+shows that the decision led to positive results (record profits), indicating it 
+was a well-planned move. This is the most appropriate answer.
+Skill Type: VOCABULARY
+
+---
+
+Question 13
+LISTENING COMPREHENSION
+AUDIO TRANSCRIPT: Hello everyone, I wanted to inform you that our annual 
+conference will be held next month. We will have keynote speakers from leading 
+companies in the tech industry. Registration is now open on our website. Please 
+make sure to submit your payment before the deadline to secure your spot.
+
+What is the speaker's main purpose?
+A. To announce the cancellation of the conference
+[*] B. To announce the conference and provide registration information
+C. To criticize the tech industry
+D. To ask for donations
+Explanation: The speaker announces an upcoming conference and provides practical 
+information about registration, payment deadlines, and how to register. Option B 
+accurately captures the main purpose.
+Skill Type: LISTENING
+
+---
+
+Question 14
+LISTENING COMPREHENSION
+Based on the audio, when should participants submit their payment?
+A. After the conference ends
+[*] B. Before the registration deadline
+C. At the venue on the conference day
+D. Whenever they prefer
+Explanation: The speaker explicitly states: 'Please make sure to submit your 
+payment before the deadline to secure your spot.' This indicates that payment 
+must be made before a specific deadline.
+Skill Type: LISTENING
+
+---
+
+Question 15
+LISTENING COMPREHENSION
+In the audio, the speaker mentions that keynote speakers will be from ___.
+A. academic institutions
+B. government agencies
+[*] C. leading companies in the tech industry
+D. non-profit organizations
+Explanation: The speaker clearly states: 'We will have keynote speakers from 
+leading companies in the tech industry.' This directly matches option C.
+Skill Type: LISTENING
+
+================================================================================
+SUMMARY STATISTICS
+================================================================================
+
+Total Questions: 15
+
+By Skill Type:
+- READING: 3 questions (Q1, Q7, Q9)
+- VOCABULARY: 4 questions (Q2, Q6, Q8, Q12)
+- GRAMMAR: 5 questions (Q3, Q4, Q5, Q10, Q11)
+- LISTENING: 3 questions (Q13, Q14, Q15)
+
+By Difficulty Level:
+- Easy: Questions 1-5
+- Medium: Questions 6-10
+- Hard: Questions 11-15
+
+================================================================================

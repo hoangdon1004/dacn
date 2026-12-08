@@ -21,7 +21,7 @@ public class AdaptiveAlgorithm {
      * Sinh bài luyện tập dựa trên kỹ năng yếu ≥70%
      * @param weakSkills Map<SkillType, errorRate> nếu errorRate >= 70% thì là yếu
      * @param count số câu cần sinh (20-30)
-     * @return danh sách câu hỏi
+     * @return danh sách câu hỏi 
      */
     public List<Question> generateAdaptiveExercise(Map<SkillType, Double> weakSkills, int count) {
         List<Question> selectedQuestions = new ArrayList<>();

@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOEIC MVP - Sample Questions</title>
+    <style>
+        body {
+            font-family: 'Calibri', 'Arial', sans-serif;
+            line-height: 1.6;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            color: #34495e;
+            margin-top: 30px;
+            padding: 10px;
+            background-color: #ecf0f1;
+            border-left: 4px solid #3498db;
+        }
+        
+        .question-container {
+            background-color: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            page-break-inside: avoid;
+        }
+        
+        .question-number {
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .question-type {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+        
+        .passage {
+            background-color: #fff3cd;
+            padding: 12px;
+            border-left: 4px solid #ffc107;
+            margin: 10px 0;
+            font-style: italic;
+            color: #666;
+        }
+        
+        .question-text {
+            font-size: 15px;
+            font-weight: 600;
+            margin: 15px 0 10px 0;
+            color: #2c3e50;
+        }
+        
+        .options {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+        
+        .option {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        
+        .option-correct {
+            font-weight: bold;
+            color: #27ae60;
+            background-color: #d4edda;
+            padding: 5px 8px;
+            border-radius: 3px;
+        }
+        
+        .option-label {
+            font-weight: bold;
+            width: 25px;
+            display: inline-block;
+        }
+        
+        .explanation {
+            background-color: #e8f4f8;
+            padding: 12px;
+            border-left: 4px solid #17a2b8;
+            margin-top: 12px;
+            font-size: 13px;
+            color: #495057;
+        }
+        
+        .explanation-title {
+            font-weight: bold;
+            color: #17a2b8;
+        }
+        
+        .skill-type {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 11px;
+            padding: 4px 8px;
+            background-color: #e2e3e5;
+            border-radius: 3px;
+            color: #495057;
+        }
+        
+        .separator {
+            border: none;
+            border-top: 2px dashed #bdc3c7;
+            margin: 40px 0;
+        }
+        
+        .summary {
+            background-color: #e8f4f8;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 40px;
+        }
+        
+        .summary h3 {
+            color: #2c3e50;
+            margin-top: 0;
+        }
+        
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        
+        .summary-table th {
+            background-color: #3498db;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        
+        .summary-table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #bdc3c7;
+        }
+        
+        .summary-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        @media print {
+            body {
+                background-color: white;
+            }
+            .question-container {
+                page-break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎓 TOEIC MVP - Sample Questions</h1>
+<p style="text-align: center; color: #7f8c8d; font-size: 14px;">
+    Total: 15 Questions | Reading: 3 | Vocabulary: 4 | Grammar: 5 | Listening: 3
+</p>
+
+<!-- Question 1 -->
+<div class="question-container">
+    <div class="question-number">Question 1</div>
+    <span class="question-type">READING COMPREHENSION</span>
+    
+    <div class="passage">
+        <strong>Passage:</strong> The global market for renewable energy has expanded significantly 
+        over the past decade. Solar and wind power have become increasingly 
+        cost-competitive with fossil fuels. Major corporations are now investing 
+        heavily in renewable energy projects to reduce their carbon footprint.
+    </div>
+    
+    <div class="question-text">Which of the following best describes the main idea of the passage?</div>
+    
+    <div class="options">
+        <div class="option">
+            <span class="option-label">A.</span>
+            Renewable energy is more expensive than fossil fuels.
+        </div>
+        <div class="option">
+            <span class="option-label">B.</span>
+            Solar power is the only viable renewable energy source.
+        </div>
+        <div class="option option-correct">
+            <span class="option-label">[*] C.</span>
+            Renewable energy has become increasingly competitive and widely adopted.
+        </div>
+        <div class="option">
+            <span class="option-label">D.</span>
+            Governments should ban the use of fossil fuels immediately.
+        </div>
+    </div>
+    
+    <div class="explanation">
+        <span class="explanation-title">Explanation:</span> The passage states that renewable energy 
+        has "expanded significantly" and "become increasingly cost-competitive." Option C correctly 
+        summarizes this main idea, while the other options either contradict the passage or are too extreme.
+    </div>
+    
+    <div class="skill-type">Skill Type: READING</div>
+</div>
+
+<div class="separator"></div>
+
+<!-- Question 2 -->
+<div class="question-container">
+    <div class="question-number">Question 2</div>
+    <span class="question-type">VOCABULARY</span>
+    
+    <div class="question-text">The word 'expand' in the passage is closest in meaning to ___.</div>
+    
+    <div class="options">
+        <div class="option">
+            <span class="option-label">A.</span>
+            shrink
+        </div>
+        <div class="option option-correct">
+            <span class="option-label">[*] B.</span>
+            grow
+        </div>
+        <div class="option">
+            <span class="option-label">C.</span>
+            stabilize
+        </div>
+        <div class="option">
+            <span class="option-label">D.</span>
+            decline
+        </div>
+    </div>
+    
+    <div class="explanation">
+        <span class="explanation-title">Explanation:</span> 'Expand' means to increase in size or scope, 
+        which is synonymous with 'grow.' The other options represent opposite or unrelated meanings.
+    </div>
+    
+    <div class="skill-type">Skill Type: VOCABULARY</div>
+</div>
+
+<div class="separator"></div>
+
+<!-- Question 3 -->
+<div class="question-container">
+    <div class="question-number">Question 3</div>
+    <span class="question-type">GRAMMAR</span>
+    
+    <div class="question-text">According to the passage, corporations are investing in renewable energy 
+    ___ reduce their carbon footprint.</div>
+    
+    <div class="options">
+        <div class="option option-correct">
+            <span class="option-label">[*] A.</span>
+            in order to
+        </div>
+        <div class="option">
+            <span class="option-label">B.</span>
+            regardless of
+        </div>
+        <div class="option">
+            <span class="option-label">C.</span>
+            in spite of
+        </div>
+        <div class="option">
+            <span class="option-label">D.</span>
+            as a result of
+        </div>
+    </div>
+    
+    <div class="explanation">
+        <span class="explanation-title">Explanation:</span> 'In order to' expresses purpose or intention, 
+        which is the correct logical connector. The passage indicates that corporations are investing 
+        in renewable energy with the goal of reducing their carbon footprint.
+    </div>
+    
+    <div class="skill-type">Skill Type: GRAMMAR</div>
+</div>
+
+<div class="separator"></div>
+
+<!-- Question 4 -->
+<div class="question-container">
+    <div class="question-number">Question 4</div>
+    <span class="question-type">GRAMMAR</span>
+    
+    <div class="question-text">The manager ___ aware that the project deadline has been postponed 
+    until next month.</div>
+    
+    <div class="options">
+        <div class="option option-correct">
+            <span class="option-label">[*] A.</span>
+            isn't
+        </div>
+        <div class="option">
+            <span class="option-label">B.</span>
+            hasn't
+        </div>
+        <div class="option">
+            <span class="option-label">C.</span>
+            didn't
+        </div>
+        <div class="option">
+            <span class="option-label">D.</span>
+            won't be
+        </div>
+    </div>
+    
+    <div class="explanation">
+        <span class="explanation-title">Explanation:</span> The sentence requires a present tense negative 
+        form. 'Isn't' (is not) is the correct form to show the manager's current state of awareness. 
+        The other options use incorrect tense forms.
+    </div>
+    
+    <div class="skill-type">Skill Type: GRAMMAR</div>
+</div>
+
+<div class="separator"></div>
+
+<!-- Question 5 -->
+<div class="question-container">
+    <div class="question-number">Question 5</div>
+    <span class="question-type">GRAMMAR</span>
+    
+    <div class="question-text">If the company ___ invested in technology earlier, it would have 
+    maintained its market position.</div>
+    
+    <div class="options">
+        <div class="option">
+            <span class="option-label">A.</span>
+            has
+        </div>
+        <div class="option">
+            <span class="option-label">B.</span>
+            have
+        </div>
+        <div class="option option-correct">
+            <span class="option-label">[*] C.</span>
+            had
+        </div>
+        <div class="option">
+            <span class="option-label">D.</span>
+            having
+        </div>
+    </div>
+    
+    <div class="explanation">
+        <span class="explanation-title">Explanation:</span> This is a third conditional sentence 
+        (expressing a past condition contrary to fact). The correct form is 'had invested.' 'Had' is 
+        the past perfect auxiliary needed in the conditional clause.
+    </div>
+    
+    <div class="skill-type">Skill Type: GRAMMAR</div>
+</div>
+
+<div class="separator"></div>
+
+<!-- Question 6 -->
+<div class="question-container">
+    <div class="question-number">Question 6</div>
+    <span class="question-type">VOCABULARY</span>
+    
+    <div class="question-text">Ms. Johnson's presentation was so ___ that it received a standing 
+    ovation from the audience.</div>
+    
+    <div class="options">
+        <div class="option">
+            <span class="option-label">A.</span>
+            dull
+        </div>
+        <div class="option option-correct">
+            <span class="option-label">[*] B.</span>
+            compelling
+        </div>
+        <div class="option">
+            <span class="option-label">C.</span>
+            tedious
+        </div>
+        <div class="option">
+            <span class="option-label">D.</span>
+            monotonous
+        </div>
+    </div>
+    
+    <div class="explanation">
+        <span class="explanation-title">Explanation:</span> The context indicates that the audience gave 
+        a standing ovation, which is a positive response. 'Compelling' (engaging and interesting) is 
+        the only option that logically explains such a positive reaction. The other options describe negative qualities.
+    </div>
+    
+    <div class="skill-type">Skill Type: VOCABULARY</div>
+</div>
+
+<div class="separator"></div>
+
+<!-- Question 7 -->
+<div class="question-container">
+    <div class="question-number">Question 7</div>
+    <span class="question-type">READING COMPREHENSION</span>
+    
+    <div class="passage">
+        <strong>Passage:</strong> Working from home has become increasingly popular among professionals. 
+        Employees benefit from increased flexibility, reduced commute time, and improved 
+        work-life balance. Additionally, companies can save on office space and overhead 
+        costs. However, some workers find it challenging to maintain focus without 
+        direct supervision.
+    </div>
+    
+    <div class="question-text">What is NOT mentioned as a benefit of working from home?</div>
+    
+    <div class="options">
+        <div class="option">
+            <span class="option-label">A.</span>
+            Reduced commute time
+        </div>
+        <div class="option">
+            <span class="option-label">B.</span>
+            Increased flexibility
+        </div>
+        <div class="option option-correct">
+            <span class="option-label">[*] C.</span>
+            Higher salary
+        </div>
+        <div class="option">
+            <span class="option-label">D.</span>
+            Improved work-life balance
+        </div>
+    </div>
+    
+    <div class="explanation">
+        <span class="explanation-title">Explanation:</span> The passage mentions flexibility, reduced 
+        commute time, improved work-life balance, and cost savings. Higher salary is never mentioned 
+        as a benefit, making it the correct answer.
+    </div>
+    
+    <div class="skill-type">Skill Type: READING</div>
+</div>
+
+<div class="separator"></div>
+
+<!-- Question 8 -->
+<div class="question-container">
+    <div class="question-number">Question 8</div>
+    <span class="question-type">VOCABULARY</span>
+    
+    <div class="question-text">The term 'overhead costs' in the passage refers to ___.</div>
+    
+    <div class="options">
+        <div class="option">
+            <span class="option-label">A.</span>
+            employee wages and salaries
+        </div>
+        <div class="option option-correct">
+            <span class="option-label">[*] B.</span>
+            indirect expenses necessary to operate a business
+        </div>
+        <div class="option">
+            <span class="option-label">C.</span>
+            costs related to shipping and delivery
+        </div>
+        <div class="option">
+            <span class="option-label">D.</span>
+            expenses for marketing and advertising
+        </div>
+    </div>
+    
+    <div class="explanation">
+        <span class="explanation-title">Explanation:</span> Overhead costs are the indirect expenses 
+        required to run a business, such as rent, utilities, and office equipment. In the context of 
+        the passage, companies save on these costs when employees work from home, as there's less 
+        need for office space and facilities.
+    </div>
+    
+    <div class="skill-type">Skill Type: VOCABULARY</div>
+</div>
+
+<div class="separator"></div>
+
+<!-- Question 9 -->
+<div class="question-container">
+    <div class="question-number">Question 9</div>
+    <span class="question-type">READING COMPREHENSION</span>
+    
+    <div class="question-text">According to the passage, which of the following is a challenge of 
+    remote work?</div>
+    
+    <div class="options">
+        <div class="option">
+            <span class="option-label">A.</span>
+            Increased office costs
+        </div>
+        <div class="option option-correct">
+            <span class="option-label">[*] B.</span>
+            Difficulty maintaining focus without supervision
+        </div>
+        <div class="option">
+            <span class="option-label">C.</span>
+            Longer commute times
+        </div>
+        <div class="option">
+            <span class="option-label">D.</span>
+            Reduced flexibility
+        </div>
+    </div>
+    
+    <div class="explanation">
+        <span class="explanation-title">Explanation:</span> The passage explicitly states: 'some workers 
+        find it challenging to maintain focus without direct supervision.' This is identified as a 
+        challenge of working from home.
+    </div>
+    
+    <div class="skill-type">Skill Type: READING</div>
+</div>
+
+<div class="separator"></div>
+
+<!-- Question 10 -->
+<div class="question-container">
+    <div class="question-number">Question 10</div>
+    <span class="question-type">GRAMMAR</span>
+    
+    <div class="question-text">The survey showed that employees ___ more satisfied with their jobs 
+    after the company ___ flexible work arrangements.</div>
+    
+    <div class="options">
+        <div class="option option-correct">
+            <span class="option-label">[*] A.</span>
+            were / introduced
+        </div>
+        <div class="option">
+            <span class="option-label">B.</span>
+            are / introduced
+        </div>
+        <div class="option">
+            <span class="option-label">C.</span>
+            were / has introduced
+        </div>
+        <div class="option">
+            <span class="option-label">D.</span>
+            are / introduces
+        </div>
+    </div>
+    
+    <div class="explanation">
+        <span class="explanation-title">Explanation:</span> Both clauses refer to past events. 'Were' 
+        (past tense) is correct for the main clause, and 'introduced' (simple past) is correct for 
+        the subordinate clause showing the sequence of past events.
+    </div>
+    
+    <div class="skill-type">Skill Type: GRAMMAR</div>
+</div>
+
+<div class="separator"></div>
+
+<!-- Question 11 -->
+<div class="question-container">
+    <div class="question-number">Question 11</div>
+    <span class="question-type">GRAMMAR</span>
+    
+    <div class="question-text">Digital transformation ___ significant changes in how businesses operate, 
+    requiring companies to adapt or risk becoming obsolete.</div>
+    
+    <div class="options">
+        <div class="option">
+            <span class="option-label">A.</span>
+            brings
+        </div>
+        <div class="option option-correct">
+            <span class="option-label">[*] B.</span>
+            has brought
+        </div>
+        <div class="option">
+            <span class="option-label">C.</span>
+            brought
+        </div>
+        <div class="option">
+            <span class="option-label">D.</span>
+            is bringing
+        </div>
+    </div>
+    
+    <div class="explanation">
+        <span class="explanation-title">Explanation:</span> The present perfect 'has brought' is appropriate 
+        here because the action started in the past and continues to have relevance in the present. 
+        The passage discusses ongoing changes that affect current business practices.
+    </div>
+    
+    <div class="skill-type">Skill Type: GRAMMAR</div>
+</div>
+
+<div class="separator"></div>
+
+<!-- Question 12 -->
+<div class="question-container">
+    <div class="question-number">Question 12</div>
+    <span class="question-type">VOCABULARY</span>
+    
+    <div class="question-text">The CEO's decision to expand into new markets was ___, resulting in 
+    record profits for the company.</div>
+    
+    <div class="options">
+        <div class="option">
+            <span class="option-label">A.</span>
+            controversial
+        </div>
+        <div class="option">
+            <span class="option-label">B.</span>
+            risky
+        </div>
+        <div class="option option-correct">
+            <span class="option-label">[*] C.</span>
+            strategic
+        </div>
+        <div class="option">
+            <span class="option-label">D.</span>
+            unexpected
+        </div>
+    </div>
+    
+    <div class="explanation">
+        <span class="explanation-title">Explanation:</span> 'Strategic' means carefully planned and 
+        well-thought-out. The context shows that the decision led to positive results (record profits), 
+        indicating it was a well-planned move. This is the most appropriate answer.
+    </div>
+    
+    <div class="skill-type">Skill Type: VOCABULARY</div>
+</div>
+
+<div class="separator"></div>
+
+<!-- Question 13 -->
+<div class="question-container">
+    <div class="question-number">Question 13</div>
+    <span class="question-type">LISTENING COMPREHENSION</span>
+    
+    <div class="passage">
+        <strong>Audio Transcript:</strong> Hello everyone, I wanted to inform you that our annual 
+        conference will be held next month. We will have keynote speakers from leading 
+        companies in the tech industry. Registration is now open on our website. Please 
+        make sure to submit your payment before the deadline to secure your spot.
+    </div>
+    
+    <div class="question-text">What is the speaker's main purpose?</div>
+    
+    <div class="options">
+        <div class="option">
+            <span class="option-label">A.</span>
+            To announce the cancellation of the conference
+        </div>
+        <div class="option option-correct">
+            <span class="option-label">[*] B.</span>
+            To announce the conference and provide registration information
+        </div>
+        <div class="option">
+            <span class="option-label">C.</span>
+            To criticize the tech industry
+        </div>
+        <div class="option">
+            <span class="option-label">D.</span>
+            To ask for donations
+        </div>
+    </div>
+    
+    <div class="explanation">
+        <span class="explanation-title">Explanation:</span> The speaker announces an upcoming conference 
+        and provides practical information about registration, payment deadlines, and how to register. 
+        Option B accurately captures the main purpose.
+    </div>
+    
+    <div class="skill-type">Skill Type: LISTENING</div>
+</div>
+
+<div class="separator"></div>
+
+<!-- Question 14 -->
+<div class="question-container">
+    <div class="question-number">Question 14</div>
+    <span class="question-type">LISTENING COMPREHENSION</span>
+    
+    <div class="question-text">Based on the audio, when should participants submit their payment?</div>
+    
+    <div class="options">
+        <div class="option">
+            <span class="option-label">A.</span>
+            After the conference ends
+        </div>
+        <div class="option option-correct">
+            <span class="option-label">[*] B.</span>
+            Before the registration deadline
+        </div>
+        <div class="option">
+            <span class="option-label">C.</span>
+            At the venue on the conference day
+        </div>
+        <div class="option">
+            <span class="option-label">D.</span>
+            Whenever they prefer
+        </div>
+    </div>
+    
+    <div class="explanation">
+        <span class="explanation-title">Explanation:</span> The speaker explicitly states: 'Please make 
+        sure to submit your payment before the deadline to secure your spot.' This indicates that 
+        payment must be made before a specific deadline.
+    </div>
+    
+    <div class="skill-type">Skill Type: LISTENING</div>
+</div>
+
+<div class="separator"></div>
+
+<!-- Question 15 -->
+<div class="question-container">
+    <div class="question-number">Question 15</div>
+    <span class="question-type">LISTENING COMPREHENSION</span>
+    
+    <div class="question-text">In the audio, the speaker mentions that keynote speakers will be from ___.</div>
+    
+    <div class="options">
+        <div class="option">
+            <span class="option-label">A.</span>
+            academic institutions
+        </div>
+        <div class="option">
+            <span class="option-label">B.</span>
+            government agencies
+        </div>
+        <div class="option option-correct">
+            <span class="option-label">[*] C.</span>
+            leading companies in the tech industry
+        </div>
+        <div class="option">
+            <span class="option-label">D.</span>
+            non-profit organizations
+        </div>
+    </div>
+    
+    <div class="explanation">
+        <span class="explanation-title">Explanation:</span> The speaker clearly states: 'We will have 
+        keynote speakers from leading companies in the tech industry.' This directly matches option C.
+    </div>
+    
+    <div class="skill-type">Skill Type: LISTENING</div>
+</div>
+
+<div class="separator"></div>
+
+<!-- Summary Section -->
+<div class="summary">
+    <h3>📊 Summary Statistics</h3>
+    
+    <table class="summary-table">
+        <tr>
+            <th>Skill Type</th>
+            <th>Number of Questions</th>
+            <th>Question Numbers</th>
+            <th>Percentage</th>
+        </tr>
+        <tr>
+            <td>READING</td>
+            <td>3</td>
+            <td>Q1, Q7, Q9</td>
+            <td>20%</td>
+        </tr>
+        <tr>
+            <td>VOCABULARY</td>
+            <td>4</td>
+            <td>Q2, Q6, Q8, Q12</td>
+            <td>27%</td>
+        </tr>
+        <tr>
+            <td>GRAMMAR</td>
+            <td>5</td>
+            <td>Q3, Q4, Q5, Q10, Q11</td>
+            <td>33%</td>
+        </tr>
+        <tr>
+            <td>LISTENING</td>
+            <td>3</td>
+            <td>Q13, Q14, Q15</td>
+            <td>20%</td>
+        </tr>
+        <tr style="font-weight: bold; background-color: #3498db; color: white;">
+            <td>TOTAL</td>
+            <td>15</td>
+            <td>All Questions</td>
+            <td>100%</td>
+        </tr>
+    </table>
+    
+    <h4 style="margin-top: 20px;">Difficulty Distribution:</h4>
+    <ul>
+        <li><strong>Easy Level:</strong> Questions 1-5 (Foundation knowledge)</li>
+        <li><strong>Medium Level:</strong> Questions 6-10 (Intermediate skills)</li>
+        <li><strong>Hard Level:</strong> Questions 11-15 (Advanced comprehension)</li>
+    </ul>
+    
+    <p style="margin-top: 20px; color: #666;">
+        <strong>Document Information:</strong><br>
+        Created: December 27, 2025<br>
+        Format: HTML (Can be viewed in browser, printed, or saved as PDF/Word)<br>
+        Purpose: Sample questions for TOEIC MVP database
+    </p>
+</div>
+
+<p style="text-align: center; margin-top: 40px; color: #95a5a6; font-size: 12px;">
+    © 2025 TOEIC MVP Project - For educational purposes only
+</p>
+
+</body>
+</html>

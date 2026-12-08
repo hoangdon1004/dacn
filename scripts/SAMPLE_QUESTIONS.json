@@ -1,0 +1,395 @@
+[
+  {
+    "number": 1,
+    "text": "Which of the following best describes the main idea of the passage?",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "The global market for renewable energy has expanded significantly over the past decade. Solar and wind power have become increasingly cost-competitive with fossil fuels. Major corporations are now investing heavily in renewable energy projects to reduce their carbon footprint.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Renewable energy is more expensive than fossil fuels"
+      },
+      {
+        "label": "B",
+        "text": "Renewable energy has become increasingly competitive and widely adopted"
+      },
+      {
+        "label": "C",
+        "text": "Solar power is the only viable renewable energy source"
+      },
+      {
+        "label": "D",
+        "text": "Governments should ban the use of fossil fuels immediately"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The passage states that renewable energy has 'expanded significantly' and 'become increasingly cost-competitive.' Option B correctly summarizes this main idea, while the other options either contradict the passage or are too extreme.",
+    "skillType": "READING"
+  },
+  {
+    "number": 2,
+    "text": "The word 'expand' in the passage is closest in meaning to ___.",
+    "type": "MULTIPLE_CHOICE",
+    "options": [
+      {
+        "label": "A",
+        "text": "shrink"
+      },
+      {
+        "label": "B",
+        "text": "grow"
+      },
+      {
+        "label": "C",
+        "text": "stabilize"
+      },
+      {
+        "label": "D",
+        "text": "decline"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "'Expand' means to increase in size or scope, which is synonymous with 'grow.' The other options represent opposite or unrelated meanings.",
+    "skillType": "VOCABULARY"
+  },
+  {
+    "number": 3,
+    "text": "According to the passage, corporations are investing in renewable energy ___ reduce their carbon footprint.",
+    "type": "MULTIPLE_CHOICE",
+    "options": [
+      {
+        "label": "A",
+        "text": "in order to"
+      },
+      {
+        "label": "B",
+        "text": "regardless of"
+      },
+      {
+        "label": "C",
+        "text": "in spite of"
+      },
+      {
+        "label": "D",
+        "text": "as a result of"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "'In order to' expresses purpose or intention, which is the correct logical connector. The passage indicates that corporations are investing in renewable energy with the goal of reducing their carbon footprint.",
+    "skillType": "GRAMMAR"
+  },
+  {
+    "number": 4,
+    "text": "The manager ___ aware that the project deadline has been postponed until next month.",
+    "type": "MULTIPLE_CHOICE",
+    "options": [
+      {
+        "label": "A",
+        "text": "isn't"
+      },
+      {
+        "label": "B",
+        "text": "hasn't"
+      },
+      {
+        "label": "C",
+        "text": "didn't"
+      },
+      {
+        "label": "D",
+        "text": "won't be"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "The sentence requires a present tense negative form. 'Isn't' (is not) is the correct form to show the manager's current state of awareness. The other options use incorrect tense forms.",
+    "skillType": "GRAMMAR"
+  },
+  {
+    "number": 5,
+    "text": "If the company ___ invested in technology earlier, it would have maintained its market position.",
+    "type": "MULTIPLE_CHOICE",
+    "options": [
+      {
+        "label": "A",
+        "text": "has"
+      },
+      {
+        "label": "B",
+        "text": "have"
+      },
+      {
+        "label": "C",
+        "text": "had"
+      },
+      {
+        "label": "D",
+        "text": "having"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "This is a third conditional sentence (expressing a past condition contrary to fact). The correct form is 'had invested.' 'Had' is the past perfect auxiliary needed in the conditional clause.",
+    "skillType": "GRAMMAR"
+  },
+  {
+    "number": 6,
+    "text": "Ms. Johnson's presentation was so ___ that it received a standing ovation from the audience.",
+    "type": "MULTIPLE_CHOICE",
+    "options": [
+      {
+        "label": "A",
+        "text": "dull"
+      },
+      {
+        "label": "B",
+        "text": "compelling"
+      },
+      {
+        "label": "C",
+        "text": "tedious"
+      },
+      {
+        "label": "D",
+        "text": "monotonous"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The context indicates that the audience gave a standing ovation, which is a positive response. 'Compelling' (engaging and interesting) is the only option that logically explains such a positive reaction. The other options describe negative qualities.",
+    "skillType": "VOCABULARY"
+  },
+  {
+    "number": 7,
+    "text": "What is NOT mentioned as a benefit of working from home?",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "Working from home has become increasingly popular among professionals. Employees benefit from increased flexibility, reduced commute time, and improved work-life balance. Additionally, companies can save on office space and overhead costs. However, some workers find it challenging to maintain focus without direct supervision.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Reduced commute time"
+      },
+      {
+        "label": "B",
+        "text": "Increased flexibility"
+      },
+      {
+        "label": "C",
+        "text": "Higher salary"
+      },
+      {
+        "label": "D",
+        "text": "Improved work-life balance"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The passage mentions flexibility, reduced commute time, improved work-life balance, and cost savings. Higher salary is never mentioned as a benefit, making it the correct answer.",
+    "skillType": "READING"
+  },
+  {
+    "number": 8,
+    "text": "The term 'overhead costs' in the passage refers to ___.",
+    "type": "MULTIPLE_CHOICE",
+    "options": [
+      {
+        "label": "A",
+        "text": "employee wages and salaries"
+      },
+      {
+        "label": "B",
+        "text": "indirect expenses necessary to operate a business"
+      },
+      {
+        "label": "C",
+        "text": "costs related to shipping and delivery"
+      },
+      {
+        "label": "D",
+        "text": "expenses for marketing and advertising"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "Overhead costs are the indirect expenses required to run a business, such as rent, utilities, and office equipment. In the context of the passage, companies save on these costs when employees work from home, as there's less need for office space and facilities.",
+    "skillType": "VOCABULARY"
+  },
+  {
+    "number": 9,
+    "text": "According to the passage, which of the following is a challenge of remote work?",
+    "type": "MULTIPLE_CHOICE",
+    "options": [
+      {
+        "label": "A",
+        "text": "Increased office costs"
+      },
+      {
+        "label": "B",
+        "text": "Difficulty maintaining focus without supervision"
+      },
+      {
+        "label": "C",
+        "text": "Longer commute times"
+      },
+      {
+        "label": "D",
+        "text": "Reduced flexibility"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The passage explicitly states: 'some workers find it challenging to maintain focus without direct supervision.' This is identified as a challenge of working from home.",
+    "skillType": "READING"
+  },
+  {
+    "number": 10,
+    "text": "The survey showed that employees ___ more satisfied with their jobs after the company ___ flexible work arrangements.",
+    "type": "MULTIPLE_CHOICE",
+    "options": [
+      {
+        "label": "A",
+        "text": "were / introduced"
+      },
+      {
+        "label": "B",
+        "text": "are / introduced"
+      },
+      {
+        "label": "C",
+        "text": "were / has introduced"
+      },
+      {
+        "label": "D",
+        "text": "are / introduces"
+      }
+    ],
+    "correctAnswer": "A",
+    "explanation": "Both clauses refer to past events. 'Were' (past tense) is correct for the main clause, and 'introduced' (simple past) is correct for the subordinate clause showing the sequence of past events.",
+    "skillType": "GRAMMAR"
+  },
+  {
+    "number": 11,
+    "text": "Digital transformation ___ significant changes in how businesses operate, requiring companies to adapt or risk becoming obsolete.",
+    "type": "MULTIPLE_CHOICE",
+    "options": [
+      {
+        "label": "A",
+        "text": "brings"
+      },
+      {
+        "label": "B",
+        "text": "has brought"
+      },
+      {
+        "label": "C",
+        "text": "brought"
+      },
+      {
+        "label": "D",
+        "text": "is bringing"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The present perfect 'has brought' is appropriate here because the action started in the past and continues to have relevance in the present. The passage discusses ongoing changes that affect current business practices.",
+    "skillType": "GRAMMAR"
+  },
+  {
+    "number": 12,
+    "text": "The CEO's decision to expand into new markets was ___, resulting in record profits for the company.",
+    "type": "MULTIPLE_CHOICE",
+    "options": [
+      {
+        "label": "A",
+        "text": "controversial"
+      },
+      {
+        "label": "B",
+        "text": "risky"
+      },
+      {
+        "label": "C",
+        "text": "strategic"
+      },
+      {
+        "label": "D",
+        "text": "unexpected"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "'Strategic' means carefully planned and well-thought-out. The context shows that the decision led to positive results (record profits), indicating it was a well-planned move. This is the most appropriate answer.",
+    "skillType": "VOCABULARY"
+  },
+  {
+    "number": 13,
+    "text": "Listening Exercise: What is the speaker's main purpose? (Sample audio transcript)",
+    "type": "MULTIPLE_CHOICE",
+    "passage": "AUDIO TRANSCRIPT: 'Hello everyone, I wanted to inform you that our annual conference will be held next month. We will have keynote speakers from leading companies in the tech industry. Registration is now open on our website. Please make sure to submit your payment before the deadline to secure your spot.'",
+    "options": [
+      {
+        "label": "A",
+        "text": "To announce the cancellation of the conference"
+      },
+      {
+        "label": "B",
+        "text": "To announce the conference and provide registration information"
+      },
+      {
+        "label": "C",
+        "text": "To criticize the tech industry"
+      },
+      {
+        "label": "D",
+        "text": "To ask for donations"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The speaker announces an upcoming conference and provides practical information about registration, payment deadlines, and how to register. Option B accurately captures the main purpose.",
+    "skillType": "LISTENING"
+  },
+  {
+    "number": 14,
+    "text": "Based on the audio, when should participants submit their payment?",
+    "type": "MULTIPLE_CHOICE",
+    "options": [
+      {
+        "label": "A",
+        "text": "After the conference ends"
+      },
+      {
+        "label": "B",
+        "text": "Before the registration deadline"
+      },
+      {
+        "label": "C",
+        "text": "At the venue on the conference day"
+      },
+      {
+        "label": "D",
+        "text": "Whenever they prefer"
+      }
+    ],
+    "correctAnswer": "B",
+    "explanation": "The speaker explicitly states: 'Please make sure to submit your payment before the deadline to secure your spot.' This indicates that payment must be made before a specific deadline.",
+    "skillType": "LISTENING"
+  },
+  {
+    "number": 15,
+    "text": "In the audio, the speaker mentions that keynote speakers will be from ___.",
+    "type": "MULTIPLE_CHOICE",
+    "options": [
+      {
+        "label": "A",
+        "text": "academic institutions"
+      },
+      {
+        "label": "B",
+        "text": "government agencies"
+      },
+      {
+        "label": "C",
+        "text": "leading companies in the tech industry"
+      },
+      {
+        "label": "D",
+        "text": "non-profit organizations"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "The speaker clearly states: 'We will have keynote speakers from leading companies in the tech industry.' This directly matches option C.",
+    "skillType": "LISTENING"
+  }
+]

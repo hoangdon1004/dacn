@@ -1,0 +1,353 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                                                                            ║
+║            ✨ TOEIC MVP - SAMPLE QUESTIONS PACKAGE - COMPLETE ✨           ║
+║                                                                            ║
+║                    🎓 15 Sample Questions - Ready to Use                    ║
+║                                                                            ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📦 PACKAGE SUMMARY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ Created Files: 13 total
+   ├─ Question Files: 6 (TXT, HTML, JSON, CSV, SQL, HTML Table)
+   └─ Guide Files: 7 (Markdown, Text)
+
+✅ Questions: 15 Total
+   ├─ Reading: 3 questions
+   ├─ Vocabulary: 4 questions
+   ├─ Grammar: 5 questions
+   └─ Listening: 3 questions
+
+✅ Format: Multiple Choice (A, B, C, D)
+✅ Difficulty: Balanced (Easy, Medium, Hard)
+✅ Status: Ready for import ✓
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📚 START HERE - Choose Your Path
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 QUICK START (5 minutes)
+   → Read: FILE_SUMMARY.txt
+
+📖 STEP BY STEP (15 minutes)
+   → Read: QUICK_START_SAMPLE_QUESTIONS.md
+
+📚 DETAILED GUIDE (30 minutes)
+   → Read: HOW_TO_USE_SAMPLE_QUESTIONS.md
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 FASTEST WAY TO USE (2 minutes)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OPTION A: View & Print
+──────────────────────
+1. Open: sample_questions_beautiful.html
+2. Press: Ctrl+P
+3. Save as PDF or Print
+✓ Done in 1 minute
+
+OPTION B: Import to Database (Recommended)
+──────────────────────────────────────────
+1. Open: insert_sample_questions.sql
+2. Find: WHERE email = 'admin@example.com'
+3. Replace: with YOUR_EMAIL@example.com
+4. Run: mysql> source insert_sample_questions.sql;
+✓ Done in 2 minutes
+
+OPTION C: Edit First
+────────────────────
+1. Open: sample_questions_formatted.txt
+2. Edit: Modify questions if needed
+3. Save: Save file
+4. Import: Use SQL script or API
+✓ Done in 5-10 minutes
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📁 FILE REFERENCE GUIDE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+QUESTION FILES (6 formats):
+─────────────────────────
+📄 sample_questions_beautiful.html
+   └─ Format: HTML + CSS
+   └─ Best for: Viewing, printing, presentation
+   └─ How to use: Double-click with browser
+
+📝 sample_questions_formatted.txt
+   └─ Format: Plain text
+   └─ Best for: Reading, editing
+   └─ How to use: Notepad, VS Code, Word
+
+📄 sample_questions.html
+   └─ Format: HTML table
+   └─ Best for: Simple viewing
+   └─ How to use: Double-click with browser
+
+🔌 sample_questions.json
+   └─ Format: JSON
+   └─ Best for: API import
+   └─ How to use: POST to /api/questions/batch-create
+
+📊 sample_questions.csv
+   └─ Format: CSV
+   └─ Best for: Excel management
+   └─ How to use: Open with Excel, edit, re-export
+
+🗄️ insert_sample_questions.sql
+   └─ Format: SQL script
+   └─ Best for: Direct database insert
+   └─ How to use: source insert_sample_questions.sql;
+
+GUIDE FILES (7 resources):
+─────────────────────────
+⭐ FILE_SUMMARY.txt
+   └─ Summary: 1-page quick reference
+   └─ Read time: 2 minutes
+
+🚀 QUICK_START_SAMPLE_QUESTIONS.md
+   └─ Summary: Fast step-by-step guide
+   └─ Read time: 5 minutes
+
+📖 HOW_TO_USE_SAMPLE_QUESTIONS.md
+   └─ Summary: Comprehensive guide
+   └─ Read time: 15 minutes
+
+📚 SAMPLE_QUESTIONS_GUIDE.md
+   └─ Summary: Full documentation
+   └─ Read time: 30 minutes
+
+📖 README_SAMPLE_QUESTIONS.md
+   └─ Summary: Overview + next steps
+   └─ Read time: 10 minutes
+
+📑 INDEX_SAMPLE_QUESTIONS.txt
+   └─ Summary: Complete file index
+   └─ Read time: 10 minutes
+
+📄 COMPLETION_SUMMARY.txt
+   └─ Summary: This file
+   └─ Read time: 5 minutes
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📊 QUESTIONS BREAKDOWN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+READING COMPREHENSION (3 questions)
+├─ Q1: Main idea of passage
+├─ Q7: Information NOT mentioned
+└─ Q9: Specific information from passage
+
+VOCABULARY (4 questions)
+├─ Q2: Synonym for "expand"
+├─ Q6: Choose appropriate adjective
+├─ Q8: Definition of "overhead costs"
+└─ Q12: Choose appropriate adjective (context)
+
+GRAMMAR (5 questions)
+├─ Q3: Preposition usage ("in order to")
+├─ Q4: Present tense negative form
+├─ Q5: Third conditional ("had invested")
+├─ Q10: Tense consistency (past events)
+└─ Q11: Present perfect tense ("has brought")
+
+LISTENING COMPREHENSION (3 questions)
+├─ Q13: Main purpose of announcement
+├─ Q14: Specific detail from audio
+└─ Q15: Information recall from audio
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ VERIFICATION CHECKLIST
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Questions:
+ ✓ 15 questions created
+ ✓ All questions have 4 options (A, B, C, D)
+ ✓ All questions have correct answer marked with [*]
+ ✓ All questions have detailed explanations
+ ✓ All questions have skill type assigned
+ ✓ Balanced difficulty levels (Easy/Medium/Hard)
+ ✓ Balanced skill types (Reading/Vocabulary/Grammar/Listening)
+
+Files:
+ ✓ 6 question files in different formats
+ ✓ 7 guide/reference files
+ ✓ All files are UTF-8 encoded
+ ✓ All files are ready to use
+ ✓ All files have clear naming
+
+Documentation:
+ ✓ Quick start guide available
+ ✓ Detailed usage guide available
+ ✓ File reference guide available
+ ✓ FAQ section available
+ ✓ Troubleshooting tips available
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🚀 NEXT STEPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+IMMEDIATE (Today):
+1. ☐ Choose which file to use
+2. ☐ Import 15 questions into database
+3. ☐ Verify in admin UI or API
+
+SHORT TERM (This week):
+4. ☐ Review questions for accuracy
+5. ☐ Create 3-5 more exam templates
+6. ☐ Test take exam functionality
+
+MEDIUM TERM (Next 1-2 weeks):
+7. ☐ Create 50-100 additional questions
+8. ☐ Organize questions by TOEIC parts (1-7)
+9. ☐ Create difficulty-based question banks
+
+LONG TERM (Next month):
+10. ☐ Test adaptive learning system
+11. ☐ Analyze weak skill patterns
+12. ☐ Add more listening audio transcripts
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+💡 TIPS & TRICKS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TIP 1: Print Beautiful PDF
+├─ Open: sample_questions_beautiful.html
+├─ Press: Ctrl+P
+└─ Save as PDF for distribution
+
+TIP 2: Quick Import
+├─ File: insert_sample_questions.sql
+├─ Replace admin email
+└─ Run in MySQL: source insert_sample_questions.sql;
+
+TIP 3: Batch Edit
+├─ File: sample_questions.csv
+├─ Edit in Excel
+└─ Export back to import
+
+TIP 4: Find Specific Questions
+├─ Search in: sample_questions_formatted.txt
+├─ Find: READING, VOCABULARY, GRAMMAR, LISTENING
+└─ Result: Show all questions of that type
+
+TIP 5: Share with Others
+├─ For teachers: sample_questions.csv
+├─ For developers: insert_sample_questions.sql
+└─ For students: sample_questions_beautiful.html
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+❓ COMMON QUESTIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Q: Which file should I use?
+A: See TABLE below for recommendations
+
+Q: How long does import take?
+A: 2 minutes with SQL script, 5 minutes with API
+
+Q: Can I edit questions?
+A: Yes! Use sample_questions_formatted.txt or sample_questions.csv
+
+Q: Which format is best for presentation?
+A: sample_questions_beautiful.html (has colors and styling)
+
+Q: Can I import incrementally?
+A: Yes! Each file is independent. Import anytime.
+
+Q: How do I verify import was successful?
+A: Run: SELECT COUNT(*) FROM questions;
+   Should return 15
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📋 QUICK REFERENCE TABLE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+USE CASE                          RECOMMENDED FILE            TIME
+────────────────────────────────  ──────────────────────────  ─────
+View in browser                   beautiful.html              1 min
+Print to PDF                       beautiful.html              2 min
+Print to paper                     beautiful.html              3 min
+Read & understand                  formatted.txt               5 min
+Edit questions                     formatted.txt               10 min
+Manage in Excel                    sample.csv                  5 min
+Import to database (fastest)       insert.sql                  2 min
+Import via API                     sample.json                 5 min
+Share with teacher                 beautiful.html              1 min
+Share with developer               insert.sql                  1 min
+Share with student                 beautiful.html              1 min
+Create template for more Qs        formatted.txt               5 min
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📞 SUPPORT RESOURCES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Need help?                         Read this file
+─────────────────────────────────  ──────────────────────────────────
+I'm lost, where do I start?        FILE_SUMMARY.txt
+Show me the fastest way            QUICK_START_SAMPLE_QUESTIONS.md
+I need detailed steps              HOW_TO_USE_SAMPLE_QUESTIONS.md
+Full documentation please          SAMPLE_QUESTIONS_GUIDE.md
+Tell me about all files            INDEX_SAMPLE_QUESTIONS.txt
+Overview of project                README_SAMPLE_QUESTIONS.md
+What's next?                       README_SAMPLE_QUESTIONS.md
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎯 YOUR ACTION ITEMS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+RIGHT NOW:
+  [ ] 1. Choose your preferred format
+  [ ] 2. Open the corresponding file
+
+NEXT (15 minutes):
+  [ ] 3. Review all 15 questions
+  [ ] 4. Check if they match your needs
+
+AFTER THAT:
+  [ ] 5. Import into database
+  [ ] 6. Test in application
+  [ ] 7. Verify 15 questions appear
+
+OPTIONAL:
+  [ ] 8. Edit/modify any questions
+  [ ] 9. Create more questions using template
+  [ ] 10. Test adaptive learning
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+📌 IMPORTANT NOTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ All files are UTF-8 encoded (supports Vietnamese)
+✓ Correct answer marked with [*] (e.g., [*] C. Answer)
+✓ SQL script requires email admin replacement
+✓ JSON format requires Content-Type: application/json header
+✓ CSV format can be opened in Excel
+✓ All questions have detailed explanations
+✓ No special characters or encoding issues
+✓ Ready for production use
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🎉 YOU'RE ALL SET!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Package Status: ✅ COMPLETE & READY TO USE
+
+Next action: Choose a file and get started!
+
+Questions or issues? Check the detailed guides above.
+
+Good luck with your TOEIC MVP project! 🚀
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Created: December 27, 2025
+Package: TOEIC MVP Sample Questions
+Total Questions: 15
+Files: 13 (6 question files + 7 guide files)
+Status: Ready for Use ✅
+Encoding: UTF-8
+Format: Multiple Choice
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━

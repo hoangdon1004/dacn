@@ -1,0 +1,141 @@
+================================================================================
+📚 TOEIC MVP - SAMPLE QUESTIONS - TÓM TẮT NHANH
+================================================================================
+
+✨ CHỌN FILE NÀO?
+
+1️⃣ ĐỂ XEM & IN ĐẸP
+   📄 sample_questions_beautiful.html
+   → Mở với browser → Ctrl+P → In/Save as PDF
+
+2️⃣ ĐỂ CHỈNH SỬA TEXT
+   📝 sample_questions_formatted.txt
+   → Mở với Notepad/VS Code
+
+3️⃣ ĐỂ IMPORT VÀO DATABASE NGAY
+   🗄️ insert_sample_questions.sql
+   → Chạy trong MySQL (nhớ đổi email admin)
+
+4️⃣ ĐỂ QUẢN LÝ TRONG EXCEL
+   📊 sample_questions.csv
+   → Mở với Excel
+
+5️⃣ ĐỂ IMPORT QUA API
+   🔌 sample_questions.json
+   → POST to /api/questions/batch-create
+
+================================================================================
+
+📊 NỘI DUNG: 15 QUESTIONS
+
+READING        (3 câu)  → Q1, Q7, Q9
+VOCABULARY     (4 câu)  → Q2, Q6, Q8, Q12
+GRAMMAR        (5 câu)  → Q3, Q4, Q5, Q10, Q11
+LISTENING      (3 câu)  → Q13, Q14, Q15
+
+================================================================================
+
+🎯 CÁCH DÙNG NHANH NHẤT:
+
+A. Xem ngay:
+   1. Mở: sample_questions_beautiful.html
+   2. Xem trong browser
+   3. Ctrl+P để in/save PDF
+
+B. Import vào DB:
+   1. Mở: insert_sample_questions.sql
+   2. Đổi: 'admin@example.com' → email admin thực tế
+   3. Chạy script trong MySQL
+   4. Done!
+
+C. Chỉnh sửa:
+   1. Mở: sample_questions_formatted.txt
+   2. Edit
+   3. Save
+
+================================================================================
+
+📋 CẤU TRÚC CÂU HỎI:
+
+Question X
+SKILL_TYPE
+
+[Passage nếu có]
+
+Câu hỏi?
+A. Option A
+B. Option B
+[*] C. Option C ← [*] = đáp án đúng
+D. Option D
+
+Explanation: Giải thích
+Skill Type: READING|VOCABULARY|GRAMMAR|LISTENING
+
+================================================================================
+
+💡 HƯỚNG DẪN TỪ NGẠI:
+
+Q: Tôi muốn in giấy?
+A: sample_questions_beautiful.html + Ctrl+P + Save as PDF
+
+Q: Tôi muốn edit câu hỏi?
+A: sample_questions_formatted.txt + Notepad
+
+Q: Tôi muốn thêm vào Excel?
+A: sample_questions.csv + Excel
+
+Q: Tôi muốn import vào database ngay lập tức?
+A: insert_sample_questions.sql + MySQL
+
+Q: Tôi muốn import qua API?
+A: sample_questions.json + POST request
+
+================================================================================
+
+📁 TOÀN BỘ FILE:
+
+sample_questions.json
+sample_questions.csv
+sample_questions.html
+sample_questions_formatted.txt
+sample_questions_beautiful.html
+insert_sample_questions.sql
+SAMPLE_QUESTIONS_GUIDE.md
+QUICK_START_SAMPLE_QUESTIONS.md
+HOW_TO_USE_SAMPLE_QUESTIONS.md
+FILE_SUMMARY.txt ← File này
+
+================================================================================
+
+✅ CHECKLIST:
+
+☐ Xem nhanh câu hỏi (mở sample_questions_beautiful.html)
+☐ Chỉnh sửa nếu cần (sample_questions_formatted.txt)
+☐ Import vào database (insert_sample_questions.sql)
+☐ Test: /api/questions (xem câu hỏi được import)
+☐ Tạo bài tập adaptive (test adaptive learning)
+
+================================================================================
+
+🚀 TIẾP THEO:
+
+1. Import 15 câu mẫu này vào database
+2. Tạo thêm 50-100 câu khác (dùng template)
+3. Tạo exam test (100 câu random)
+4. Test adaptive learning system
+5. Chạy demo cho người khác
+
+================================================================================
+
+📞 CẦN GIÚP?
+
+Xem chi tiết: HOW_TO_USE_SAMPLE_QUESTIONS.md
+Quick start:  QUICK_START_SAMPLE_QUESTIONS.md
+Guide đầy đủ: SAMPLE_QUESTIONS_GUIDE.md
+
+================================================================================
+Created: December 27, 2025
+Total Questions: 15
+Format: Multiple Choice (A, B, C, D)
+Skill Types: Reading, Vocabulary, Grammar, Listening
+================================================================================
