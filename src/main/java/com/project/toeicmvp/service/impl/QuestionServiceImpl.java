@@ -7,6 +7,7 @@ import com.project.toeicmvp.entity.Question;
 import com.project.toeicmvp.entity.User;
 import com.project.toeicmvp.repository.QuestionRepository;
 import com.project.toeicmvp.service.QuestionService;
+import com.project.toeicmvp.util.QuestionStatus;
 import com.project.toeicmvp.util.SkillType;
 import com.project.toeicmvp.util.ValidationException;
 import com.project.toeicmvp.util.ValidationUtils;
@@ -29,6 +30,13 @@ public class QuestionServiceImpl implements QuestionService {
     @Override
     @Transactional
     public List<QuestionDTO> createBatchQuestions(List<QuestionImportDto> dtos, User user) {
+        return createBatchQuestions(dtos, user, QuestionStatus.APPROVED);
+    }
+
+    @Override
+    @Transactional
+    public List<QuestionDTO> createBatchQuestions(List<QuestionImportDto> dtos, User user, QuestionStatus status) {
+        QuestionStatus targetStatus = (status != null) ? status : QuestionStatus.APPROVED;
         List<Question> questionsToSave = new ArrayList<>();
         int duplicateCount = 0;
 
@@ -84,6 +92,7 @@ public class QuestionServiceImpl implements QuestionService {
                 }
                 
                 q.setCreatedBy(user);
+                q.setStatus(targetStatus);
                 q.setDeleted(false);
                 q.setCreatedAt(LocalDateTime.now());
 
@@ -137,9 +146,24 @@ public class QuestionServiceImpl implements QuestionService {
 
     @Override
     public List<QuestionDTO> getRandomQuestionsForExam(int count) {
-        return questionRepository.findRandomQuestions(count).stream()
-                .map(this::convertToDTO)
-                .collect(Collectors.toList());
+        return getRandomQuestionsForExam(count, null);
+    }
+
+    @Override
+    public List<QuestionDTO> getRandomQuestionsForExam(int count, User user) {
+        List<Question> list = (user != null)
+                ? questionRepository.findRandomQuestionsForUser(user.getUserId(), count)
+                : questionRepository.findRandomQuestions(count);
+        return list.stream().map(this::convertToDTO).collect(Collectors.toList());
+    }
+
+    @Override
+    @Transactional
+    public QuestionDTO updateQuestionStatus(Long questionId, QuestionStatus status) {
+        Question question = questionRepository.findById(questionId)
+                .orElseThrow(() -> new ValidationException("Câu hỏi không tồn tại"));
+        question.setStatus(status);
+        return convertToDTO(questionRepository.save(question));
     }
 
     @Override
@@ -225,6 +249,7 @@ public class QuestionServiceImpl implements QuestionService {
         dto.setOptionD(q.getOptionD());
         dto.setCorrectOption(q.getCorrectOption());
         dto.setSkillType(q.getSkillType());
+        dto.setStatus(q.getStatus() != null ? q.getStatus() : QuestionStatus.APPROVED);
         dto.setExplanation(q.getExplanation());
         dto.setCreatedAt(q.getCreatedAt());
 

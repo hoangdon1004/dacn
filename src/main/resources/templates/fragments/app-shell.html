@@ -51,6 +51,10 @@
                    th:classappend="${activePage == 'history'} ? 'active'">
                     <i class="fas fa-clock-rotate-left"></i><span>Lịch sử làm bài</span>
                 </a>
+                <a class="nav-item-link" th:href="@{/questions/manage}"
+                   th:classappend="${activePage == 'contribute'} ? 'active'">
+                    <i class="fas fa-cloud-upload-alt"></i><span>Đóng góp câu hỏi</span>
+                </a>
             </th:block>
         </nav>
 

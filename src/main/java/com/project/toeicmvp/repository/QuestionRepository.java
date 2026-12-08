@@ -2,6 +2,7 @@ package com.project.toeicmvp.repository;
 
 import com.project.toeicmvp.entity.Question;
 import com.project.toeicmvp.entity.User;
+import com.project.toeicmvp.util.QuestionStatus;
 import com.project.toeicmvp.util.SkillType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -18,14 +19,23 @@ public interface QuestionRepository extends JpaRepository<Question, Long> {
     
     // --- CẬP NHẬT: DÙNG NATIVE QUERY CHO RANDOM (MySQL) ---
     
-    // 1. Lấy ngẫu nhiên theo kỹ năng (Dùng cho Adaptive)
-    // Lưu ý: Tham số skillType ở đây là String để khớp với cột VARCHAR trong DB
-    @Query(value = "SELECT * FROM questions WHERE skill_type = :skillType AND is_deleted = false ORDER BY RAND() LIMIT :limit", nativeQuery = true)
+    // 1. Lấy ngẫu nhiên theo kỹ năng (chỉ câu APPROVED hoặc cũ chưa có status)
+    @Query(value = "SELECT * FROM questions WHERE skill_type = :skillType AND is_deleted = false AND (status = 'APPROVED' OR status IS NULL) ORDER BY RAND() LIMIT :limit", nativeQuery = true)
     List<Question> findRandomBySkillType(@Param("skillType") String skillType, @Param("limit") int limit);
-    
-    // 2. Lấy ngẫu nhiên bất kỳ (Dùng cho thi thử & Adaptive fallback)
-    @Query(value = "SELECT * FROM questions WHERE is_deleted = false ORDER BY RAND() LIMIT :limit", nativeQuery = true)
+
+    // 1b. Lấy ngẫu nhiên theo kỹ năng cho User (gồm câu chung APPROVED + câu PRIVATE/PENDING của chính User)
+    @Query(value = "SELECT * FROM questions WHERE skill_type = :skillType AND is_deleted = false AND (status = 'APPROVED' OR status IS NULL OR (status IN ('PRIVATE', 'PENDING') AND created_by = :userId)) ORDER BY RAND() LIMIT :limit", nativeQuery = true)
+    List<Question> findRandomBySkillTypeForUser(@Param("skillType") String skillType, @Param("userId") Long userId, @Param("limit") int limit);
+
+    // 2. Lấy ngẫu nhiên bất kỳ (chỉ câu APPROVED)
+    @Query(value = "SELECT * FROM questions WHERE is_deleted = false AND (status = 'APPROVED' OR status IS NULL) ORDER BY RAND() LIMIT :limit", nativeQuery = true)
     List<Question> findRandomQuestions(@Param("limit") int limit);
+
+    // 2b. Lấy ngẫu nhiên cho User (gồm câu chung APPROVED + câu PRIVATE/PENDING của chính User)
+    @Query(value = "SELECT * FROM questions WHERE is_deleted = false AND (status = 'APPROVED' OR status IS NULL OR (status IN ('PRIVATE', 'PENDING') AND created_by = :userId)) ORDER BY RAND() LIMIT :limit", nativeQuery = true)
+    List<Question> findRandomQuestionsForUser(@Param("userId") Long userId, @Param("limit") int limit);
+
+    List<Question> findByStatusAndIsDeletedFalse(QuestionStatus status);
     
     // -------------------------------------------------------
 

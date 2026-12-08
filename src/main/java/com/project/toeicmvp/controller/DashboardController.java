@@ -39,7 +39,11 @@ public class DashboardController {
     // Map cả 3 đường dẫn vào cùng 1 giao diện
     @GetMapping({"/", "/dashboard", "/user/dashboard"})
     public String dashboard(Model model, Authentication auth) {
-        
+        if (auth != null && auth.getAuthorities().stream()
+                .anyMatch(a -> "ROLE_ADMIN".equals(a.getAuthority()))) {
+            return "redirect:/admin/dashboard";
+        }
+
         // 1. Lấy thông tin người dùng hiện tại
         User user = getAuthenticatedUser(auth);
         

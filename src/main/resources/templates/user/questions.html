@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đóng góp câu hỏi - TOEIC MVP</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link th:href="@{/css/swiss-theme.css}" rel="stylesheet">
+</head>
+<body>
+
+<div th:replace="~{fragments/app-shell :: sidebar('user', 'contribute')}"></div>
+
+<div class="app-workspace">
+    <div th:replace="~{fragments/app-shell :: topbar('Đóng góp câu hỏi')}"></div>
+
+    <main class="app-main">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+                <h2 class="h4 fw-bold mb-1">Câu hỏi của tôi</h2>
+                <p class="text-secondary mb-0">Tạo câu hỏi dùng riêng cho bản thân hoặc gửi Admin duyệt vào ngân hàng chung.</p>
+            </div>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadModal">
+                <i class="fas fa-cloud-upload-alt me-2"></i>Tải lên câu hỏi
+            </button>
+        </div>
+
+        <div class="swiss-card p-3 mb-3">
+            <div class="row g-2 align-items-center">
+                <div class="col-md-5">
+                    <input type="text" id="questionSearchInput" class="form-control" placeholder="Tìm theo nội dung câu hỏi hoặc #ID..." oninput="renderQuestionsTable()">
+                </div>
+                <div class="col-md-3">
+                    <select id="statusFilterSelect" class="form-select" onchange="renderQuestionsTable()">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="PRIVATE">Chỉ riêng tôi dùng</option>
+                        <option value="PENDING">Chờ Admin duyệt</option>
+                        <option value="APPROVED">Đã duyệt (chung)</option>
+                        <option value="REJECTED">Bị từ chối</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select id="skillFilterSelect" class="form-select" onchange="renderQuestionsTable()">
+                        <option value="">Tất cả kỹ năng</option>
+                        <option value="VOCABULARY">VOCABULARY</option>
+                        <option value="GRAMMAR">GRAMMAR</option>
+                        <option value="READING">READING</option>
+                    </select>
+                </div>
+                <div class="col-md-2 text-md-end text-secondary small">
+                    Tổng: <strong id="totalQuestionsCount" class="tabular-nums text-dark">0</strong> câu
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th width="8%">#ID</th>
+                            <th width="12%">Kỹ năng</th>
+                            <th width="42%">Nội dung câu hỏi</th>
+                            <th width="16%">Trạng thái</th>
+                            <th width="10%" class="text-center">Đáp án</th>
+                            <th width="12%" class="text-end">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="questionsTableBody">
+                        <tr><td colspan="6" class="text-center py-4 text-muted">Đang tải dữ liệu...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+</div>
+
+<div class="modal fade" id="uploadModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-semibold"><i class="fas fa-file-upload me-2 text-secondary"></i>Tải lên câu hỏi</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Mục đích sử dụng</label>
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <label class="swiss-card p-3 d-flex align-items-start gap-2 w-100" style="cursor: pointer;">
+                                <input class="form-check-input mt-1" type="radio" name="questionVisibility" value="PRIVATE" checked>
+                                <div>
+                                    <div class="fw-semibold">Chỉ riêng tôi dùng</div>
+                                    <div class="text-secondary small">Áp dụng ngay vào bài thi thử &amp; Adaptive của riêng bạn.</div>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="swiss-card p-3 d-flex align-items-start gap-2 w-100" style="cursor: pointer;">
+                                <input class="form-check-input mt-1" type="radio" name="questionVisibility" value="PUBLIC">
+                                <div>
+                                    <div class="fw-semibold">Đóng góp cho Admin</div>
+                                    <div class="text-secondary small">Bạn dùng được ngay; sau khi Admin duyệt sẽ mở cho cả hệ thống.</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Chọn file câu hỏi (.docx, .txt, .json)</label>
+                    <input type="file" class="form-control" id="examFileInput" accept=".docx,.txt,.json">
+                    <div class="form-text">Tự động nhận diện câu hỏi, đáp án [*] và đoạn văn (Doan_van:).</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>Kết quả phân tích</span>
+                        <span id="previewCount" class="badge bg-light text-dark border">0 câu hỏi</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div id="previewList" style="max-height: 340px; overflow-y: auto;">
+                            <div class="text-center py-5 text-muted">
+                                <i class="fas fa-file-word fa-2x mb-2"></i>
+                                <p class="mb-0">Vui lòng chọn file để xem trước...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" id="uploadConfirmBtn" onclick="uploadFile()" disabled>
+                    <i class="fas fa-save me-2"></i>Lưu câu hỏi
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
+<script th:replace="~{fragments/app-shell :: shellScript}"></script>
+<script th:src="@{/js/question-importer.js}"></script>
+<script>
+    window.allQuestionsData = [];
+
+    const STATUS_BADGE = {
+        PRIVATE: '<span class="badge bg-light text-dark border">Riêng tư</span>',
+        PENDING: '<span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">Chờ duyệt</span>',
+        APPROVED: '<span class="badge bg-success-subtle text-success border border-success-subtle">Đã duyệt</span>',
+        REJECTED: '<span class="badge bg-danger-subtle text-danger border border-danger-subtle">Từ chối</span>'
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+        initQuestionFileInput('examFileInput');
+        loadQuestions();
+    });
+
+    async function loadQuestions() {
+        const tbody = document.getElementById('questionsTableBody');
+        try {
+            const response = await fetch('/api/questions');
+            const result = await response.json();
+            window.allQuestionsData = (result.success && Array.isArray(result.data)) ? result.data : [];
+            renderQuestionsTable();
+        } catch (e) {
+            console.error(e);
+            tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-danger">Lỗi tải dữ liệu</td></tr>';
+        }
+    }
+
+    function renderQuestionsTable() {
+        const tbody = document.getElementById('questionsTableBody');
+        const keyword = (document.getElementById('questionSearchInput')?.value || '').trim().toLowerCase();
+        const skillFilter = document.getElementById('skillFilterSelect')?.value || '';
+        const statusFilter = document.getElementById('statusFilterSelect')?.value || '';
+
+        const filtered = window.allQuestionsData.filter(q => {
+            const qStatus = q.status || 'APPROVED';
+            const matchSkill = !skillFilter || q.skillType === skillFilter;
+            const matchStatus = !statusFilter || qStatus === statusFilter;
+            const matchText = !keyword || String(q.questionId).includes(keyword) || (q.content || '').toLowerCase().includes(keyword);
+            return matchSkill && matchStatus && matchText;
+        });
+
+        document.getElementById('totalQuestionsCount').textContent = filtered.length;
+        tbody.innerHTML = '';
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-muted">Bạn chưa đóng góp câu hỏi nào.</td></tr>';
+            return;
+        }
+
+        filtered.forEach(q => {
+            const shortContent = q.content.length > 85 ? q.content.substring(0, 85) + '...' : q.content;
+            const badge = STATUS_BADGE[q.status || 'APPROVED'] || STATUS_BADGE.APPROVED;
+            tbody.innerHTML += `
+                <tr>
+                    <td class="fw-semibold text-secondary">#${q.questionId}</td>
+                    <td><span class="badge bg-light text-dark border">${escapeHtml(q.skillType)}</span></td>
+                    <td>${escapeHtml(shortContent)}</td>
+                    <td>${badge}</td>
+                    <td class="fw-semibold text-center" style="color: var(--color-success);">${escapeHtml(q.correctOption)}</td>
+                    <td class="text-end">
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteQuestion(${q.questionId})" title="Xóa câu hỏi">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>`;
+        });
+    }
+
+    async function uploadFile() {
+        if (!window.parsedQuestionsData || window.parsedQuestionsData.length === 0) {
+            alert('Vui lòng chọn file có câu hỏi hợp lệ!');
+            return;
+        }
+
+        const visibility = document.querySelector('input[name="questionVisibility"]:checked')?.value || 'PRIVATE';
+        const btn = document.getElementById('uploadConfirmBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Đang lưu...';
+
+        try {
+            const response = await fetch(`/api/questions/batch-create?visibility=${encodeURIComponent(visibility)}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(window.parsedQuestionsData)
+            });
+            const res = await response.json();
+            if (response.ok && res.success) {
+                alert(res.message || 'Lưu thành công!');
+                bootstrap.Modal.getInstance(document.getElementById('uploadModal')).hide();
+                loadQuestions();
+            } else {
+                alert('Lỗi: ' + (res.message || response.statusText));
+            }
+        } catch (e) {
+            console.error(e);
+            alert('Lỗi kết nối Server: ' + e.message);
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-save me-2"></i>Lưu câu hỏi';
+        }
+    }
+
+    async function deleteQuestion(id) {
+        if (!confirm('Bạn có chắc muốn xóa câu này?')) return;
+        const res = await fetch(`/api/questions/${id}`, { method: 'DELETE' });
+        const json = await res.json();
+        if (!json.success) alert(json.message || 'Không thể xóa câu hỏi');
+        loadQuestions();
+    }
+</script>
+</body>
+</html>

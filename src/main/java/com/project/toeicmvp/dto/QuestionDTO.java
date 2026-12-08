@@ -1,6 +1,7 @@
 package com.project.toeicmvp.dto;
 
 import java.time.LocalDateTime;
+import com.project.toeicmvp.util.QuestionStatus;
 import com.project.toeicmvp.util.SkillType;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -18,6 +19,7 @@ public class QuestionDTO {
     private String optionD;
     private String correctOption;
     private SkillType skillType;
+    private QuestionStatus status;
     private String explanation;
 
     // --- BỔ SUNG 2 TRƯỜNG THIẾU TẠI ĐÂY ---
