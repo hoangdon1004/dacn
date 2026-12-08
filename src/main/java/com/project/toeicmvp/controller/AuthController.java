@@ -1,6 +1,7 @@
 package com.project.toeicmvp.controller;
 
 import com.project.toeicmvp.service.UserService;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
@@ -17,12 +18,15 @@ public class AuthController {
     private UserService userService;
 
     @GetMapping("/login")
-    public String showLoginForm() {
+    public String showLoginForm(HttpSession session) {
+        // Khởi tạo session trước khi Thymeleaf render để tránh lỗi commit response trước khi tạo CSRF token
+        session.getId();
         return "auth/login";
     }
 
     @GetMapping("/register")
-    public String showRegisterForm() {
+    public String showRegisterForm(HttpSession session) {
+        session.getId();
         return "auth/register";
     }
 

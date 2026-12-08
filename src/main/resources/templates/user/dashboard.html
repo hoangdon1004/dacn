@@ -1,275 +1,130 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - MVP TOEIC</title>
-    
+    <title>Tổng quan học tập - TOEIC MVP</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        body { background-color: #f8f9fc; font-family: 'Segoe UI', sans-serif; }
-        
-        /* --- Sidebar --- */
-        .sidebar {
-            width: 260px; background: white; min-height: 100vh;
-            box-shadow: 2px 0 10px rgba(0,0,0,0.05); position: fixed; left: 0; top: 0; z-index: 1000;
-        }
-        .sidebar-header { padding: 20px; border-bottom: 1px solid #f0f0f0; }
-        .brand-logo { font-weight: 800; color: #4e73df; font-size: 1.5rem; text-decoration: none; }
-        .menu-group-label { font-size: 0.75rem; font-weight: 700; color: #b0b3b8; text-transform: uppercase; margin: 20px 20px 10px; }
-        .menu-link {
-            display: flex; align-items: center; padding: 12px 20px; color: #5a5c69; text-decoration: none; transition: 0.2s;
-            border-left: 4px solid transparent; font-weight: 500;
-        }
-        .menu-link:hover, .menu-link.active { background-color: #f8f9fc; color: #4e73df; border-left-color: #4e73df; }
-        .menu-icon { width: 25px; margin-right: 10px; text-align: center; }
-
-        /* --- Main Content --- */
-        .main-content { margin-left: 260px; padding: 30px; }
-        
-        /* Welcome Banner */
-        .welcome-banner {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white; padding: 40px; border-radius: 15px; margin-bottom: 40px;
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
-            position: relative; overflow: hidden;
-        }
-        .welcome-deco { position: absolute; opacity: 0.1; font-size: 10rem; right: -20px; bottom: -40px; transform: rotate(-15deg); }
-
-        /* KPI Cards (Updated Typography) */
-        .kpi-card {
-            background: white; border-radius: 12px; padding: 25px; border: none; height: 100%;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: transform 0.2s;
-            border-left: 5px solid #4e73df;
-        }
-        .kpi-card:hover { transform: translateY(-5px); }
-        
-        /* Số liệu TO và ĐẬM hơn */
-        .kpi-value { 
-            font-size: 2.8rem; /* Tăng kích thước */
-            font-weight: 900;  /* Tăng độ đậm */
-            color: #4e73df; 
-            margin-bottom: 0; 
-            line-height: 1.1;
-        }
-        
-        .kpi-label { 
-            font-size: 0.85rem; font-weight: 700; color: #858796; 
-            text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px;
-        }
-        
-        /* Đơn vị nhỏ rõ ràng hơn */
-        .kpi-unit { 
-            font-size: 1.1rem; 
-            color: #858796; /* Màu đậm hơn chút để dễ đọc */
-            font-weight: 600; 
-        }
-        
-        /* Colors for Cards */
-        .card-exam { border-left-color: #4e73df; } .card-exam .kpi-value { color: #4e73df; }
-        .card-score { border-left-color: #1cc88a; } .card-score .kpi-value { color: #1cc88a; }
-        .card-vocab { border-left-color: #36b9cc; } .card-vocab .kpi-value { color: #36b9cc; }
-        .card-grammar { border-left-color: #f6c23e; } .card-grammar .kpi-value { color: #f6c23e; }
-
-        /* Feature Grid */
-        .feature-card {
-            background: white; border-radius: 15px; padding: 25px; text-align: center;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: all 0.3s; height: 100%;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            text-decoration: none; color: #5a5c69;
-        }
-        .feature-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); color: #4e73df; }
-        .feature-icon {
-            width: 60px; height: 60px; border-radius: 50%; background-color: #f0f4ff; color: #4e73df;
-            display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 15px;
-            transition: all 0.3s;
-        }
-        .feature-card:hover .feature-icon { background-color: #4e73df; color: white; }
-        .feature-title { font-weight: 700; margin-bottom: 5px; font-size: 1.1rem; }
-        .feature-desc { font-size: 0.9rem; color: #858796; }
-
-        @media (max-width: 768px) {
-            .sidebar { display: none; }
-            .main-content { margin-left: 0; padding: 20px; }
-        }
-    </style>
+    <link th:href="@{/css/swiss-theme.css}" rel="stylesheet">
 </head>
 <body>
 
-    <aside class="sidebar">
-        <div class="sidebar-header">
-            <a href="/dashboard" class="brand-logo"><i class="fas fa-graduation-cap me-2"></i>MVP TOEIC</a>
-        </div>
-        
-        <div class="menu-group-label">Học Tập</div>
-        <a href="/exam/start" class="menu-link"><i class="fas fa-file-alt menu-icon"></i>Thi Thử Full</a>
-        <a href="/adaptive/exercise" class="menu-link"><i class="fas fa-brain menu-icon"></i>Luyện Tập Adaptive</a>
-        
-        <div class="menu-group-label">Theo Dõi</div>
-        <a href="/progress" class="menu-link"><i class="fas fa-chart-line menu-icon"></i>Tiến Độ Học Tập</a>
-        <a href="/exam/history" class="menu-link"><i class="fas fa-history menu-icon"></i>Lịch Sử Thi</a>
+<div th:replace="~{fragments/app-shell :: sidebar('user', 'dashboard')}"></div>
 
-        <div class="menu-group-label">Cộng Đồng</div>
-        <a href="/questions/manage" class="menu-link"><i class="fas fa-upload menu-icon"></i>Đóng Góp Câu Hỏi</a>
+<div class="app-workspace">
+    <div th:replace="~{fragments/app-shell :: topbar('Tổng quan học tập')}"></div>
 
-        <div class="mt-5 px-4">
-            <form th:action="@{/logout}" method="post">
-                <button class="btn btn-outline-danger w-100"><i class="fas fa-sign-out-alt me-2"></i>Đăng Xuất</button>
-            </form>
-        </div>
-    </aside>
-
-    <main class="main-content">
-        
-        <div class="welcome-banner">
-            <i class="fas fa-rocket welcome-deco"></i>
-            <h2 class="fw-bold">Xin chào, <span th:text="${#authentication.name}">User</span>! 👋</h2>
-            <p class="mb-4 opacity-75">Hôm nay là một ngày tuyệt vời để nâng cao điểm số TOEIC của bạn.</p>
-            <a href="/exam/start" class="btn btn-light text-primary fw-bold px-4 rounded-pill shadow-sm">
-                <i class="fas fa-play me-2"></i>Bắt đầu bài thi ngay
-            </a>
+    <main class="app-main">
+        <div class="swiss-card p-4 mb-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <h2 class="h4 fw-bold mb-1">Xin chào, <span th:text="${#authentication.name}">User</span></h2>
+                <p class="text-secondary mb-0">Theo dõi điểm số và tiếp tục lộ trình luyện thi TOEIC của bạn.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a th:href="@{/adaptive/exercise}" class="btn btn-outline-secondary">
+                    <i class="fas fa-sliders me-1"></i> Luyện tập thích ứng
+                </a>
+                <a th:href="@{/exam/start}" class="btn btn-primary">
+                    <i class="fas fa-play me-1"></i> Bắt đầu bài thi
+                </a>
+            </div>
         </div>
 
-        <h5 class="fw-bold text-dark mb-3">Tổng Quan</h5>
-        <div class="row g-4 mb-5">
-            <div class="col-xl-3 col-md-6">
-                <div class="kpi-card card-exam">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <div class="kpi-label">Đã hoàn thành</div>
-                            <div class="d-flex align-items-baseline">
-                                <div class="kpi-value" id="totalExams">0</div>
-                                <span class="kpi-unit ms-1">Bài</span> </div>
-                        </div>
-                        <i class="fas fa-clipboard-check fa-2x text-gray-300 opacity-25"></i>
-                    </div>
+        <div class="row g-3 mb-4">
+            <div class="col-xl-3 col-sm-6">
+                <div class="kpi-card">
+                    <div class="kpi-label">Đã hoàn thành</div>
+                    <p class="kpi-value"><span id="totalExams">0</span> <span class="fs-6 fw-normal text-secondary">bài</span></p>
                 </div>
             </div>
-
-            <div class="col-xl-3 col-md-6">
-                <div class="kpi-card card-score">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <div class="kpi-label">Điểm Trung Bình</div>
-                            <div class="d-flex align-items-baseline">
-                                <div class="kpi-value" id="avgScore">0</div>
-                                <span class="kpi-unit ms-1">/100</span>
-                            </div>
-                        </div>
-                        <i class="fas fa-star fa-2x text-gray-300 opacity-25"></i>
-                    </div>
+            <div class="col-xl-3 col-sm-6">
+                <div class="kpi-card">
+                    <div class="kpi-label">Điểm trung bình</div>
+                    <p class="kpi-value"><span id="avgScore">0</span><span class="fs-6 fw-normal text-secondary">/100</span></p>
                 </div>
             </div>
-
-            <div class="col-xl-3 col-md-6">
-                <div class="kpi-card card-vocab">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <div class="kpi-label">Điểm Từ Vựng</div>
-                            <div class="d-flex align-items-baseline">
-                                <div class="kpi-value" id="vocabScore">0</div>
-                                <span class="kpi-unit ms-1">/100</span> </div>
-                        </div>
-                        <i class="fas fa-book-open fa-2x text-gray-300 opacity-25"></i>
-                    </div>
+            <div class="col-xl-3 col-sm-6">
+                <div class="kpi-card">
+                    <div class="kpi-label">Điểm từ vựng</div>
+                    <p class="kpi-value"><span id="vocabScore">0</span><span class="fs-6 fw-normal text-secondary">/100</span></p>
                 </div>
             </div>
-
-            <div class="col-xl-3 col-md-6">
-                <div class="kpi-card card-grammar">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <div class="kpi-label">Điểm Ngữ Pháp</div>
-                            <div class="d-flex align-items-baseline">
-                                <div class="kpi-value" id="grammarScore">0</div>
-                                <span class="kpi-unit ms-1">/100</span> </div>
-                        </div>
-                        <i class="fas fa-pen-nib fa-2x text-gray-300 opacity-25"></i>
-                    </div>
+            <div class="col-xl-3 col-sm-6">
+                <div class="kpi-card">
+                    <div class="kpi-label">Điểm ngữ pháp</div>
+                    <p class="kpi-value"><span id="grammarScore">0</span><span class="fs-6 fw-normal text-secondary">/100</span></p>
                 </div>
             </div>
         </div>
 
-        <h5 class="fw-bold text-dark mb-3">Công Cụ & Tính Năng</h5>
-        <div class="row g-4">
+        <h3 class="h6 fw-semibold text-secondary text-uppercase mb-3" style="letter-spacing: 0.05em;">Công cụ học tập</h3>
+        <div class="row g-3">
             <div class="col-lg-4 col-md-6">
-                <a href="/exam/start" class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-stopwatch"></i></div>
-                    <div class="feature-title">Thi Thử Full Test</div>
-                    <div class="feature-desc">Làm bài thi 100 câu Reading có tính giờ như thi thật.</div>
+                <a th:href="@{/exam/start}" class="swiss-card p-3 d-block text-decoration-none text-dark h-100">
+                    <div class="fw-semibold mb-1"><i class="fas fa-stopwatch me-2" style="color: var(--color-accent);"></i>Thi thử Full Test</div>
+                    <div class="text-secondary small">Làm bài thi 100 câu Reading có tính giờ như thi thật.</div>
                 </a>
             </div>
             <div class="col-lg-4 col-md-6">
-                <a href="/adaptive/exercise" class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-brain"></i></div>
-                    <div class="feature-title">Luyện Tập Thông Minh</div>
-                    <div class="feature-desc">Hệ thống tự động chọn câu hỏi dựa trên điểm yếu của bạn.</div>
+                <a th:href="@{/adaptive/exercise}" class="swiss-card p-3 d-block text-decoration-none text-dark h-100">
+                    <div class="fw-semibold mb-1"><i class="fas fa-sliders me-2" style="color: var(--color-accent);"></i>Luyện tập thông minh</div>
+                    <div class="text-secondary small">Hệ thống tự động chọn câu hỏi theo điểm yếu của bạn.</div>
                 </a>
             </div>
             <div class="col-lg-4 col-md-6">
-                <a href="/progress" class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-chart-area"></i></div>
-                    <div class="feature-title">Xem Tiến Độ</div>
-                    <div class="feature-desc">Biểu đồ phân tích sự tiến bộ và các kỹ năng cần cải thiện.</div>
+                <a th:href="@{/progress}" class="swiss-card p-3 d-block text-decoration-none text-dark h-100">
+                    <div class="fw-semibold mb-1"><i class="fas fa-chart-bar me-2" style="color: var(--color-accent);"></i>Tiến độ học tập</div>
+                    <div class="text-secondary small">Biểu đồ phân tích sự tiến bộ và kỹ năng cần cải thiện.</div>
                 </a>
             </div>
             <div class="col-lg-4 col-md-6">
-                <a href="/exam/history" class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-history"></i></div>
-                    <div class="feature-title">Lịch Sử Bài Làm</div>
-                    <div class="feature-desc">Xem lại chi tiết kết quả các bài thi trước đây.</div>
+                <a th:href="@{/exam/history}" class="swiss-card p-3 d-block text-decoration-none text-dark h-100">
+                    <div class="fw-semibold mb-1"><i class="fas fa-clock-rotate-left me-2 text-secondary"></i>Lịch sử bài làm</div>
+                    <div class="text-secondary small">Xem lại chi tiết kết quả các bài thi trước đây.</div>
                 </a>
             </div>
             <div class="col-lg-4 col-md-6">
-                <a href="/questions/manage" class="feature-card">
-                    <div class="feature-icon"><i class="fas fa-cloud-upload-alt"></i></div>
-                    <div class="feature-title">Đóng Góp Đề Thi</div>
-                    <div class="feature-desc">Tải lên file Word để chia sẻ đề thi với cộng đồng.</div>
+                <a th:href="@{/questions/manage}" class="swiss-card p-3 d-block text-decoration-none text-dark h-100">
+                    <div class="fw-semibold mb-1"><i class="fas fa-cloud-upload-alt me-2 text-secondary"></i>Đóng góp câu hỏi</div>
+                    <div class="text-secondary small">Tải lên file câu hỏi để chia sẻ với cộng đồng.</div>
                 </a>
             </div>
             <div class="col-lg-4 col-md-6">
-                <div class="feature-card" style="opacity: 0.6; cursor: default;">
-                    <div class="feature-icon bg-light text-muted"><i class="fas fa-headphones"></i></div>
-                    <div class="feature-title">Listening (Coming Soon)</div>
-                    <div class="feature-desc">Tính năng luyện nghe đang được phát triển.</div>
+                <div class="swiss-card p-3 h-100" style="opacity: 0.6;">
+                    <div class="fw-semibold mb-1"><i class="fas fa-headphones me-2 text-secondary"></i>Listening (Sắp ra mắt)</div>
+                    <div class="text-secondary small">Tính năng luyện nghe đang được phát triển.</div>
                 </div>
             </div>
         </div>
-
     </main>
+</div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', async function() {
-            try {
-                const res = await fetch('/api/progress');
-                const json = await res.json();
-                
-                if (json.success) {
-                    const data = json.data;
-                    
-                    // Xử lý hiển thị số liệu
-                    if (data.totalExams === 0) {
-                        // Nếu chưa làm bài nào, hiển thị 0 nhưng nút Start ở trên sẽ lo phần CTA
-                        document.getElementById('totalExams').innerText = '0';
-                        document.getElementById('avgScore').innerText = '0';
-                        document.getElementById('vocabScore').innerText = '0';
-                        document.getElementById('grammarScore').innerText = '0';
-                    } else {
-                        document.getElementById('totalExams').innerText = data.totalExams;
-                        document.getElementById('avgScore').innerText = Math.round(data.averageScore);
-                        
-                        const vocab = data.vocabularyScore !== undefined ? data.vocabularyScore : (data.averageVocabScore || 0);
-                        const grammar = data.grammarScore !== undefined ? data.grammarScore : (data.averageGrammarScore || 0);
-                        
-                        document.getElementById('vocabScore').innerText = Math.round(vocab);
-                        document.getElementById('grammarScore').innerText = Math.round(grammar);
-                    }
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script th:replace="~{fragments/app-shell :: shellScript}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', async function() {
+        try {
+            const res = await fetch('/api/progress');
+            const json = await res.json();
+            if (json.success) {
+                const data = json.data;
+                if (data.totalExams === 0) {
+                    document.getElementById('totalExams').innerText = '0';
+                    document.getElementById('avgScore').innerText = '0';
+                    document.getElementById('vocabScore').innerText = '0';
+                    document.getElementById('grammarScore').innerText = '0';
+                } else {
+                    document.getElementById('totalExams').innerText = data.totalExams;
+                    document.getElementById('avgScore').innerText = Math.round(data.averageScore);
+                    const vocab = data.vocabularyScore !== undefined ? data.vocabularyScore : (data.averageVocabScore || 0);
+                    const grammar = data.grammarScore !== undefined ? data.grammarScore : (data.averageGrammarScore || 0);
+                    document.getElementById('vocabScore').innerText = Math.round(vocab);
+                    document.getElementById('grammarScore').innerText = Math.round(grammar);
                 }
-            } catch (e) { console.error(e); }
-        });
-    </script>
-
+            }
+        } catch (e) { console.error(e); }
+    });
+</script>
 </body>
 </html>
