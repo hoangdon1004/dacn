@@ -276,9 +276,9 @@
         /* --- Question Status Grid --- */
         .questions-grid {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(7, 1fr);
             gap: 6px;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
         }
 
         .question-item {
@@ -435,7 +435,26 @@
                 gap: 10px;
             }
         }
+        /* Swiss Minimalist Overrides */
+        body { background: var(--bg-canvas) !important; font-family: 'Be Vietnam Pro', sans-serif !important; }
+        .header-exam { height: 56px; padding: 0 24px; border-bottom: 1px solid var(--border-subtle) !important; box-shadow: none !important; }
+        .exam-title { font-size: 15px !important; font-weight: 600 !important; color: var(--text-primary) !important; }
+        .timer { font-variant-numeric: tabular-nums; font-size: 15px !important; font-weight: 700 !important; color: var(--text-primary) !important; background: var(--bg-canvas) !important; border: 1px solid var(--border-subtle) !important; border-radius: var(--radius) !important; padding: 5px 12px !important; }
+        .btn-exit { border-radius: var(--radius) !important; background: #fff !important; color: var(--text-primary) !important; border: 1px solid var(--border-strong) !important; font-weight: 500 !important; }
+        .btn-submit { border-radius: var(--radius) !important; background: var(--color-accent) !important; border: 1px solid var(--color-accent) !important; font-weight: 600 !important; }
+        .question-card, .questions-sidebar, .sidebar-stats, .legend { border-radius: var(--radius) !important; box-shadow: none !important; border: 1px solid var(--border-subtle) !important; }
+        .questions-sidebar { border-top: none !important; border-right: none !important; border-bottom: none !important; }
+        .option-label { border-radius: var(--radius) !important; border: 1px solid var(--border-strong) !important; }
+        .option-label:hover { border-color: var(--color-accent) !important; background: var(--bg-subtle) !important; }
+        .option-input:checked + .option-label, .option-label.selected { border-color: var(--color-accent) !important; background: var(--color-accent-tint) !important; }
+        .q-btn { border-radius: var(--radius) !important; font-variant-numeric: tabular-nums; }
+        .q-btn.current, .q-btn.active { background: var(--color-accent) !important; border-color: var(--color-accent) !important; color: #fff !important; }
+        .q-btn.answered { background: var(--color-success) !important; border-color: var(--color-success) !important; color: #fff !important; }
+        .btn-nav { border-radius: var(--radius) !important; border: 1px solid var(--border-strong) !important; background: #fff !important; color: var(--text-primary) !important; }
+        .btn-nav:hover:not(:disabled) { background: var(--bg-subtle) !important; }
+        .progress-bar-answered { background: var(--color-accent) !important; }
     </style>
+    <link th:href="@{/css/swiss-theme.css}" rel="stylesheet">
 </head>
 <body>
     <!-- Header -->
@@ -505,16 +524,16 @@
             <!-- Legend -->
             <div class="legend">
                 <div class="legend-item">
-                    <div class="legend-color" style="background: #28a745;"></div>
-                    <span>Answered</span>
+                    <div class="legend-color" style="background: #15803D;"></div>
+                    <span>Đã trả lời</span>
                 </div>
                 <div class="legend-item">
-                    <div class="legend-color" style="background: #ffc107;"></div>
-                    <span>Unanswered</span>
+                    <div class="legend-color" style="background: #E2E8F0;"></div>
+                    <span>Chưa trả lời</span>
                 </div>
                 <div class="legend-item">
-                    <div class="legend-color" style="background: #667eea;"></div>
-                    <span>Current</span>
+                    <div class="legend-color" style="background: #0369A1;"></div>
+                    <span>Câu hiện tại</span>
                 </div>
             </div>
         </div>
@@ -807,7 +826,7 @@ function displayQuestion(index) {
                 }
             } catch (error) {
                 alert('Error submitting exam: ' + error.message);
-            }
+            } 
         }
 
         // Initialize

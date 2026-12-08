@@ -34,7 +34,10 @@ public class QuestionWebController {
     @GetMapping("/questions/manage") 
     public String manageQuestionsPage(Model model, Authentication auth) {
         User user = getAuthenticatedUser(auth);
+        if (user != null && user.getRole() == User.UserRole.ADMIN) {
+            return "redirect:/admin/questions";
+        }
         model.addAttribute("user", user);
-        return "admin/questions"; 
+        return "user/questions";
     }
 }

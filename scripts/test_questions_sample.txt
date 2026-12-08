@@ -1,0 +1,53 @@
+Skill Type: VOCABULARY
+
+1. The marketing department will _______ a new customer survey next Monday.
+A. [*] conduct
+B. contain
+C. commute
+D. confirm
+Explanation: "conduct a survey" là cụm từ chuẩn mang nghĩa tiến hành khảo sát.
+
+2. All employees are required to submit their travel _______ before Friday afternoon.
+A. receipts
+B. [*] reimbursements
+C. recipes
+D. revisions
+Explanation: "travel reimbursements" nghĩa là hồ sơ hoàn trả chi phí công tác.
+
+========================================
+Skill Type: GRAMMAR
+
+3. Ms. Tanaka _______ the quarterly financial report before the board meeting started.
+A. reviews
+B. is reviewing
+C. [*] had reviewed
+D. will review
+Explanation: Hành động xảy ra trước một mốc thời gian trong quá khứ ("started") dùng thì quá khứ hoàn thành.
+
+4. Neither the manager nor the assistants _______ aware of the schedule change.
+A. was
+B. [*] were
+C. is
+D. has been
+Explanation: Với cấu trúc "Neither A nor B", động từ chia theo chủ ngữ gần nhất ("assistants" - số nhiều).
+
+========================================
+Skill Type: READING
+
+5. Doan_van: Notice to All Staff: The main elevator in Building B will undergo routine maintenance this Saturday from 8:00 AM to 2:00 PM. During this time, please use the service elevator near the east stairwell.
+
+When will the elevator maintenance take place?
+A. On Friday evening
+B. [*] On Saturday morning and early afternoon
+C. On Sunday all day
+D. Next Monday morning
+Explanation: Thông báo ghi rõ bảo trì diễn ra vào thứ Bảy từ 8:00 AM đến 2:00 PM.
+
+6. Doan_van: Notice to All Staff: The main elevator in Building B will undergo routine maintenance this Saturday from 8:00 AM to 2:00 PM. During this time, please use the service elevator near the east stairwell.
+
+What are staff members advised to do during maintenance?
+A. Work from home
+B. Use the west entrance
+C. [*] Take the service elevator near the east stairwell
+D. Contact the building manager
+Explanation: Đoạn văn hướng dẫn nhân viên dùng thang máy dịch vụ gần cầu thang bộ phía đông.

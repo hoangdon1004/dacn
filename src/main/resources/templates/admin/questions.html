@@ -2,400 +2,257 @@
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
-    <link th:href="@{/css/modern.css}" rel="stylesheet">
     <meta charset="UTF-8">
-    <title>Quản Lý Câu Hỏi - MVP TOEIC</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ngân hàng câu hỏi - TOEIC MVP</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        body { background-color: #f5f7fa; font-family: 'Segoe UI', sans-serif; }
-        .main-content { padding: 30px; }
-        .card-table { border: none; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); overflow: hidden; }
-        .btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); border: none; }
-        .table th { background-color: #f8f9fa; font-weight: 600; border-top: none; }
-        /* Sidebar style giống dashboard */
-    </style>
+    <link th:href="@{/css/swiss-theme.css}" rel="stylesheet">
 </head>
 <body>
 
-    <div class="container-fluid mt-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
+<div th:replace="~{fragments/app-shell :: sidebar('admin', 'questions')}"></div>
+
+<div class="app-workspace">
+    <div th:replace="~{fragments/app-shell :: topbar('Ngân hàng câu hỏi')}"></div>
+
+    <main class="app-main">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
             <div>
-                <h2 class="fw-bold text-dark"><i class="fas fa-layer-group me-2"></i>Ngân Hàng Câu Hỏi</h2>
-                <p class="text-muted mb-0">Quản lý danh sách câu hỏi trong hệ thống</p>
+                <h2 class="h4 fw-bold mb-1">Ngân hàng câu hỏi</h2>
+                <p class="text-secondary mb-0">Quản lý ngân hàng chung và duyệt câu hỏi do học viên đóng góp.</p>
             </div>
-            <div>
-                <a href="/dashboard" class="btn btn-outline-secondary me-2"><i class="fas fa-arrow-left"></i> Dashboard</a>
-                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadModal">
-                    <i class="fas fa-cloud-upload-alt me-2"></i>Tải Lên File Word
-                </button>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#uploadModal">
+                <i class="fas fa-cloud-upload-alt me-2"></i>Tải lên câu hỏi
+            </button>
+        </div>
+
+        <div class="swiss-card p-3 mb-3">
+            <div class="row g-2 align-items-center">
+                <div class="col-md-5">
+                    <input type="text" id="questionSearchInput" class="form-control" placeholder="Tìm theo nội dung, người tạo hoặc #ID..." oninput="renderQuestionsTable()">
+                </div>
+                <div class="col-md-3">
+                    <select id="statusFilterSelect" class="form-select" onchange="renderQuestionsTable()">
+                        <option value="">Tất cả trạng thái</option>
+                        <option value="PENDING">Chờ duyệt</option>
+                        <option value="APPROVED">Đã duyệt (chung)</option>
+                        <option value="REJECTED">Đã từ chối</option>
+                        <option value="PRIVATE">Riêng tư (User)</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select id="skillFilterSelect" class="form-select" onchange="renderQuestionsTable()">
+                        <option value="">Tất cả kỹ năng</option>
+                        <option value="VOCABULARY">VOCABULARY</option>
+                        <option value="GRAMMAR">GRAMMAR</option>
+                        <option value="READING">READING</option>
+                    </select>
+                </div>
+                <div class="col-md-2 text-md-end text-secondary small">
+                    Chờ duyệt: <strong id="pendingCount" class="tabular-nums text-warning-emphasis">0</strong>
+                    · Tổng: <strong id="totalQuestionsCount" class="tabular-nums text-dark">0</strong>
+                </div>
             </div>
         </div>
 
-        <div class="card card-table bg-white">
+        <div class="card">
             <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
+                <table class="table table-hover align-middle">
+                    <thead>
                         <tr>
-                            <th width="5%">#ID</th>
-                            <th width="10%">Kỹ năng</th>
-                            <th width="50%">Nội dung câu hỏi</th>
-                            <th width="15%">Đáp án đúng</th>
-                            <th width="10%">Ngày tạo</th>
-                            <th width="10%">Thao tác</th>
+                            <th width="7%">#ID</th>
+                            <th width="11%">Kỹ năng</th>
+                            <th width="36%">Nội dung câu hỏi</th>
+                            <th width="15%">Người tạo</th>
+                            <th width="11%">Trạng thái</th>
+                            <th width="6%" class="text-center">Đáp án</th>
+                            <th width="14%" class="text-end">Thao tác</th>
                         </tr>
                     </thead>
                     <tbody id="questionsTableBody">
-                        <tr><td colspan="6" class="text-center py-4 text-muted">Đang tải dữ liệu...</td></tr>
+                        <tr><td colspan="7" class="text-center py-4 text-muted">Đang tải dữ liệu...</td></tr>
                     </tbody>
                 </table>
             </div>
         </div>
-    </div>
+    </main>
+</div>
 
-    <div class="modal fade" id="uploadModal" tabindex="-1">
+<div class="modal fade" id="uploadModal" tabindex="-1">
     <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header bg-primary text-white">
-                    <h5 class="modal-title"><i class="fas fa-file-word me-2"></i>Tải Lên Câu Hỏi Mới</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-semibold"><i class="fas fa-file-upload me-2 text-secondary"></i>Tải lên câu hỏi mới</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Chọn file câu hỏi (.docx, .txt, .json)</label>
+                    <input type="file" class="form-control" id="examFileInput" accept=".docx,.txt,.json">
+                    <div class="form-text">Câu hỏi Admin tải lên sẽ tự động ở trạng thái Đã duyệt (ngân hàng chung).</div>
                 </div>
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">Chọn file Word (.docx)</label>
-                        <input type="file" class="form-control" id="examFileInput" accept=".docx">
-                        <div class="form-text">Hệ thống sẽ tự động tách câu hỏi và đoạn văn (Doan_van:).</div>
+
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span>Kết quả phân tích</span>
+                        <span id="previewCount" class="badge bg-light text-dark border">0 câu hỏi</span>
                     </div>
-                    
-                    <div class="card bg-light">
-                        <div class="card-header d-flex justify-content-between align-items-center">
-                            <span class="fw-bold">Kết quả phân tích:</span>
-                            <span id="previewCount" class="badge bg-success">0 câu hỏi</span>
-                        </div>
-                        <div class="card-body p-0">
-                            <div id="previewList" style="max-height: 400px; overflow-y: auto;">
-                                <div class="text-center py-5 text-muted">
-                                    <i class="fas fa-file-word fa-3x mb-3"></i>
-                                    <p>Vui lòng chọn file để xem trước...</p>
-                                </div>
+                    <div class="card-body p-0">
+                        <div id="previewList" style="max-height: 400px; overflow-y: auto;">
+                            <div class="text-center py-5 text-muted">
+                                <i class="fas fa-file-word fa-2x mb-2"></i>
+                                <p class="mb-0">Vui lòng chọn file để xem trước...</p>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
-                    <button type="button" class="btn btn-primary" id="uploadConfirmBtn" onclick="uploadFile()" disabled>
-                        <i class="fas fa-save me-2"></i>Lưu vào Ngân hàng
-                    </button>
-                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-primary" id="uploadConfirmBtn" onclick="uploadFile()" disabled>
+                    <i class="fas fa-save me-2"></i>Lưu vào Ngân hàng
+                </button>
             </div>
         </div>
     </div>
+</div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
-    <script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/mammoth/mammoth.browser.min.js"></script>
+<script th:replace="~{fragments/app-shell :: shellScript}"></script>
+<script th:src="@{/js/question-importer.js}"></script>
+<script>
+    window.allQuestionsData = [];
 
+    const STATUS_BADGE = {
+        APPROVED: '<span class="badge bg-success-subtle text-success border border-success-subtle">Đã duyệt</span>',
+        PENDING: '<span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle">Chờ duyệt</span>',
+        REJECTED: '<span class="badge bg-danger-subtle text-danger border border-danger-subtle">Từ chối</span>',
+        PRIVATE: '<span class="badge bg-light text-secondary border">Riêng tư</span>'
+    };
 
-        // 1. Load danh sách câu hỏi khi vào trang
-        document.addEventListener('DOMContentLoaded', loadQuestions);
+    document.addEventListener('DOMContentLoaded', () => {
+        initQuestionFileInput('examFileInput');
+        loadQuestions();
+    });
 
-        async function loadQuestions() {
-            try {
-                const response = await fetch('/api/questions'); 
-                const result = await response.json();
-                const tbody = document.getElementById('questionsTableBody');
-                tbody.innerHTML = '';
-
-                if(result.success && result.data.length > 0) {
-                    result.data.forEach(q => {
-                        const shortContent = q.content.length > 80 ? q.content.substring(0, 80) + '...' : q.content;
-                        const row = `
-                            <tr>
-                                <td><strong>#${q.questionId}</strong></td>
-                                <td><span class="badge bg-info text-dark">${q.skillType}</span></td>
-                                <td>${shortContent}</td>
-                                <td class="fw-bold text-success text-center">${q.correctOption}</td>
-                                <td>${new Date(q.createdAt).toLocaleDateString()}</td>
-                                <td>
-                                    <button class="btn btn-sm btn-outline-danger" onclick="deleteQuestion(${q.questionId})">
-                                        <i class="fas fa-trash"></i>
-                                    </button>
-                                </td>
-                            </tr>`;
-                        tbody.innerHTML += row;
-                    });
-                } else {
-                    tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4">Chưa có câu hỏi nào.</td></tr>';
-                }
-            } catch (e) {
-                console.error(e);
-                tbody.innerHTML = '<tr><td colspan="6" class="text-center py-4 text-danger">Lỗi tải dữ liệu</td></tr>';
-            }
+    async function loadQuestions() {
+        const tbody = document.getElementById('questionsTableBody');
+        try {
+            const response = await fetch('/api/questions');
+            const result = await response.json();
+            window.allQuestionsData = (result.success && Array.isArray(result.data)) ? result.data : [];
+            const pending = window.allQuestionsData.filter(q => q.status === 'PENDING').length;
+            document.getElementById('pendingCount').textContent = pending;
+            renderQuestionsTable();
+        } catch (e) {
+            console.error(e);
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-danger">Lỗi tải dữ liệu</td></tr>';
         }
+    }
 
-        // 2. Hàm Xử lý File Word
-        document.getElementById('examFileInput').addEventListener('change', async function(e) {
-            const file = e.target.files[0];
-            if(!file) return;
+    function renderQuestionsTable() {
+        const tbody = document.getElementById('questionsTableBody');
+        const keyword = (document.getElementById('questionSearchInput')?.value || '').trim().toLowerCase();
+        const skillFilter = document.getElementById('skillFilterSelect')?.value || '';
+        const statusFilter = document.getElementById('statusFilterSelect')?.value || '';
 
-            const arrayBuffer = await file.arrayBuffer();
-            const result = await mammoth.extractRawText({ arrayBuffer: arrayBuffer });
-            const text = result.value;
-
-            // Gọi hàm parse (Copy hàm parseQuestionsFromText chuẩn của bạn vào đây)
-            const questions = parseQuestionsFromText(text);
-            
-            // Hiển thị preview
-            const preview = document.getElementById('filePreview');
-            preview.innerHTML = `<div class="alert alert-success">Đã tìm thấy <strong>${questions.length}</strong> câu hỏi!</div>`;
-            
-            // Lưu biến toàn cục để upload
-            window.parsedQuestionsData = questions;
-            document.getElementById('uploadConfirmBtn').disabled = false;
+        const filtered = window.allQuestionsData.filter(q => {
+            const qStatus = q.status || 'APPROVED';
+            const matchSkill = !skillFilter || q.skillType === skillFilter;
+            const matchStatus = !statusFilter || qStatus === statusFilter;
+            const matchText = !keyword ||
+                String(q.questionId).includes(keyword) ||
+                (q.content || '').toLowerCase().includes(keyword) ||
+                (q.createdBy || '').toLowerCase().includes(keyword);
+            return matchSkill && matchStatus && matchText;
         });
 
-        // 3. Hàm Upload (Gửi JSON)
-        async function uploadFile() {
-            if (!window.parsedQuestionsData) return;
+        document.getElementById('totalQuestionsCount').textContent = filtered.length;
+        tbody.innerHTML = '';
 
-            const btn = document.getElementById('uploadConfirmBtn');
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Đang lưu...';
+        if (filtered.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="7" class="text-center py-4 text-muted">Không có câu hỏi phù hợp.</td></tr>';
+            return;
+        }
 
-            try {
-                const response = await fetch('/api/questions/batch-create', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(window.parsedQuestionsData)
-                });
-                
-                if(response.ok) {
-                // Giả sử API trả về message: "Hoàn tất! Đã thêm 0 câu mới. Bỏ qua 46 câu trùng lặp."
-                const res = await response.json(); 
-                
-                // Hiển thị thông báo chi tiết từ Server
-                alert(res.message); 
-                
+        filtered.forEach(q => {
+            const shortContent = q.content.length > 80 ? q.content.substring(0, 80) + '...' : q.content;
+            const status = q.status || 'APPROVED';
+            const approveBtns = status === 'PENDING'
+                ? `<button class="btn btn-sm btn-outline-success me-1" onclick="updateQuestionStatus(${q.questionId}, 'APPROVED')" title="Duyệt vào ngân hàng chung"><i class="fas fa-check"></i></button>
+                   <button class="btn btn-sm btn-outline-warning me-1" onclick="updateQuestionStatus(${q.questionId}, 'REJECTED')" title="Từ chối"><i class="fas fa-times"></i></button>`
+                : '';
+
+            tbody.innerHTML += `
+                <tr>
+                    <td class="fw-semibold text-secondary">#${q.questionId}</td>
+                    <td><span class="badge bg-light text-dark border">${escapeHtml(q.skillType)}</span></td>
+                    <td>${escapeHtml(shortContent)}</td>
+                    <td class="text-secondary small">${escapeHtml(q.createdBy || '-')}</td>
+                    <td>${STATUS_BADGE[status] || STATUS_BADGE.APPROVED}</td>
+                    <td class="fw-semibold text-center" style="color: var(--color-success);">${escapeHtml(q.correctOption)}</td>
+                    <td class="text-end text-nowrap">
+                        ${approveBtns}
+                        <button class="btn btn-sm btn-outline-danger" onclick="deleteQuestion(${q.questionId})" title="Xóa câu hỏi">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>`;
+        });
+    }
+
+    async function updateQuestionStatus(id, status) {
+        try {
+            const response = await fetch(`/api/questions/${id}/status?status=${status}`, { method: 'PUT' });
+            const res = await response.json();
+            if (!res.success) alert(res.message || 'Không thể cập nhật trạng thái');
+            loadQuestions();
+        } catch (e) {
+            console.error(e);
+            alert('Lỗi kết nối Server');
+        }
+    }
+
+    async function uploadFile() {
+        if (!window.parsedQuestionsData || window.parsedQuestionsData.length === 0) {
+            alert('Vui lòng chọn file có câu hỏi hợp lệ!');
+            return;
+        }
+
+        const btn = document.getElementById('uploadConfirmBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin me-1"></i> Đang lưu...';
+
+        try {
+            const response = await fetch('/api/questions/batch-create', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(window.parsedQuestionsData)
+            });
+            const res = await response.json();
+            if (response.ok) {
+                alert(res.message || 'Lưu thành công!');
                 bootstrap.Modal.getInstance(document.getElementById('uploadModal')).hide();
                 loadQuestions();
             } else {
-                    alert("Lỗi khi lưu dữ liệu");
-                }
-            } catch (e) {
-                alert("Lỗi kết nối Server");
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-save me-2"></i>Lưu vào Ngân hàng';
+                alert('Lỗi: ' + (res.message || response.statusText));
             }
+        } catch (e) {
+            console.error('Upload error:', e);
+            alert('Lỗi kết nối Server: ' + e.message);
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-save me-2"></i>Lưu vào Ngân hàng';
         }
-        
-        // 4. Hàm Xóa
-        async function deleteQuestion(id) {
-            if(!confirm("Bạn có chắc muốn xóa câu này?")) return;
-            await fetch(`/api/questions/${id}`, { method: 'DELETE' });
-            loadQuestions();
-        }
+    }
 
-        // --- DÁN HÀM parseQuestionsFromText CHUẨN VÀO ĐÂY ---
-        function parseQuestionsFromText(text) {
-
-            // Tạm thời demo:
-            const questions = []; 
-            // Logic parse thực tế...
-            // Nhớ trả về list object đúng format DTO
-            return questions; 
-        }
-
-
-
-        // ... (Giữ nguyên các hàm loadQuestions, uploadFile cũ) ...
-
-        // --- 1. SỬA LẠI SỰ KIỆN CHỌN FILE ---
-        document.getElementById('examFileInput').addEventListener('change', async function(e) {
-            const file = e.target.files[0];
-            if(!file) return;
-
-            const arrayBuffer = await file.arrayBuffer();
-            const result = await mammoth.extractRawText({ arrayBuffer: arrayBuffer });
-            const text = result.value;
-
-            // Gọi hàm parse (Hàm này bạn đã có ở bước trước)
-            const questions = parseQuestionsFromText(text);
-            
-            // Lưu vào biến toàn cục
-            window.parsedQuestionsData = questions;
-            
-            // GỌI HÀM RENDER MỚI
-            renderPreviewList();
-        });
-
-        // --- 2. HÀM HIỂN THỊ DANH SÁCH (MỚI) ---
-        function renderPreviewList() {
-            const listContainer = document.getElementById('previewList');
-            const countBadge = document.getElementById('previewCount');
-            const uploadBtn = document.getElementById('uploadConfirmBtn');
-            
-            const questions = window.parsedQuestionsData || [];
-            
-            // Cập nhật số lượng
-            countBadge.textContent = `${questions.length} câu hỏi`;
-            
-            // Bật/Tắt nút Lưu
-            uploadBtn.disabled = questions.length === 0;
-
-            if (questions.length === 0) {
-                listContainer.innerHTML = '<div class="text-center py-4 text-muted">Danh sách trống</div>';
-                return;
-            }
-
-            // Render từng dòng
-            let html = '<ul class="list-group list-group-flush">';
-            
-            questions.forEach((q, index) => {
-                // Kiểm tra xem câu này có đoạn văn không
-                const hasPassage = q.passage && q.passage.length > 0;
-                const passageBadge = hasPassage ? '<span class="badge bg-info me-2">Có đoạn văn</span>' : '';
-                
-                html += `
-                    <li class="list-group-item d-flex justify-content-between align-items-start">
-                        <div class="ms-2 me-auto" style="max-width: 85%;">
-                            <div class="fw-bold mb-1">
-                                <span class="badge bg-secondary me-1">#${q.number}</span>
-                                ${passageBadge}
-                                ${q.type}
-                            </div>
-                            <div class="text-truncate" title="${q.text}">
-                                ${q.text}
-                            </div>
-                            <small class="text-muted">
-                                A: ${q.options[0]?.text || ''} | 
-                                B: ${q.options[1]?.text || ''} ...
-                            </small>
-                        </div>
-                        
-                        <button class="btn btn-sm btn-outline-danger ms-2" onclick="removeQuestionFromPreview(${index})" title="Bỏ câu này">
-                            <i class="fas fa-times"></i>
-                        </button>
-                    </li>
-                `;
-            });
-            
-            html += '</ul>';
-            listContainer.innerHTML = html;
-        }
-
-        // --- 3. HÀM XÓA CÂU HỎI KHỎI LIST PREVIEW (MỚI) ---
-        function removeQuestionFromPreview(index) {
-            if (!window.parsedQuestionsData) return;
-
-            // Xóa phần tử tại vị trí index
-            window.parsedQuestionsData.splice(index, 1);
-            
-            // Render lại danh sách sau khi xóa
-            renderPreviewList();
-        }
-        
-        // --- HÀM PHÂN TÍCH FILE WORD/TEXT (CORE LOGIC) ---
-        function parseQuestionsFromText(text) {
-            const questions = [];
-            
-            // 1. Chuẩn hóa văn bản: Xử lý xuống dòng để dễ cắt chuỗi
-            const processedText = '\n' + text.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
-
-            // 2. Cắt văn bản thành từng khối dựa vào Số thứ tự câu hỏi (VD: "1.", "42.")
-            // Regex: Tìm dấu xuống dòng (\n) + Số (\d+) + Dấu chấm (\.) + Khoảng trắng
-            const questionBlocks = processedText.split(/\n(?=\d+\.\s)/).filter(s => s.trim());
-
-            // Biến lưu trữ đoạn văn hiện tại (dùng chung cho các câu hỏi thuộc cùng 1 bài đọc)
-            let currentPassage = ""; 
-
-            for (const block of questionBlocks) {
-                // Kiểm tra xem khối này có bắt đầu bằng số không (để lọc bỏ rác)
-                const matchNumber = block.trim().match(/^(\d+)\.\s/);
-                if (!matchNumber) continue;
-
-                const questionNumber = parseInt(matchNumber[1], 10);
-                
-                // --- LOGIC XỬ LÝ "Doan_van:" ---
-                let contentToParse = block;
-
-                // Kiểm tra xem trong câu này có chứa từ khóa "Doan_van:" không
-                // (Không phân biệt hoa thường)
-                const passageSplitRegex = /Doan_van:\s*/i;
-                
-                if (passageSplitRegex.test(contentToParse)) {
-                    // Nếu tìm thấy, tách khối này làm 2 phần
-                    const splitParts = contentToParse.split(passageSplitRegex);
-                    
-                    // Phần 1: Nội dung thuộc về câu hỏi (thường là rỗng hoặc phần thừa của câu trước)
-                    // Nhưng quan trọng là ta đã tách được Đoạn văn ra.
-                    // Trong một số trường hợp, người dùng đặt Doan_van ngay sau số thứ tự câu.
-                    // Ví dụ: "41. Doan_van: ..." -> contentToParse sẽ bị cắt bớt.
-                    
-                    // Phần 2: Nội dung ĐOẠN VĂN MỚI
-                    if (splitParts[1]) {
-                        currentPassage = splitParts[1].trim();
-                    }
-                    
-                    // Loại bỏ phần đoạn văn khỏi nội dung câu hỏi để tránh bị lưu trùng
-                    // (Chỉ giữ lại phần trước Doan_van nếu có)
-                    contentToParse = splitParts[0]; 
-                }
-                // --------------------------------
-
-                // 3. Tách nội dung câu hỏi và đáp án
-                // Bỏ số thứ tự ở đầu (VD: "1. ")
-                let rawContent = contentToParse.replace(/^(\d+)\.\s/, '').trim();
-
-                // Regex tìm đáp án A, B, C, D
-                // Điều kiện: Ký tự A-D + dấu chấm + nằm đầu dòng HOẶC có khoảng trắng phía trước
-                const parts = rawContent.split(/(?:\n|\s)([A-D]\.)\s/);
-
-                // Phần tử đầu tiên là nội dung câu hỏi
-                const questionText = parts[0].trim();
-                const options = [];
-
-                // Các phần tử tiếp theo là cặp [Label, Nội dung] (VD: "A.", "nội dung A")
-                for (let i = 1; i < parts.length; i += 2) {
-                    if (i + 1 < parts.length) {
-                        const label = parts[i].replace('.', ''); // Lấy "A", "B"...
-                        const content = parts[i+1].trim();
-                        options.push({
-                            label: label,
-                            text: content
-                        });
-                    }
-                }
-
-                // 4. Xác định loại câu hỏi (Trắc nghiệm hay Điền từ)
-                let type = 'UNASSIGNED';
-                if (options.length >= 2) {
-                    type = 'MULTIPLE_CHOICE';
-                } else if (questionText.includes('---') || questionText.includes('___')) {
-                    type = 'FILL_IN_BLANK'; 
-                }
-
-                // 5. Đóng gói dữ liệu (DTO)
-                // Chỉ thêm vào danh sách nếu lấy được nội dung câu hỏi
-                if (questionText.length > 0 || options.length > 0) {
-                    questions.push({
-                        number: questionNumber,
-                        text: questionText,       // Nội dung câu hỏi
-                        options: options,         // Danh sách đáp án
-                        type: type,
-                        passage: currentPassage   // Gắn đoạn văn (nếu có)
-                    });
-                }
-            }
-
-            // *** QUAN TRỌNG: Lưu kết quả vào biến toàn cục để hàm uploadFile sử dụng ***
-            window.parsedQuestionsData = questions;
-            
-            console.log("Đã phân tích xong:", questions); // Log ra console để debug nếu cần
-            return questions;
-        }
-    </script>
-
+    async function deleteQuestion(id) {
+        if (!confirm('Bạn có chắc muốn xóa câu này?')) return;
+        await fetch(`/api/questions/${id}`, { method: 'DELETE' });
+        loadQuestions();
+    }
+</script>
 </body>
 </html>

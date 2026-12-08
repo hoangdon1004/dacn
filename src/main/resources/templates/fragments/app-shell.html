@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+
+<div th:fragment="sidebar(role, activePage)">
+    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleAppSidebar(false)"></div>
+    <aside id="appSidebar" class="app-sidebar">
+        <a class="sidebar-brand" th:href="${role == 'admin'} ? @{/admin/dashboard} : @{/dashboard}">
+            <span>TOEIC<span style="color: var(--color-accent);">.MVP</span></span>
+            <span class="badge bg-light text-secondary border" style="font-size: 10px;"
+                  th:text="${role == 'admin'} ? 'ADMIN' : 'HỌC VIÊN'">APP</span>
+        </a>
+
+        <nav class="sidebar-nav">
+            <th:block th:if="${role == 'admin'}">
+                <div class="nav-section-label">Quản trị</div>
+                <a class="nav-item-link" th:href="@{/admin/dashboard}"
+                   th:classappend="${activePage == 'dashboard'} ? 'active'">
+                    <i class="fas fa-chart-line"></i><span>Tổng quan</span>
+                </a>
+                <a class="nav-item-link" th:href="@{/admin/questions}"
+                   th:classappend="${activePage == 'questions'} ? 'active'">
+                    <i class="fas fa-layer-group"></i><span>Ngân hàng câu hỏi</span>
+                </a>
+                <a class="nav-item-link" th:href="@{/admin/exams}"
+                   th:classappend="${activePage == 'exams'} ? 'active'">
+                    <i class="fas fa-file-alt"></i><span>Quản lý đề thi</span>
+                </a>
+            </th:block>
+
+            <th:block th:if="${role == 'user'}">
+                <div class="nav-section-label">Học tập</div>
+                <a class="nav-item-link" th:href="@{/dashboard}"
+                   th:classappend="${activePage == 'dashboard'} ? 'active'">
+                    <i class="fas fa-home"></i><span>Tổng quan</span>
+                </a>
+                <a class="nav-item-link" th:href="@{/exam/start}"
+                   th:classappend="${activePage == 'exam'} ? 'active'">
+                    <i class="fas fa-pen-to-square"></i><span>Thi thử TOEIC</span>
+                </a>
+                <a class="nav-item-link" th:href="@{/adaptive/exercise}"
+                   th:classappend="${activePage == 'adaptive'} ? 'active'">
+                    <i class="fas fa-sliders"></i><span>Luyện tập thích ứng</span>
+                </a>
+                <div class="nav-section-label">Theo dõi</div>
+                <a class="nav-item-link" th:href="@{/progress}"
+                   th:classappend="${activePage == 'progress'} ? 'active'">
+                    <i class="fas fa-chart-bar"></i><span>Tiến độ học tập</span>
+                </a>
+                <a class="nav-item-link" th:href="@{/exam/history}"
+                   th:classappend="${activePage == 'history'} ? 'active'">
+                    <i class="fas fa-clock-rotate-left"></i><span>Lịch sử làm bài</span>
+                </a>
+                <a class="nav-item-link" th:href="@{/questions/manage}"
+                   th:classappend="${activePage == 'contribute'} ? 'active'">
+                    <i class="fas fa-cloud-upload-alt"></i><span>Đóng góp câu hỏi</span>
+                </a>
+            </th:block>
+        </nav>
+
+        <div class="p-3 border-top" style="border-color: var(--border-subtle) !important;">
+            <form th:action="@{/logout}" method="post" class="m-0">
+                <button type="submit" class="btn btn-outline-secondary btn-sm w-100 d-flex align-items-center justify-content-center gap-2">
+                    <i class="fas fa-sign-out-alt"></i><span>Đăng xuất</span>
+                </button>
+            </form>
+        </div>
+    </aside>
+</div>
+
+<header th:fragment="topbar(pageTitle)" class="app-topbar">
+    <div class="d-flex align-items-center gap-3">
+        <button type="button" class="btn btn-outline-secondary btn-sm d-lg-none" onclick="toggleAppSidebar()" aria-label="Mở menu">
+            <i class="fas fa-bars"></i>
+        </button>
+        <h1 class="h6 mb-0 fw-semibold" style="color: var(--text-primary);" th:text="${pageTitle}">Dashboard</h1>
+    </div>
+    <div class="d-flex align-items-center gap-3">
+        <span class="text-secondary small d-none sm-inline d-sm-inline">
+            <i class="fas fa-user-circle me-1"></i>
+            <span sec:authentication="name" th:text="${username != null ? username : #authentication.name}">User</span>
+        </span>
+    </div>
+</header>
+
+<script th:fragment="shellScript">
+    function toggleAppSidebar(force) {
+        const sidebar = document.getElementById('appSidebar');
+        const backdrop = document.getElementById('sidebarBackdrop');
+        if (!sidebar || !backdrop) return;
+        const open = typeof force === 'boolean' ? force : !sidebar.classList.contains('open');
+        sidebar.classList.toggle('open', open);
+        backdrop.classList.toggle('open', open);
+    }
+</script>
+
+</body>
+</html>

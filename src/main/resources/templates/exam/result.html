@@ -1,599 +1,209 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
-    <link th:href="@{/css/modern.css}" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Exam Result - MVP TOEIC</title>
+    <title>Kết quả bài thi - TOEIC MVP</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.css">
+    <link th:href="@{/css/swiss-theme.css}" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
-    <link th:href="@{/css/style.css}" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: #f5f7fa;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            padding: 40px 20px;
-        }
-
-        .result-container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        /* --- Header --- */
-        .result-header {
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .result-header h1 {
-            font-size: 36px;
-            font-weight: 700;
-            color: #1c1e21;
-            margin-bottom: 10px;
-        }
-
-        .result-header p {
-            font-size: 18px;
-            color: #606770;
-        }
-
-        /* --- Score Card --- */
-        .score-card {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 40px;
-            border-radius: 12px;
-            text-align: center;
-            margin-bottom: 30px;
-            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.3);
-        }
-
-        .score-card h2 {
-            font-size: 48px;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .score-card p {
-            font-size: 18px;
-            opacity: 0.95;
-            margin: 5px 0;
-        }
-
-        /* --- Skill Cards --- */
-        .skill-analysis {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 20px;
-            margin-bottom: 40px;
-        }
-
-        .skill-card {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-            border-left: 4px solid #667eea;
-            transition: transform 0.2s ease;
-        }
-
-        .skill-card:hover {
-            transform: translateY(-4px);
-        }
-
-        .skill-name {
-            font-size: 16px;
-            font-weight: 700;
-            color: #1c1e21;
-            margin-bottom: 15px;
-        }
-
-        .skill-score {
-            font-size: 36px;
-            font-weight: 700;
-            color: #667eea;
-            margin-bottom: 8px;
-        }
-
-        .skill-stats {
-            font-size: 14px;
-            color: #606770;
-            margin-bottom: 12px;
-        }
-
-        .progress {
-            height: 8px;
-            background: #ddd;
-            border-radius: 4px;
-            overflow: hidden;
-            margin-bottom: 10px;
-        }
-
-        .progress-bar {
-            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
-            height: 100%;
-        }
-
-        .skill-status {
-            font-size: 12px;
-            font-weight: 600;
-            padding: 6px 12px;
-            border-radius: 20px;
-            display: inline-block;
-        }
-
-        .status-excellent {
-            background: #d4edda;
-            color: #155724;
-        }
-
-        .status-good {
-            background: #cfe2ff;
-            color: #084298;
-        }
-
-        .status-need-improvement {
-            background: #f8d7da;
-            color: #842029;
-        }
-
-        /* --- Charts Section --- */
-        .charts-section {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 30px;
-            margin-bottom: 40px;
-        }
-
-        .chart-card {
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-        }
-
-        .chart-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: #1c1e21;
-            margin-bottom: 20px;
-        }
-
-        /* --- Answer Details --- */
-        .answers-section {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-            margin-bottom: 40px;
-        }
-
-        .answers-section h2 {
-            font-size: 22px;
-            font-weight: 700;
-            color: #1c1e21;
-            margin-bottom: 25px;
-        }
-
-        .answer-item {
-            padding: 20px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            background: #f8f9fa;
-        }
-
-        .answer-item.correct {
-            border-color: #28a745;
-            background: #d4edda;
-        }
-
-        .answer-item.incorrect {
-            border-color: #dc3545;
-            background: #f8d7da;
-        }
-
-        .answer-number {
-            font-weight: 700;
-            color: #1c1e21;
-            margin-bottom: 8px;
-            font-size: 15px;
-        }
-
-        .answer-content {
-            font-size: 14px;
-            color: #606770;
-            line-height: 1.6;
-            margin-bottom: 10px;
-        }
-
-        .answer-comparison {
-            display: flex;
-            gap: 30px;
-            flex-wrap: wrap;
-            font-size: 14px;
-        }
-
-        .answer-col {
-            flex: 1;
-            min-width: 150px;
-        }
-
-        .answer-label {
-            color: #606770;
-            font-weight: 600;
-            margin-bottom: 4px;
-        }
-
-        .answer-value {
-            color: #1c1e21;
-            font-weight: 700;
-        }
-
-        /* --- Action Buttons --- */
-        .action-buttons {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn-action {
-            padding: 12px 30px;
-            border-radius: 6px;
-            font-weight: 600;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.2s ease;
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn-primary-custom {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-        }
-
-        .btn-primary-custom:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
-            color: white;
-            text-decoration: none;
-        }
-
-        .btn-secondary-custom {
-            background: white;
-            color: #667eea;
-            border: 2px solid #667eea;
-        }
-
-        .btn-secondary-custom:hover {
-            background: #667eea;
-            color: white;
-        }
-
-        /* --- Responsive --- */
-        @media (max-width: 768px) {
-            body {
-                padding: 20px 10px;
-            }
-
-            .score-card {
-                padding: 30px 20px;
-            }
-
-            .score-card h2 {
-                font-size: 36px;
-            }
-
-            .skill-analysis {
-                grid-template-columns: 1fr;
-            }
-
-            .charts-section {
-                grid-template-columns: 1fr;
-            }
-
-            .answer-comparison {
-                flex-direction: column;
-                gap: 10px;
-            }
-
-            .action-buttons {
-                flex-direction: column;
-            }
-
-            .btn-action {
-                width: 100%;
-                justify-content: center;
-            }
-        }
-
-
-        /* --- REVIEW QUESTION STYLES --- */
-        .review-card {
-            background: white;
-            border: 1px solid #e3e6f0;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            overflow: hidden;
-            transition: box-shadow 0.2s;
-        }
-        .review-card:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
-
-        .review-header {
-            padding: 15px 20px;
-            border-bottom: 1px solid #e3e6f0;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: 700;
-        }
-        .review-header.correct { background-color: #d1fae5; color: #065f46; } /* Xanh lá nhạt */
-        .review-header.incorrect { background-color: #fee2e2; color: #991b1b; } /* Đỏ nhạt */
-
-        .review-body { padding: 20px; }
-
-        .question-text-review {
-            font-size: 1.05rem;
-            color: #2d3748;
-            margin-bottom: 20px;
-            white-space: pre-line; /* Giữ nguyên xuống dòng của đoạn văn */
-            line-height: 1.6;
-        }
-
-        .answer-box {
-            display: flex;
-            gap: 20px;
-            margin-bottom: 20px;
-            flex-wrap: wrap;
-        }
-
-        .ans-tag {
-            flex: 1;
-            padding: 15px;
-            border-radius: 8px;
-            border: 2px solid #eee;
-            text-align: center;
-        }
-
-        .ans-tag.user-choice { border-color: #4e73df; background: #f0f4ff; }
-        .ans-tag.correct-choice { border-color: #1cc88a; background: #f0fff4; }
-        .ans-tag.wrong-choice { border-color: #e74a3b; background: #fff5f5; }
-
-        .explanation-box {
-            background-color: #fff3cd;
-            border: 1px solid #ffeeba;
-            color: #856404;
-            padding: 15px;
-            border-radius: 8px;
-            font-size: 0.95rem;
-        }
-
-        /* (Giữ nguyên CSS cũ của bạn) */
-        body { background: #f5f7fa; padding: 40px 20px; font-family: system-ui, -apple-system, sans-serif; }
-        .result-container { max-width: 1000px; margin: 0 auto; }
-        .score-card { background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 40px; border-radius: 15px; text-align: center; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4); }
-        .total-score { font-size: 64px; font-weight: 800; margin: 0; }
-        .skill-card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; border-left: 5px solid #667eea; }
-        .skill-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .skill-name { font-weight: 700; font-size: 18px; color: #333; }
-        .skill-score { font-weight: 800; color: #667eea; font-size: 20px; }
-        .progress { height: 10px; border-radius: 5px; background-color: #e9ecef; }
-        .progress-bar { background-color: #667eea; }
-        .answer-item { background: white; border: 1px solid #eee; padding: 15px; margin-bottom: 10px; border-radius: 8px; }
-        .answer-item.correct { border-left: 5px solid #28a745; }
-        .answer-item.incorrect { border-left: 5px solid #dc3545; }
-        .badge-correct { background-color: #d4edda; color: #155724; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
-        .badge-incorrect { background-color: #f8d7da; color: #721c24; padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .review-header { padding: 12px 18px; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 13.5px; }
+        .review-header.correct { background: #F0FDF4; color: var(--color-success); }
+        .review-header.incorrect { background: #FEF2F2; color: var(--color-danger); }
+        .ans-tag { padding: 10px 14px; border-radius: var(--radius); border: 1px solid var(--border-subtle); background: var(--bg-canvas); }
+        .ans-tag.correct-choice { background: #F0FDF4; border-color: #BBF7D0; }
+        .ans-tag.wrong-choice { background: #FEF2F2; border-color: #FECACA; color: var(--color-danger); }
+        .explanation-box { background: #FFFBEB; border: 1px solid #FDE68A; border-radius: var(--radius); padding: 12px 14px; color: #78350F; font-size: 13.5px; }
     </style>
 </head>
 <body>
-    <div class="result-container">
-        <div class="result-header">
-            <h1>📊 Exam Results</h1>
-            <p>Here's your detailed exam performance analysis</p>
+
+<div th:replace="~{fragments/app-shell :: sidebar('user', 'history')}"></div>
+
+<div class="app-workspace">
+    <div th:replace="~{fragments/app-shell :: topbar('Kết quả bài thi')}"></div>
+
+    <main class="app-main">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+                <h2 class="h4 fw-bold mb-1">Phân tích kết quả bài thi</h2>
+                <p class="text-secondary mb-0">Xem lại điểm số theo kỹ năng và đáp án chi tiết từng câu.</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a th:href="@{/exam/history}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-1"></i> Lịch sử thi
+                </a>
+                <a th:href="@{/exam/take}" class="btn btn-primary">
+                    <i class="fas fa-play me-1"></i> Thi lại đề mới
+                </a>
+            </div>
         </div>
 
-        <div class="score-card">
-            <h2>
-                <span th:text="${result.totalScore}">0</span>/100
-            </h2>
-            <p>Total Score</p>
-            <p style="font-size: 16px; opacity: 0.9;">
-                <i class="fas fa-clock"></i> Duration: 
-                <span th:text="${result.durationSeconds / 60}">0</span> minutes
-            </p>
-        </div>
-
-        <div class="skill-analysis">
-            <th:block th:if="${result.analysis != null and result.analysis.skillAnalysis != null}">
-                <div th:each="skill : ${result.analysis.skillAnalysis}" class="skill-card">
-                    <div class="skill-name" th:text="${skill.skillType}">Skill Name</div>
-                    <div class="skill-score" th:text="${#numbers.formatDecimal(skill.accuracy, 1, 1) + '%'}">0.0%</div>
-                    <div class="skill-stats">
-                        <span th:text="${skill.correct}">0</span>/<span th:text="${skill.total}">0</span> correct
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="kpi-card">
+                    <div class="kpi-label">Tổng điểm</div>
+                    <p class="kpi-value" style="color: var(--color-accent);">
+                        <span th:text="${result.totalScore}">0</span><span class="fs-6 fw-normal text-secondary">/100</span>
+                    </p>
+                    <div class="kpi-meta">
+                        <i class="far fa-clock me-1"></i> Thời gian: <span th:text="${result.durationSeconds / 60}">0</span> phút
                     </div>
-                    
-                    <div class="progress">
-                        <div class="progress-bar" role="progressbar" 
-                             th:style="'width: ' + ${skill.accuracy} + '%'"
-                             th:aria-valuenow="${skill.accuracy}" aria-valuemin="0" aria-valuemax="100">
+                </div>
+            </div>
+
+            <th:block th:if="${result.analysis != null and result.analysis.skillAnalysis != null}">
+                <div th:each="skill : ${result.analysis.skillAnalysis}" class="col-md">
+                    <div class="kpi-card">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="kpi-label mb-0" th:text="${skill.skillType}">Skill</span>
+                            <span th:if="${skill.accuracy >= 80}" class="badge bg-success-subtle text-success border border-success-subtle">Tốt</span>
+                            <span th:if="${skill.accuracy >= 60 and skill.accuracy < 80}" class="badge bg-light text-dark border">Khá</span>
+                            <span th:if="${skill.accuracy < 60}" class="badge bg-danger-subtle text-danger border border-danger-subtle">Cần cải thiện</span>
+                        </div>
+                        <p class="kpi-value" th:text="${#numbers.formatDecimal(skill.accuracy, 1, 1) + '%'}">0.0%</p>
+                        <div class="progress mt-2" style="height: 6px; border-radius: 2px;">
+                            <div class="progress-bar" role="progressbar" style="background-color: var(--color-accent);"
+                                 th:style="'width: ' + ${skill.accuracy} + '%; background-color: var(--color-accent);'"
+                                 th:aria-valuenow="${skill.accuracy}" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                        <div class="kpi-meta">
+                            <span th:text="${skill.correct}">0</span>/<span th:text="${skill.total}">0</span> câu đúng
                         </div>
                     </div>
-
-                    <div th:if="${skill.accuracy >= 80}" class="skill-status status-excellent">Excellent</div>
-                    <div th:if="${skill.accuracy >= 60 and skill.accuracy < 80}" class="skill-status status-good">Good</div>
-                    <div th:if="${skill.accuracy < 60}" class="skill-status status-need-improvement">Need Improvement</div>
                 </div>
             </th:block>
-            
-            <p th:if="${result.analysis == null or result.analysis.skillAnalysis == null}" class="text-center w-100 text-muted">
-                No skill analysis available.
-            </p>
         </div>
 
-        <div class="charts-section">
-            <div class="chart-card">
-                <div class="chart-title">Answer Distribution</div>
-                <canvas id="answerChart"></canvas>
-            </div>
-            <div class="chart-card">
-                <div class="chart-title">Performance by Skill</div>
-                <canvas id="skillChart"></canvas>
-            </div>
-        </div>
-
-        <div class="answers-section">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h2 class="mb-0"><i class="fas fa-search-plus text-primary me-2"></i>Chi Tiết Bài Làm</h2>
-                <span class="badge bg-secondary">Xem lại toàn bộ câu hỏi</span>
-            </div>
-
-            <div id="answersList">
-                <div th:each="ans, stat : ${result.answerDetails}" class="review-card">
-                    
-                    <div class="review-header" 
-                         th:classappend="${ans.isCorrect} ? 'correct' : 'incorrect'">
-                        <div>
-                            <i class="fas" th:classappend="${ans.isCorrect} ? 'fa-check-circle' : 'fa-times-circle'"></i>
-                            Câu <span th:text="${stat.count}">1</span>
-                        </div>
-                        <span th:text="${ans.skillType}">READING</span>
-                    </div>
-
-                    <div class="review-body">
-                        <div class="question-text-review">
-                            <span th:utext="${#strings.replace(ans.questionContent, 'Doan_van:', '<b>[Reading Passage]</b><br>')}">
-                                Nội dung câu hỏi...
-                            </span>
-                        </div>
-
-                        <div class="answer-box">
-                            <div class="ans-tag" 
-                                 th:classappend="${ans.isCorrect} ? 'correct-choice' : 'wrong-choice'">
-                                <small class="d-block text-muted fw-bold">BẠN CHỌN</small>
-                                <h4 class="mb-0 fw-bold" th:text="${ans.selectedOption ?: 'Bỏ qua'}">A</h4>
-                            </div>
-
-                            <div class="ans-tag correct-choice">
-                                <small class="d-block text-muted fw-bold">ĐÁP ÁN ĐÚNG</small>
-                                <h4 class="mb-0 fw-bold text-success" th:text="${ans.correctOption}">B</h4>
-                            </div>
-                        </div>
-
-                        <div th:if="${ans.explanation != null && !#strings.isEmpty(ans.explanation)}" 
-                             class="explanation-box">
-                            <div class="fw-bold mb-1"><i class="fas fa-lightbulb me-1"></i> Giải thích:</div>
-                            <span th:text="${ans.explanation}">Tại sao lại chọn đáp án này...</span>
-                        </div>
-                        
-                        <div th:if="${ans.explanation == null || #strings.isEmpty(ans.explanation)}" 
-                             class="text-muted small fst-italic text-center">
-                             (Chưa có giải thích cho câu này)
-                        </div>
+        <div class="row g-3 mb-4">
+            <div class="col-md-5">
+                <div class="card h-100">
+                    <div class="card-header">Phân bố đúng / sai</div>
+                    <div class="card-body d-flex align-items-center justify-content-center" style="max-height: 280px;">
+                        <canvas id="answerChart"></canvas>
                     </div>
                 </div>
-                
-                <p th:if="${#lists.isEmpty(result.answerDetails)}" class="text-center text-muted py-5">
-                    Không có dữ liệu chi tiết.
-                </p>
+            </div>
+            <div class="col-md-7">
+                <div class="card h-100">
+                    <div class="card-header">Độ chính xác theo kỹ năng</div>
+                    <div class="card-body d-flex align-items-center" style="max-height: 280px;">
+                        <canvas id="skillChart"></canvas>
+                    </div>
+                </div>
             </div>
         </div>
-        
-        <div class="action-buttons">
-            <a href="/exam/take" class="btn-action btn-primary-custom">
-                <i class="fas fa-play"></i> Take Another Exam
-            </a>
-            <a href="/exam/history" class="btn-action btn-secondary-custom">
-                <i class="fas fa-history"></i> View History
-            </a>
-            <a href="/" class="btn-action btn-secondary-custom">
-                <i class="fas fa-home"></i> Back to Home
-            </a>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3 class="h6 fw-semibold text-secondary text-uppercase mb-0" style="letter-spacing: 0.05em;">Chi tiết từng câu hỏi</h3>
+            <span class="badge bg-light text-secondary border" th:text="${#lists.size(result.answerDetails)} + ' câu'">0 câu</span>
         </div>
-    </div>
 
-    <script th:inline="javascript">
-        document.addEventListener('DOMContentLoaded', function() {
-            /*[[${result}]] là biến object Java được Thymeleaf inject vào JS */
-            const resultData = /*[[${result}]]*/ {}; 
-            
-            // --- 1. Biểu đồ Phân bố Đúng/Sai ---
-            const answerCtx = document.getElementById('answerChart');
-            if (answerCtx && resultData.answerDetails) {
-                const correctCount = resultData.correctCount || 0;
-                const wrongCount = resultData.wrongCount || 0;
-                // Nếu có câu chưa trả lời, tính toán: Total - (Correct + Wrong)
-                // Tuy nhiên ở đây dùng số liệu có sẵn từ DTO nếu có, hoặc tính tay
-                const total = resultData.totalQuestions || (resultData.answerDetails.length); 
-                const unanswered = total - (correctCount + wrongCount);
+        <div id="answersList" class="d-flex flex-column gap-3">
+            <div th:each="ans, stat : ${result.answerDetails}" class="card overflow-hidden">
+                <div class="review-header" th:classappend="${ans.isCorrect} ? 'correct' : 'incorrect'">
+                    <div>
+                        <i class="fas me-1" th:classappend="${ans.isCorrect} ? 'fa-check-circle' : 'fa-times-circle'"></i>
+                        Câu <span th:text="${stat.count}">1</span>
+                    </div>
+                    <span class="badge bg-light text-dark border" th:text="${ans.skillType}">READING</span>
+                </div>
 
-                new Chart(answerCtx, {
-                    type: 'doughnut',
-                    data: {
-                        labels: ['Correct', 'Incorrect', 'Unanswered'],
-                        datasets: [{
-                            data: [correctCount, wrongCount, Math.max(0, unanswered)],
-                            backgroundColor: ['#28a745', '#dc3545', '#ffc107'],
-                            borderColor: ['#ffffff', '#ffffff', '#ffffff'],
-                            borderWidth: 2
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: true,
-                        plugins: {
-                            legend: { position: 'bottom' }
-                        }
-                    }
-                });
-            }
+                <div class="card-body">
+                    <div class="mb-3" style="white-space: pre-line;">
+                        <span th:utext="${#strings.replace(ans.questionContent, 'Doan_van:', '<b>[Đoạn văn]</b><br>')}">Nội dung câu hỏi...</span>
+                    </div>
 
-            // --- 2. Biểu đồ Kỹ năng ---
-            const skillCtx = document.getElementById('skillChart');
-            if (skillCtx && resultData.analysis && resultData.analysis.skillAnalysis) {
-                const skills = resultData.analysis.skillAnalysis;
-                const labels = skills.map(s => s.skillType);
-                const data = skills.map(s => s.accuracy);
+                    <div class="row g-2 mb-3">
+                        <div class="col-sm-6">
+                            <div class="ans-tag" th:classappend="${ans.isCorrect} ? 'correct-choice' : 'wrong-choice'">
+                                <div class="text-secondary" style="font-size: 11px; font-weight: 600;">BẠN CHỌN</div>
+                                <div class="fw-bold fs-6" th:text="${ans.selectedOption ?: 'Bỏ qua'}">A</div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="ans-tag correct-choice">
+                                <div class="text-secondary" style="font-size: 11px; font-weight: 600;">ĐÁP ÁN ĐÚNG</div>
+                                <div class="fw-bold fs-6 text-success" th:text="${ans.correctOption}">B</div>
+                            </div>
+                        </div>
+                    </div>
 
-                new Chart(skillCtx, {
-                    type: 'bar',
-                    data: {
-                        labels: labels,
-                        datasets: [{
-                            label: 'Accuracy (%)',
-                            data: data,
-                            backgroundColor: ['#667eea', '#764ba2', '#f093fb'],
-                            borderColor: ['#667eea', '#764ba2', '#f093fb'],
-                            borderWidth: 1
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: true,
-                        indexAxis: 'y', // Biểu đồ ngang
-                        scales: {
-                            x: { beginAtZero: true, max: 100 }
-                        },
-                        plugins: {
-                            legend: { display: false }
-                        }
-                    }
-                });
-            }
-        });
-    </script>
+                    <div th:if="${ans.explanation != null && !#strings.isEmpty(ans.explanation)}" class="explanation-box">
+                        <div class="fw-semibold mb-1"><i class="fas fa-lightbulb me-1"></i>Giải thích</div>
+                        <span th:text="${ans.explanation}"></span>
+                    </div>
+                    <div th:if="${ans.explanation == null || #strings.isEmpty(ans.explanation)}" class="text-muted small fst-italic">
+                        (Chưa có giải thích cho câu này)
+                    </div>
+                </div>
+            </div>
+
+            <p th:if="${#lists.isEmpty(result.answerDetails)}" class="text-center text-muted py-5">
+                Không có dữ liệu chi tiết.
+            </p>
+        </div>
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script th:replace="~{fragments/app-shell :: shellScript}"></script>
+<script th:inline="javascript">
+    document.addEventListener('DOMContentLoaded', function() {
+        const resultData = /*[[${result}]]*/ {};
+
+        const answerCtx = document.getElementById('answerChart');
+        if (answerCtx && resultData.answerDetails) {
+            const correctCount = resultData.correctCount || 0;
+            const wrongCount = resultData.wrongCount || 0;
+            const total = resultData.totalQuestions || resultData.answerDetails.length;
+            const unanswered = total - (correctCount + wrongCount);
+
+            new Chart(answerCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Đúng', 'Sai', 'Bỏ qua'],
+                    datasets: [{
+                        data: [correctCount, wrongCount, Math.max(0, unanswered)],
+                        backgroundColor: ['#15803D', '#DC2626', '#CBD5E1'],
+                        borderColor: '#FFFFFF',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+        }
+
+        const skillCtx = document.getElementById('skillChart');
+        if (skillCtx && resultData.analysis && resultData.analysis.skillAnalysis) {
+            const skills = resultData.analysis.skillAnalysis;
+            new Chart(skillCtx, {
+                type: 'bar',
+                data: {
+                    labels: skills.map(s => s.skillType),
+                    datasets: [{
+                        label: 'Độ chính xác (%)',
+                        data: skills.map(s => s.accuracy),
+                        backgroundColor: ['#0369A1', '#0F172A', '#475569'],
+                        borderRadius: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: { x: { beginAtZero: true, max: 100 } },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+    });
+</script>
 </body>
 </html>

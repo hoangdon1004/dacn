@@ -49,9 +49,9 @@ public class ExamWebController {
 
     // --- 2. TRANG LÀM BÀI (Đổ dữ liệu câu hỏi vào Model) ---
     @GetMapping("/take")
-    public String takeExamPage(Model model) {
-        // Lấy 100 câu ngẫu nhiên từ DB
-        List<QuestionDTO> questions = questionService.getRandomQuestionsForExam(100);
+    public String takeExamPage(Model model, Authentication auth) {
+        User user = getAuthenticatedUser(auth);
+        List<QuestionDTO> questions = questionService.getRandomQuestionsForExam(100, user);
         
         // Đẩy danh sách câu hỏi vào Model để Thymeleaf hiển thị
         model.addAttribute("questions", questions); 

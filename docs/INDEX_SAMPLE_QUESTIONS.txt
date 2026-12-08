@@ -1,0 +1,272 @@
+================================================================================
+📑 INDEX - TOÀN BỘ FILE CÂU HỎI MẪU & HƯỚNG DẪN
+================================================================================
+
+🎯 BẮT ĐẦU NHANH - Đọc file này trước:
+────────────────────────────────────────────────────────────────────────────
+  1. FILE_SUMMARY.txt                    ⭐ TÓM TẮT (1 trang)
+  2. README_SAMPLE_QUESTIONS.md          📖 Overview (đầy đủ)
+
+================================================================================
+
+📚 HƯỚNG DẪN CHI TIẾT (Chọn 1 trong 3):
+────────────────────────────────────────────────────────────────────────────
+  ◆ QUICK_START_SAMPLE_QUESTIONS.md      🚀 Cách nhanh nhất (2 phút)
+  ◆ HOW_TO_USE_SAMPLE_QUESTIONS.md       📖 Hướng dẫn đầy đủ
+  ◆ SAMPLE_QUESTIONS_GUIDE.md            📚 Guide chi tiết nhất
+
+================================================================================
+
+📁 FILE CÂU HỎI (Chọn format phù hợp):
+────────────────────────────────────────────────────────────────────────────
+
+1. XEM & IN GIẤY ĐẸPTA
+   📄 sample_questions_beautiful.html     🎨 HTML + CSS (format tốt nhất)
+      - Mở: Double-click với browser
+      - In: Ctrl+P → Save as PDF
+      - In: Ctrl+P → Print
+
+2. XEM & EDIT TEXT
+   📝 sample_questions_formatted.txt      ✨ Plain text (dễ đọc)
+      - Mở: Notepad, VS Code, Word
+      - Edit: Dễ dàng
+      - Copy: Ctrl+A → Ctrl+C
+
+3. QUẢN LÝ TRONG EXCEL
+   📊 sample_questions.csv                📊 CSV format
+      - Mở: Excel, Google Sheets
+      - Edit: Dễ dàng trong Excel
+      - Import: Có thể convert sang JSON/SQL
+
+4. IMPORT QUA API
+   🔌 sample_questions.json               🔌 JSON format
+      - Dùng: POST /api/questions/batch-create
+      - Content-Type: application/json
+      - Authorization: Bearer token
+
+5. IMPORT TRỰC TIẾP VÀO DATABASE
+   🗄️ insert_sample_questions.sql        🗄️ SQL script
+      - Dùng: MySQL Workbench hoặc CLI
+      - Câu lệnh: source insert_sample_questions.sql;
+      - Lưu ý: Đổi email admin trước chạy
+
+6. HTML TABLE FORMAT
+   📄 sample_questions.html               📋 HTML table
+      - Mở: Browser
+      - In: Tương tự file beautiful.html
+
+================================================================================
+
+🎯 CHỌN CÁCH SỬ DỤNG (Match nhu cầu của bạn):
+────────────────────────────────────────────────────────────────────────────
+
+NHU CẦU                          FILE CHỌN                CÁCH DÙNG
+───────────────────────────────  ──────────────────────  ────────────────
+Xem nhanh                        formatted.txt            Mở file
+Xem chi tiết & đẹp              beautiful.html           Mở với browser
+In giấy                          beautiful.html           Ctrl+P → Print
+Save as PDF                      beautiful.html           Ctrl+P → Save PDF
+Edit câu hỏi                     formatted.txt            Edit với editor
+Quản lý trong Excel              sample.csv               Open in Excel
+Import qua API                   sample.json              POST request
+Import vào DB ngay               insert.sql               Chạy SQL script
+Chia sẻ với teacher              beautiful.html           Email file
+Chia sẻ với developer            insert.sql               Email file
+Tạo template cho câu mới         formatted.txt            Copy-paste
+
+================================================================================
+
+📊 NỘI DUNG CÂUH ỎI:
+────────────────────────────────────────────────────────────────────────────
+
+TOTAL: 15 Questions
+
+By Skill Type:
+  ✓ READING        3 câu   (Q1, Q7, Q9)
+  ✓ VOCABULARY     4 câu   (Q2, Q6, Q8, Q12)
+  ✓ GRAMMAR        5 câu   (Q3, Q4, Q5, Q10, Q11)
+  ✓ LISTENING      3 câu   (Q13, Q14, Q15)
+
+By Difficulty:
+  • Easy           5 câu   (Q1-Q5)
+  • Medium         5 câu   (Q6-Q10)
+  • Hard           5 câu   (Q11-Q15)
+
+By Question Type:
+  • Reading Comp   3 câu   (Q1, Q7, Q9)
+  • Vocab & Grammar 9 câu  (Q2-Q6, Q8, Q10-Q12)
+  • Listening      3 câu   (Q13-Q15)
+
+================================================================================
+
+⏱️ CÁCH DÙNG NHANH NHẤT (2 PHÚT):
+────────────────────────────────────────────────────────────────────────────
+
+CÁCH 1: Xem & In PDF
+  1. Mở: sample_questions_beautiful.html (double-click)
+  2. Ctrl+P → Save as PDF
+  3. Done!
+
+CÁCH 2: Import vào Database
+  1. Mở file: insert_sample_questions.sql
+  2. Tìm & Replace: 'admin@example.com' → your_email@example.com
+  3. MySQL Workbench → Execute
+  4. Done!
+
+CÁCH 3: Edit & Chỉnh sửa
+  1. Mở: sample_questions_formatted.txt
+  2. Edit với Notepad/VS Code
+  3. Save
+  4. Import vào DB sau
+
+================================================================================
+
+🎓 WORKFLOW KHUYẾN NGHỊ:
+────────────────────────────────────────────────────────────────────────────
+
+STEP 1: Review
+  ├─ Mở: sample_questions_beautiful.html
+  ├─ Xem tất cả 15 câu
+  └─ Kiểm tra xem phù hợp không
+
+STEP 2: Import (Chọn 1)
+  ├─ OPTION A (Nhanh): insert_sample_questions.sql
+  ├─ OPTION B (Flexible): sample_questions.json + API
+  └─ OPTION C (Edit): sample_questions.csv + Excel + Re-import
+
+STEP 3: Test
+  ├─ Mở: Admin Dashboard
+  ├─ Kiểm tra: /api/questions
+  └─ Xác nhận: 15 câu được import
+
+STEP 4: Create More (Nếu cần)
+  ├─ Copy template từ: sample_questions_formatted.txt
+  ├─ Tạo thêm 50-100 câu
+  └─ Import vào DB
+
+STEP 5: Demo/Test
+  ├─ Take sample exam
+  ├─ Test adaptive learning
+  └─ Verify grading system
+
+================================================================================
+
+💡 HƯỚNG DẪN TỪ NGẠI:
+────────────────────────────────────────────────────────────────────────────
+
+❓ "File nào tôi nên bắt đầu?"
+→ FILE_SUMMARY.txt (tóm tắt 1 trang)
+
+❓ "Tôi muốn in ra giấy, file nào đẹp nhất?"
+→ sample_questions_beautiful.html
+
+❓ "Tôi muốn chỉnh sửa câu hỏi"
+→ sample_questions_formatted.txt
+
+❓ "Tôi muốn import ngay lập tức"
+→ insert_sample_questions.sql (nhanh nhất)
+
+❓ "Tôi muốn quản lý trong Excel"
+→ sample_questions.csv
+
+❓ "Tôi muốn dùng API để import"
+→ sample_questions.json
+
+❓ "Tôi cần hướng dẫn chi tiết"
+→ HOW_TO_USE_SAMPLE_QUESTIONS.md
+
+❓ "Tôi cần cách nhanh nhất"
+→ QUICK_START_SAMPLE_QUESTIONS.md
+
+================================= ===========================================
+
+📚 HƯỚNG DẪN FILE (Đặc tính):
+────────────────────────────────────────────────────────────────────────────
+
+FILE                                    FORMAT   EDIT?  IMPORT? USE CASE
+──────────────────────────────────────  ───────  ─────  ────────  ────────
+sample_questions_formatted.txt          Text     ✅     ❌        Read/Edit
+sample_questions_beautiful.html         HTML     ⚠️     ❌        View/Print
+sample_questions.json                   JSON     ⚠️     ✅        API
+sample_questions.csv                    CSV      ✅     ❌        Excel
+insert_sample_questions.sql             SQL      ⚠️     ✅        DB Insert
+sample_questions.html                   HTML     ⚠️     ❌        View
+
+QUICK_START_SAMPLE_QUESTIONS.md         MD       ✅     ❌        Hướng dẫn
+HOW_TO_USE_SAMPLE_QUESTIONS.md          MD       ✅     ❌        Hướng dẫn
+SAMPLE_QUESTIONS_GUIDE.md               MD       ✅     ❌        Hướng dẫn
+README_SAMPLE_QUESTIONS.md              MD       ✅     ❌        Hướng dẫn
+FILE_SUMMARY.txt                        Text     ⚠️     ❌        Tóm tắt
+INDEX_SAMPLE_QUESTIONS.txt              Text     ⚠️     ❌        File này
+
+================================================================================
+
+🔐 IMPORTANT:
+────────────────────────────────────────────────────────────────────────────
+
+1. Đáp án đúng được đánh dấu [*]:
+   [*] C. Correct answer ← Đó là đáp án đúng
+
+2. Khi chạy SQL script:
+   - Nhớ đổi email admin
+   - Kiểm tra database name (phải là toeic_mvp_db)
+   - Chạy: source insert_sample_questions.sql;
+
+3. Encoding:
+   - Toàn bộ file là UTF-8
+   - Hỗ trợ tiếng Việt
+
+4. Format:
+   - JSON: Dùng cho API import
+   - CSV: Dùng cho Excel
+   - SQL: Dùng cho direct DB insert
+   - TXT/HTML: Dùng để xem/in
+
+================================================================================
+
+✅ CHECKLIST IMPORT:
+────────────────────────────────────────────────────────────────────────────
+
+[ ] 1. Chọn file + cách import
+[ ] 2. Chuẩn bị (đổi email nếu dùng SQL)
+[ ] 3. Import vào database
+[ ] 4. Verify: SELECT COUNT(*) FROM questions;
+[ ] 5. Test: /api/questions
+[ ] 6. Admin UI: Xem danh sách câu hỏi
+[ ] 7. Create exam test
+[ ] 8. Test take exam
+[ ] 9. Verify grading
+[ ] 10. Test adaptive learning
+
+================================================================================
+
+📞 NEED HELP?
+────────────────────────────────────────────────────────────────────────────
+
+Quick questions?      → FILE_SUMMARY.txt
+Step-by-step guide?   → QUICK_START_SAMPLE_QUESTIONS.md
+Detailed guide?       → HOW_TO_USE_SAMPLE_QUESTIONS.md
+Workflow tips?        → README_SAMPLE_QUESTIONS.md
+Full documentation?   → SAMPLE_QUESTIONS_GUIDE.md
+
+================================================================================
+
+🎯 NEXT STEPS:
+────────────────────────────────────────────────────────────────────────────
+
+1. Đọc FILE_SUMMARY.txt (1 phút)
+2. Chọn cách import
+3. Import 15 câu
+4. Test trong ứng dụng
+5. Tạo thêm câu hỏi (nếu cần)
+6. Create exam tests
+7. Demo application
+
+================================================================================
+
+Created: December 27, 2025
+Package: TOEIC MVP Sample Questions (15 Questions)
+Total Files: 6 question files + 6 instruction files
+Status: Ready to use ✅
+
+================================================================================

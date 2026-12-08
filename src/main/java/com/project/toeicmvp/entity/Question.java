@@ -1,5 +1,6 @@
 package com.project.toeicmvp.entity;
 
+import com.project.toeicmvp.util.QuestionStatus;
 import com.project.toeicmvp.util.SkillType;
 import jakarta.persistence.*;
 import lombok.Data;
@@ -36,6 +37,9 @@ public class Question {
 
     @Enumerated(EnumType.STRING)
     private SkillType skillType;
+
+    @Enumerated(EnumType.STRING)
+    private QuestionStatus status = QuestionStatus.APPROVED;
 
     @Column(columnDefinition = "TEXT")
     private String explanation;

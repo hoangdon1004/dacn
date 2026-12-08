@@ -59,8 +59,8 @@ public class ExamController {
             // 2. Tạo một lượt thi mới trong Database (Trạng thái: Đang làm)
             ExamDTO exam = examService.startNewExam(user);
 
-            // 3. Lấy bộ câu hỏi (Ví dụ: 100 câu ngẫu nhiên hoặc theo cấu trúc đề)
-            List<QuestionDTO> questions = questionService.getRandomQuestionsForExam(100);
+            // 3. Lấy bộ câu hỏi (gồm câu chung APPROVED + câu PRIVATE của User)
+            List<QuestionDTO> questions = questionService.getRandomQuestionsForExam(100, user);
 
             // 4. Đóng gói trả về Client
             ExamStartDTO response = new ExamStartDTO(exam, questions);

@@ -63,8 +63,8 @@ public class SecurityConfig {
                 .requestMatchers("/questions/**", "/api/questions/**").authenticated() 
                 // (Trước đây có thể bạn để là .hasRole("ADMIN"), giờ đổi thành .authenticated() là được)
                 
-                // Chỉ giữ lại các trang nhạy cảm cho Admin
-                .requestMatchers("/admin/users", "/admin/reports").hasRole("ADMIN") 
+                // Chỉ Admin mới vào được toàn bộ /admin/**
+                .requestMatchers("/admin/**").hasRole("ADMIN")
                 
                 .anyRequest().authenticated()
             )

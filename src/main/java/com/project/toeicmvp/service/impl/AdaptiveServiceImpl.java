@@ -54,9 +54,8 @@ public class AdaptiveServiceImpl implements AdaptiveService {
             int randomCount = totalQuestions - weakCount;
 
             try {
-                // Lấy câu hỏi theo kỹ năng yếu
-                // Lưu ý: Repository cần nhận String (hoặc Enum tùy cách bạn định nghĩa Query)
-                List<Question> weakQuestions = questionRepository.findRandomBySkillType(SkillType.valueOf(weakSkill).name(), weakCount);
+                // Lấy câu hỏi theo kỹ năng yếu (bao gồm câu PRIVATE của chính User)
+                List<Question> weakQuestions = questionRepository.findRandomBySkillTypeForUser(SkillType.valueOf(weakSkill).name(), user.getUserId(), weakCount);
                 questions.addAll(weakQuestions);
                 
                 if (weakQuestions.size() < weakCount) {
@@ -67,17 +66,17 @@ public class AdaptiveServiceImpl implements AdaptiveService {
             }
             
             if (randomCount > 0) {
-                List<Question> randomQuestions = questionRepository.findRandomQuestions(randomCount);
+                List<Question> randomQuestions = questionRepository.findRandomQuestionsForUser(user.getUserId(), randomCount);
                 questions.addAll(randomQuestions);
             }
         } else {
             // Người mới -> Lấy ngẫu nhiên
-            questions = questionRepository.findRandomQuestions(totalQuestions);
+            questions = questionRepository.findRandomQuestionsForUser(user.getUserId(), totalQuestions);
         }
 
         // Fallback nếu rỗng
         if (questions.isEmpty()) {
-            questions = questionRepository.findRandomQuestions(totalQuestions);
+            questions = questionRepository.findRandomQuestionsForUser(user.getUserId(), totalQuestions);
             if (questions.isEmpty()) {
                  throw new RuntimeException("Ngân hàng câu hỏi đang trống.");
             }
