@@ -13,7 +13,7 @@
         .split-container { display: flex; flex: 1; height: calc(100vh - 56px); overflow: hidden; }
         .pane-passage { width: 45%; background-color: var(--bg-surface); border-right: 1px solid var(--border-subtle); display: none; flex-direction: column; }
         .passage-header { padding: 12px 24px; background-color: var(--bg-canvas); border-bottom: 1px solid var(--border-subtle); font-weight: 600; color: var(--text-secondary); text-transform: uppercase; font-size: 11.5px; letter-spacing: 0.05em; }
-        .passage-content { flex: 1; overflow-y: auto; padding: 24px; font-size: 15px; line-height: 1.75; color: var(--text-primary); }
+        .passage-content { flex: 1; overflow-y: auto; padding: 24px; font-size: 15px; line-height: 1.75; color: var(--text-primary); white-space: pre-line; }
         .pane-question { flex: 1; display: flex; flex-direction: column; background-color: var(--bg-canvas); position: relative; }
         .question-scroll-area { flex: 1; overflow-y: auto; padding: 24px 24px 100px; max-width: 860px; margin: 0 auto; width: 100%; }
         .question-card { background: var(--bg-surface); padding: 28px; border-radius: var(--radius); border: 1px solid var(--border-subtle); }
@@ -116,6 +116,7 @@
         let exerciseId = null;
         let startTime = Date.now();
         let isRetryMode = false; 
+        const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
         document.addEventListener('DOMContentLoaded', () => {
             loadExercise();
@@ -177,7 +178,7 @@
             // Sử dụng passageText đã được preprocess
             if (q.passageText) {
                 panePassage.style.display = 'flex';
-                document.getElementById('passageContent').innerHTML = q.passageText.replace(/\n/g, '<br>');
+                document.getElementById('passageContent').textContent = q.passageText;
             } else {
                 panePassage.style.display = 'none';
             }
@@ -213,7 +214,7 @@
                     optionsContainer.innerHTML += `
                         <div class="${itemClass}" ${clickAction}>
                             <div class="option-label">${label}</div>
-                            <div class="flex-grow-1 fw-medium">${text}</div>
+                            <div class="flex-grow-1 fw-medium">${esc(text)}</div>
                             ${iconHtml}
                         </div>
                     `;
@@ -224,7 +225,7 @@
                 optionsContainer.innerHTML += `
                     <div class="explanation-box">
                         <div class="explanation-title"><i class="fas fa-lightbulb text-warning fs-5"></i> GIẢI THÍCH:</div>
-                        <div class="text-dark" style="line-height: 1.6;">${q.explanation ? q.explanation.replace(/\n/g, '<br>') : 'Chưa có giải thích.'}</div>
+                        <div class="text-dark" style="line-height: 1.6; white-space: pre-line;">${q.explanation ? esc(q.explanation) : 'Chưa có giải thích.'}</div>
                     </div>`;
             }
 
@@ -248,7 +249,7 @@
             const submitBtn = document.getElementById('btnSubmit');
             if (isRetryMode) {
                 submitBtn.innerText = "KIỂM TRA LẠI";
-                submitBtn.classList.remove('btn-success');
+                submitBtn.classList.remove('btn-dark');
                 submitBtn.classList.add('btn-warning');
             }
 

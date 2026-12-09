@@ -1,65 +1,61 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <link th:href="@{/css/modern.css}" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reading Exam - MVP TOEIC</title>
+    <title>Reading Exam - TOEIC MVP</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link th:href="@{/css/style.css}" rel="stylesheet">
+    <link th:href="@{/css/swiss-theme.css}" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
         body {
-            background: #f5f7fa;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-canvas);
         }
 
         /* --- Header --- */
         .header-exam {
-            background: white;
-            padding: 15px 20px;
-            border-bottom: 2px solid #ddd;
+            height: 56px;
+            background: var(--bg-surface);
+            padding: 0 24px;
+            border-bottom: 1px solid var(--border-subtle);
             display: flex;
             justify-content: space-between;
             align-items: center;
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
         }
 
         .exam-title {
-            font-size: 18px;
-            font-weight: 700;
-            color: #1c1e21;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
             margin: 0;
         }
 
         .timer {
-            font-size: 24px;
+            font-variant-numeric: tabular-nums;
+            font-size: 15px;
             font-weight: 700;
-            color: #dc3545;
-            min-width: 120px;
+            color: var(--text-primary);
+            min-width: 100px;
             text-align: center;
-            padding: 8px 16px;
-            background: #fff5f5;
-            border-radius: 6px;
+            padding: 5px 12px;
+            background: var(--bg-canvas);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius);
         }
 
         .timer.warning {
-            color: #ff6b6b;
-            background: #ffe0e0;
+            color: var(--color-warning);
+            background: #FFFBEB;
+            border-color: #FDE68A;
         }
 
         .timer.critical {
-            color: #c92a2a;
-            background: #ffc0cb;
+            color: var(--color-danger);
+            background: #FEF2F2;
+            border-color: #FECACA;
             animation: pulse 1s infinite;
         }
 
@@ -74,43 +70,41 @@
         }
 
         .btn-submit {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: var(--color-accent);
             color: white;
-            border: none;
-            padding: 10px 24px;
-            border-radius: 6px;
+            border: 1px solid var(--color-accent);
+            padding: 6px 16px;
+            border-radius: var(--radius);
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background-color 0.15s ease;
         }
 
         .btn-submit:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+            background: var(--color-accent-hover);
             color: white;
             text-decoration: none;
         }
 
         .btn-exit {
-            background: white;
-            color: #606770;
-            border: 1px solid #ddd;
-            padding: 10px 16px;
-            border-radius: 6px;
-            font-weight: 600;
+            background: #fff;
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+            padding: 6px 14px;
+            border-radius: var(--radius);
+            font-weight: 500;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background-color 0.15s ease;
         }
 
         .btn-exit:hover {
-            background: #f0f2f5;
-            color: #1c1e21;
+            background: var(--bg-subtle);
         }
 
         /* --- Main Container --- */
         .exam-container {
             display: flex;
-            min-height: calc(100vh - 70px);
+            min-height: calc(100vh - 56px);
             gap: 0;
         }
 
@@ -119,33 +113,32 @@
             flex: 1;
             padding: 30px 25px;
             overflow-y: auto;
-            background: #f5f7fa;
+            background: var(--bg-canvas);
         }
 
         .question-content {
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-            border-left: 4px solid #667eea;
+            background: var(--bg-surface);
+            padding: 28px;
+            border-radius: var(--radius);
+            margin-bottom: 24px;
+            border: 1px solid var(--border-subtle);
         }
 
         .question-number {
             display: inline-block;
-            background: #667eea;
+            background: var(--color-primary);
             color: white;
-            padding: 4px 12px;
-            border-radius: 20px;
+            padding: 4px 10px;
+            border-radius: var(--radius);
             font-size: 12px;
-            font-weight: 700;
+            font-weight: 600;
             margin-bottom: 15px;
         }
 
         .question-text {
             font-size: 16px;
-            color: #1c1e21;
-            line-height: 1.8;
+            color: var(--text-primary);
+            line-height: 1.7;
             margin: 15px 0;
             font-weight: 500;
         }
@@ -155,67 +148,53 @@
         }
 
         .option {
-            padding: 15px 20px;
-            margin: 12px 0;
-            border: 2px solid #ddd;
-            border-radius: 8px;
+            padding: 12px 16px;
+            margin: 10px 0;
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
             cursor: pointer;
-            transition: all 0.2s ease;
-            background: white;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+            background: var(--bg-surface);
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 14px;
         }
 
         .option:hover {
-            background: #f8f9fa;
-            border-color: #667eea;
+            background: var(--bg-subtle);
+            border-color: var(--color-accent);
         }
 
         .option-label {
             display: flex;
             align-items: center;
             justify-content: center;
-            width: 32px;
-            height: 32px;
-            background: #667eea;
-            color: white;
-            border-radius: 50%;
-            font-weight: 700;
+            width: 30px;
+            height: 30px;
+            background: var(--bg-subtle);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 13px;
             flex-shrink: 0;
         }
 
         .option-text {
             flex: 1;
-            color: #1c1e21;
+            color: var(--text-primary);
             font-weight: 500;
         }
 
         .option.selected {
-            border-color: #667eea;
-            background: #e7f3ff;
+            border-color: var(--color-accent);
+            background: var(--color-accent-tint);
         }
 
         .option.selected .option-label {
-            background: #667eea;
-        }
-
-        .option.correct {
-            border-color: #28a745;
-            background: #d4edda;
-        }
-
-        .option.correct .option-label {
-            background: #28a745;
-        }
-
-        .option.incorrect {
-            border-color: #dc3545;
-            background: #f8d7da;
-        }
-
-        .option.incorrect .option-label {
-            background: #dc3545;
+            background: var(--color-accent);
+            border-color: var(--color-accent);
+            color: white;
         }
 
         /* --- Navigation Buttons --- */
@@ -223,29 +202,29 @@
             display: flex;
             gap: 15px;
             justify-content: center;
-            margin-top: 40px;
-            padding: 20px;
-            background: white;
-            border-radius: 12px;
+            margin-top: 24px;
+            padding: 16px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius);
         }
 
         .btn-nav {
-            background: white;
-            color: #667eea;
-            border: 2px solid #667eea;
-            padding: 12px 30px;
-            border-radius: 6px;
-            font-weight: 600;
+            background: #fff;
+            color: var(--text-primary);
+            border: 1px solid var(--border-strong);
+            padding: 8px 24px;
+            border-radius: var(--radius);
+            font-weight: 500;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background-color 0.15s ease;
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .btn-nav:hover {
-            background: #667eea;
-            color: white;
+        .btn-nav:hover:not(:disabled) {
+            background: var(--bg-subtle);
         }
 
         .btn-nav:disabled {
@@ -256,17 +235,16 @@
         /* --- Right Sidebar --- */
         .questions-sidebar {
             width: 280px;
-            background: white;
-            border-left: 2px solid #ddd;
+            background: var(--bg-surface);
+            border-left: 1px solid var(--border-subtle);
             padding: 20px;
             overflow-y: auto;
-            box-shadow: -2px 0 8px rgba(0, 0, 0, 0.03);
         }
 
         .sidebar-title {
-            font-size: 16px;
-            font-weight: 700;
-            color: #1c1e21;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
             margin-bottom: 15px;
             display: flex;
             align-items: center;
@@ -286,43 +264,40 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 6px;
+            border-radius: var(--radius);
             cursor: pointer;
-            transition: all 0.2s ease;
             font-weight: 600;
             font-size: 12px;
-            border: 2px solid #ddd;
-            background: white;
-        }
-
-        .question-item:hover {
-            transform: scale(1.05);
-        }
-
-        .question-item.answered {
-            background: #28a745;
-            color: white;
-            border-color: #28a745;
+            font-variant-numeric: tabular-nums;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-surface);
+            color: var(--text-primary);
         }
 
         .question-item.unanswered {
-            background: #ffc107;
+            background: #E2E8F0;
+            color: var(--text-primary);
+            border-color: var(--border-strong);
+        }
+
+        .question-item.answered {
+            background: var(--color-success);
             color: white;
-            border-color: #ffc107;
+            border-color: var(--color-success);
         }
 
         .question-item.current {
-            background: #667eea;
+            background: var(--color-accent);
             color: white;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            border-color: var(--color-accent);
         }
 
         /* --- Stats --- */
         .sidebar-stats {
-            background: #f8f9fa;
+            background: var(--bg-canvas);
             padding: 15px;
-            border-radius: 8px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border-subtle);
             margin-bottom: 20px;
         }
 
@@ -330,8 +305,8 @@
             display: flex;
             justify-content: space-between;
             padding: 10px 0;
-            border-bottom: 1px solid #ddd;
-            font-size: 14px;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 13.5px;
         }
 
         .stat-item:last-child {
@@ -340,13 +315,14 @@
         }
 
         .stat-label {
-            color: #606770;
+            color: var(--text-secondary);
             font-weight: 500;
         }
 
         .stat-value {
-            color: #1c1e21;
+            color: var(--text-primary);
             font-weight: 700;
+            font-variant-numeric: tabular-nums;
         }
 
         .progress-item {
@@ -359,31 +335,31 @@
             font-size: 12px;
             margin-bottom: 5px;
             font-weight: 600;
-            color: #1c1e21;
+            color: var(--text-primary);
         }
 
         .progress {
-            height: 8px;
-            background: #ddd;
-            border-radius: 4px;
+            height: 6px;
+            background: var(--border-subtle);
+            border-radius: 2px;
             overflow: hidden;
         }
 
         .progress-bar-answered {
             height: 100%;
-            background: #28a745;
+            background: var(--color-accent);
             width: 0%;
             transition: width 0.3s ease;
         }
 
         /* --- Legend --- */
         .legend {
-            background: white;
+            background: var(--bg-surface);
             padding: 12px;
-            border-radius: 8px;
+            border-radius: var(--radius);
             font-size: 12px;
             margin-top: 20px;
-            border: 1px solid #ddd;
+            border: 1px solid var(--border-subtle);
         }
 
         .legend-item {
@@ -422,7 +398,7 @@
             .questions-sidebar {
                 width: 100%;
                 border-left: none;
-                border-top: 2px solid #ddd;
+                border-top: 1px solid var(--border-subtle);
                 max-height: 300px;
             }
 
@@ -431,30 +407,13 @@
             }
 
             .header-exam {
+                height: auto;
+                padding: 10px 16px;
                 flex-wrap: wrap;
                 gap: 10px;
             }
         }
-        /* Swiss Minimalist Overrides */
-        body { background: var(--bg-canvas) !important; font-family: 'Be Vietnam Pro', sans-serif !important; }
-        .header-exam { height: 56px; padding: 0 24px; border-bottom: 1px solid var(--border-subtle) !important; box-shadow: none !important; }
-        .exam-title { font-size: 15px !important; font-weight: 600 !important; color: var(--text-primary) !important; }
-        .timer { font-variant-numeric: tabular-nums; font-size: 15px !important; font-weight: 700 !important; color: var(--text-primary) !important; background: var(--bg-canvas) !important; border: 1px solid var(--border-subtle) !important; border-radius: var(--radius) !important; padding: 5px 12px !important; }
-        .btn-exit { border-radius: var(--radius) !important; background: #fff !important; color: var(--text-primary) !important; border: 1px solid var(--border-strong) !important; font-weight: 500 !important; }
-        .btn-submit { border-radius: var(--radius) !important; background: var(--color-accent) !important; border: 1px solid var(--color-accent) !important; font-weight: 600 !important; }
-        .question-card, .questions-sidebar, .sidebar-stats, .legend { border-radius: var(--radius) !important; box-shadow: none !important; border: 1px solid var(--border-subtle) !important; }
-        .questions-sidebar { border-top: none !important; border-right: none !important; border-bottom: none !important; }
-        .option-label { border-radius: var(--radius) !important; border: 1px solid var(--border-strong) !important; }
-        .option-label:hover { border-color: var(--color-accent) !important; background: var(--bg-subtle) !important; }
-        .option-input:checked + .option-label, .option-label.selected { border-color: var(--color-accent) !important; background: var(--color-accent-tint) !important; }
-        .q-btn { border-radius: var(--radius) !important; font-variant-numeric: tabular-nums; }
-        .q-btn.current, .q-btn.active { background: var(--color-accent) !important; border-color: var(--color-accent) !important; color: #fff !important; }
-        .q-btn.answered { background: var(--color-success) !important; border-color: var(--color-success) !important; color: #fff !important; }
-        .btn-nav { border-radius: var(--radius) !important; border: 1px solid var(--border-strong) !important; background: #fff !important; color: var(--text-primary) !important; }
-        .btn-nav:hover:not(:disabled) { background: var(--bg-subtle) !important; }
-        .progress-bar-answered { background: var(--color-accent) !important; }
     </style>
-    <link th:href="@{/css/swiss-theme.css}" rel="stylesheet">
 </head>
 <body>
     <!-- Header -->
@@ -619,6 +578,10 @@
             }
         }
 
+function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
 function displayQuestion(index) {
     // 1. Kiểm tra chỉ mục hợp lệ
     if (index < 0 || index >= questions.length) return;
@@ -633,33 +596,22 @@ function displayQuestion(index) {
 
     // Kiểm tra xem nội dung có bắt đầu bằng từ khóa "Doan_van:" không
     if (q.content && q.content.startsWith('Doan_van:')) {
-        // Tách đoạn văn và câu hỏi dựa trên 2 dấu xuống dòng (\n\n) hoặc tách thủ công
-        // Ở đây ta tìm vị trí ngắt quãng hợp lý
-        
-        // Cách đơn giản: Tách phần "Doan_van: ..." ra khỏi phần câu hỏi chính
-        // Giả sử format là: "Doan_van: [Nội dung...] \n\n [Câu hỏi...]"
         const splitIndex = q.content.indexOf('\n\n'); 
         
         if (splitIndex !== -1) {
-            // Phần 1: Đoạn văn (Cắt bỏ chữ 'Doan_van:' đi cho đẹp)
             const rawPassage = q.content.substring(0, splitIndex).replace('Doan_van:', '').trim();
-            
-            // Tạo HTML cho đoạn văn (thêm thanh cuộn nếu dài)
             passageHtml = `
                 <div class="alert alert-info mb-4" style="white-space: pre-line; max-height: 300px; overflow-y: auto; border-left: 5px solid #17a2b8;">
                     <h6 class="fw-bold text-info"><i class="fas fa-book-open"></i> Reading Passage:</h6>
-                    <div style="font-size: 15px; line-height: 1.6; color: #333;">${rawPassage}</div>
+                    <div style="font-size: 15px; line-height: 1.6; color: #333;">${esc(rawPassage)}</div>
                 </div>
             `;
-            
-            // Phần 2: Câu hỏi (Lấy phần sau dấu xuống dòng)
             questionContent = q.content.substring(splitIndex).trim();
         } else {
-            // Nếu không tìm thấy dấu xuống dòng, nhưng vẫn có Doan_van, ta hiển thị hết nhưng bỏ chữ Doan_van
              const rawPassage = q.content.replace('Doan_van:', '').trim();
              passageHtml = `
                 <div class="alert alert-info mb-4" style="white-space: pre-line;">
-                    ${rawPassage}
+                    ${esc(rawPassage)}
                 </div>
             `;
             questionContent = "Please answer the question based on the passage above.";
@@ -672,35 +624,35 @@ function displayQuestion(index) {
         <div class="question-content">
             <div class="d-flex justify-content-between align-items-center mb-3">
                 <span class="question-number">Question ${index + 1} of ${questions.length}</span>
-                <span class="badge bg-secondary">${q.skillType || 'READING'}</span>
+                <span class="badge bg-secondary">${esc(q.skillType || 'READING')}</span>
             </div>
             
             ${passageHtml}
             
-            <div class="question-text" style="font-size: 18px; font-weight: 600; margin-bottom: 20px;">
-                ${questionContent}
+            <div class="question-text" style="font-size: 18px; font-weight: 600; margin-bottom: 20px; white-space: pre-line;">
+                ${esc(questionContent)}
             </div>
             
             <div class="options">
                 <div class="option ${answers[q.questionId] === 'A' ? 'selected' : ''}" 
                      onclick="selectAnswer(${q.questionId}, 'A')">
                     <div class="option-label">A</div>
-                    <div class="option-text">${q.optionA}</div>
+                    <div class="option-text">${esc(q.optionA)}</div>
                 </div>
                 <div class="option ${answers[q.questionId] === 'B' ? 'selected' : ''}" 
                      onclick="selectAnswer(${q.questionId}, 'B')">
                     <div class="option-label">B</div>
-                    <div class="option-text">${q.optionB}</div>
+                    <div class="option-text">${esc(q.optionB)}</div>
                 </div>
                 <div class="option ${answers[q.questionId] === 'C' ? 'selected' : ''}" 
                      onclick="selectAnswer(${q.questionId}, 'C')">
                     <div class="option-label">C</div>
-                    <div class="option-text">${q.optionC}</div>
+                    <div class="option-text">${esc(q.optionC)}</div>
                 </div>
                 <div class="option ${answers[q.questionId] === 'D' ? 'selected' : ''}" 
                      onclick="selectAnswer(${q.questionId}, 'D')">
                     <div class="option-label">D</div>
-                    <div class="option-text">${q.optionD}</div>
+                    <div class="option-text">${esc(q.optionD)}</div>
                 </div>
             </div>
         </div>

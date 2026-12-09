@@ -113,7 +113,11 @@
 
                 <div class="card-body">
                     <div class="mb-3" style="white-space: pre-line;">
-                        <span th:utext="${#strings.replace(ans.questionContent, 'Doan_van:', '<b>[Đoạn văn]</b><br>')}">Nội dung câu hỏi...</span>
+                        <th:block th:if="${ans.questionContent != null and #strings.startsWith(ans.questionContent, 'Doan_van:')}">
+                            <b>[Đoạn văn]</b><br><span th:text="${#strings.trim(#strings.substringAfter(ans.questionContent, 'Doan_van:'))}"></span>
+                        </th:block>
+                        <span th:unless="${ans.questionContent != null and #strings.startsWith(ans.questionContent, 'Doan_van:')}"
+                              th:text="${ans.questionContent}">Nội dung câu hỏi...</span>
                     </div>
 
                     <div class="row g-2 mb-3">
